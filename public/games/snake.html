@@ -376,7 +376,7 @@ let snake;            // array of {x, y}, head = [0]
 let dir;              // {x, y}
 let nextDir;          // queued direction (buffered)
 let food;             // {x, y}
-let score;
+let score = 0;        // defined before the first updateUI() at init
 let gameOver;
 let running;          // game loop running
 let paused;
