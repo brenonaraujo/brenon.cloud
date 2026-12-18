@@ -162,6 +162,33 @@
       "title": "Products we build and ship",
       "description": "Apps and platforms we created and make available — hosted on Brenon.Cloud / Cloudflare, not just third-party tools we run.",
       "eyebrow": "Built by us"
+    },
+    "access": {
+      "eyebrow": "Plans and access",
+      "title": "What is available",
+      "description": "Everything in our registry, split by who can use it: no account, the free account, the Basic and Pro plans, or only inside the lab.",
+      "tiers": {
+        "public": {
+          "title": "No account",
+          "hint": "Open it and use it."
+        },
+        "free": {
+          "title": "Free account",
+          "hint": "Create a Brenon Cloud account (or the product’s own) and sign in."
+        },
+        "paid": {
+          "title": "Basic and Pro",
+          "hint": "R$ 29.90 or R$ 79.90 a month."
+        },
+        "internal": {
+          "title": "Internal only",
+          "hint": "Lab operations. Not open to the public."
+        }
+      },
+      "support": "Support services",
+      "internalTag": "internal",
+      "cta": "Create a free account",
+      "plans": "See plans in the console"
     }
   },
   "pathToGlory": {
@@ -720,6 +747,12 @@
   },
   "serviceCard": {
     "learnMore": "Learn more",
-    "open": "Open"
+    "open": "Open",
+    "access": {
+      "public": "No account",
+      "free": "Free",
+      "paid": "Basic and Pro",
+      "internal": "Internal only"
+    }
   }
 }

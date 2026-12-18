@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#052e2b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="300" cy="380" r="150" fill="url(#sun)"/>
+  <circle cx="300" cy="380" r="46" fill="#facc15"/>
+  <g stroke="#10b981" stroke-width="2" fill="none" opacity="0.9">
+    <circle cx="880" cy="380" r="150" opacity="0.25"/>
+    <circle cx="880" cy="380" r="100" opacity="0.45"/>
+    <circle cx="880" cy="380" r="50" opacity="0.7"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="880" cy="380" r="9"/>
+    <circle cx="800" cy="330" r="5"/><circle cx="950" cy="300" r="5"/><circle cx="975" cy="430" r="5"/>
+    <circle cx="830" cy="470" r="5"/><circle cx="760" cy="410" r="5"/><circle cx="905" cy="250" r="5"/>
+  </g>
+  <path d="M460 380 C 560 330, 640 430, 720 380" stroke="#94a3b8" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+  <text x="600" y="100" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18">solarmap.brenon.cloud → bratlas.com.br</text>
+  <text x="600" y="174" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="50" font-weight="700">Do telhado ao Brasil</text>
+  <text x="600" y="222" text-anchor="middle" fill="#a7f3d0" font-family="sans-serif" font-size="24">SolarMap e BR Atlas</text>
+  <text x="300" y="580" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="18">SOLARMAP</text>
+  <text x="880" y="580" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="18">BR ATLAS</text>
+</svg>

@@ -122,7 +122,63 @@
             :learnMoreUrl="service.learnMoreUrl"
             :demoUrl="service.demoUrl"
             :hostname="service.hostname"
+            :access="accessFor(service.id)"
           />
+        </div>
+      </Section>
+
+      <!-- What is available, by access tier -->
+      <Section
+        id="access"
+        :title="t('home.access.title')"
+        :description="t('home.access.description')"
+        contentClass="space-y-8"
+      >
+        <p class="text-sm uppercase tracking-widest text-emerald-400 -mt-4 mb-2">{{ t('home.access.eyebrow') }}</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            v-for="tier in accessTiers"
+            :key="tier.id"
+            class="rounded-xl bg-gray-800/50 ring-1 ring-white/10 p-5 flex flex-col"
+          >
+            <span
+              class="self-start inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1"
+              :class="tierBadgeClass(tier.id)"
+            >{{ t(`home.access.tiers.${tier.id}.title`) }}</span>
+            <p class="text-sm text-gray-400 mt-3 mb-4">{{ t(`home.access.tiers.${tier.id}.hint`) }}</p>
+
+            <ul class="space-y-3 text-sm">
+              <li v-for="item in tier.items" :key="localized(item.name)">
+                <a
+                  v-if="item.url"
+                  :href="item.url"
+                  :target="item.url.startsWith('http') ? '_blank' : null"
+                  :rel="item.url.startsWith('http') ? 'noopener noreferrer' : null"
+                  class="font-medium text-white hover:text-blue-300 transition-colors"
+                >{{ localized(item.name) }}</a>
+                <span v-else class="font-medium text-gray-200">{{ localized(item.name) }}</span>
+                <p class="text-gray-400 leading-snug">{{ localized(item.note) }}</p>
+              </li>
+            </ul>
+
+            <template v-if="tier.support.length">
+              <p class="text-xs uppercase tracking-wide text-gray-500 mt-6 mb-2">{{ t('home.access.support') }}</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="item in tier.support"
+                  :key="localized(item.name)"
+                  :title="localized(item.note)"
+                  class="rounded-md bg-gray-900/60 ring-1 ring-white/5 px-2 py-0.5 text-xs text-gray-300"
+                >{{ localized(item.name) }}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button :href="enrollmentUrl" variant="primary" withArrow>{{ t('home.access.cta') }}</Button>
+          <Button href="https://console.brenon.cloud/billing" variant="secondary" withArrow>{{ t('home.access.plans') }}</Button>
         </div>
       </Section>
 
@@ -154,6 +210,7 @@
               :color="service.color"
               :learnMoreUrl="service.learnMoreUrl"
               :demoUrl="service.demoUrl"
+              :access="accessFor(service.id)"
             />
           </div>
 
@@ -430,8 +487,27 @@ import Section from '../components/ui/Section.vue'
 import FlowLine from '../components/ui/FlowLine.vue'
 import { useServices } from '../composables/useServices'
 import { profile, visibleSocialLinks } from '../config/profile'
+import { ACCESS_TIERS, AVAILABILITY, accessFor } from '../config/service-access'
+import { ENROLLMENT_FLOW } from '../config/auth'
 
-const { t, tm } = useI18n()
+const { t, tm, locale } = useI18n()
+const enrollmentUrl = ENROLLMENT_FLOW
+
+const localized = (text) => typeof text === 'string' ? text : ((text && (text[locale.value] || text.en)) || '')
+
+const accessTiers = ACCESS_TIERS.map(id => ({
+  id,
+  items: AVAILABILITY.filter(item => item.tier === id && !item.support),
+  support: AVAILABILITY.filter(item => item.tier === id && item.support)
+}))
+
+const TIER_BADGES = {
+  public: 'bg-blue-500/15 text-blue-300 ring-blue-400/30',
+  free: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30',
+  paid: 'bg-amber-500/15 text-amber-300 ring-amber-400/30',
+  internal: 'bg-gray-500/15 text-gray-300 ring-gray-400/30'
+}
+const tierBadgeClass = (id) => TIER_BADGES[id]
 const { platformServices, productServices, loading, error, loadServices } = useServices()
 const photoFailed = ref(false)
 
