@@ -64,6 +64,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Card from './ui/Card.vue'
+import { ACCESS_CLASSES } from '../config/service-access'
 import { CheckmarkIcon, BoltIcon, CubeIcon, ChartIcon, SettingsIcon, WorkflowIcon, CloudStorageIcon, MapIcon, SunIcon, FuelIcon, GameIcon } from './icons/Icons.js'
 
 const { t } = useI18n()
@@ -105,12 +106,6 @@ const props = defineProps({
   }
 })
 
-const ACCESS_CLASSES = {
-  public: 'bg-blue-500/15 text-blue-300 ring-blue-400/30',
-  free: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30',
-  paid: 'bg-amber-500/15 text-amber-300 ring-amber-400/30',
-  internal: 'bg-gray-500/15 text-gray-300 ring-gray-400/30'
-}
 const accessClass = computed(() => ACCESS_CLASSES[props.access] || ACCESS_CLASSES.internal)
 
 const iconComponent = computed(() => {

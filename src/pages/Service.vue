@@ -40,6 +40,12 @@
             />
             <ServiceIcon v-else :type="service.icon" class="w-12 h-12 text-blue-400" />
           </div>
+          <div v-if="access" class="mb-4">
+            <span
+              class="inline-flex rounded-full px-3 py-0.5 text-xs font-medium ring-1"
+              :class="accessClass"
+            >{{ t(`serviceCard.access.${access}`) }}</span>
+          </div>
           <h1 class="text-4xl sm:text-5xl font-bold mb-4 text-white">{{ service.title }}</h1>
           <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">{{ service.description }}</p>
         </div>
@@ -51,9 +57,9 @@
         </div>
 
         <!-- Features & Use Cases Grid -->
-        <div class="grid lg:grid-cols-2 gap-12">
+        <div class="grid gap-12" :class="service.useCases?.length ? 'lg:grid-cols-2' : 'max-w-3xl mx-auto w-full'">
           <!-- Features -->
-          <div class="bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
+          <div v-if="service.features?.length" class="bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
             <h2 class="text-2xl font-semibold mb-8 text-white flex items-center gap-3">
               <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -71,7 +77,7 @@
           </div>
 
           <!-- Use Cases -->
-          <div class="bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
+          <div v-if="service.useCases?.length" class="bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8 border border-gray-700/50">
             <h2 class="text-2xl font-semibold mb-8 text-white flex items-center gap-3">
               <svg class="w-6 h-6 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
@@ -90,11 +96,11 @@
 
 
         <!-- Getting Started -->
-        <div class="bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-emerald-500/10 rounded-2xl p-8 border border-gray-700/50">
+        <div v-if="service.gettingStarted || service.quickStart" class="bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-emerald-500/10 rounded-2xl p-8 border border-gray-700/50">
           <h2 class="text-2xl font-semibold mb-6 text-white text-center">Getting Started</h2>
           <div class="max-w-4xl mx-auto">
             <div class="prose prose-invert prose-lg max-w-none">
-              <p v-html="service.gettingStarted"></p>
+              <p v-if="service.gettingStarted" v-html="service.gettingStarted"></p>
             </div>
             
             <!-- Quick Start Steps -->
@@ -169,6 +175,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import MermaidDiagram from '../components/MermaidDiagram.vue'
 import { useServices } from '../composables/useServices'
+import { accessFor, ACCESS_CLASSES } from '../config/service-access'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -176,6 +183,8 @@ const { loadService, createLocalizedServiceById, loading, error } = useServices(
 const serviceId = route.query.service
 const service = serviceId ? createLocalizedServiceById(serviceId) : ref(null)
 const isLanguageSwitching = ref(false)
+const access = accessFor(serviceId)
+const accessClass = ACCESS_CLASSES[access] || ''
 
 // Simple icon components
 const ServiceIcon = ({ type }) => {

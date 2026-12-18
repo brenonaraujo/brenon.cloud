@@ -1,4 +1,5 @@
 import { apiClient } from './client'
+import { moreServices } from './moreServices'
 
 /**
  * Services API Client
@@ -2620,7 +2621,8 @@ graph LR
 `,
         demoUrl: 'https://draw.brenon.cloud'
       }
-
+,
+      ...moreServices
     ]
   }
 }
