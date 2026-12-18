@@ -36,7 +36,7 @@ export const ACCESS_BY_SERVICE = {
   tiballz: 'public',
   'brnn-ai': 'free',
   'oficina-cloud': 'free',
-  profitt: 'paid',
+  profitt: 'free',
   vserver: 'internal',
   // platform
   'console-air': 'free',
