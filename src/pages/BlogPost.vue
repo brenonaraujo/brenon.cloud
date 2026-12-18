@@ -169,7 +169,11 @@ async function renderMermaid() {
       if (svgEl) {
         svgEl.style.display = 'block'
         svgEl.style.background = 'transparent'
-        svgEl.style.maxWidth = '100%'
+        // Never upscale: a tall, narrow diagram stretched to the column
+        // width turns into a wall. Cap at the diagram's own width.
+        const natural = svgEl.viewBox?.baseVal?.width
+        svgEl.style.maxWidth = natural ? `min(100%, ${Math.ceil(natural)}px)` : '100%'
+        svgEl.style.marginInline = 'auto'
       }
       el.classList.add('bg-gray-800/30', 'backdrop-blur-sm', 'rounded-xl', 'p-6', 'border', 'border-gray-700/50', 'overflow-x-auto')
     } catch (err) {
