@@ -20,7 +20,7 @@ All of that lives in a single platform. Its front door is the **console**, at [c
 
 Think of the AWS console, at home scale. You sign in once and find:
 
-- **Your services.** Each tile is a service your account can open. Free accounts see Draw, Akash Console Air, MinIO, SolarMap, BR Atlas, Tiballz, and Profitt. Basic or Pro subscribers also see their own Hermes instance. The team sees the operations tools.
+- **Your services.** Each tile is a service your account can open. Free accounts see Draw, Akash Console Air, MinIO, SolarMap, BR Atlas, Tiballz, Profitt, and OficinaCloud. Basic or Pro subscribers also see their own Hermes instance. The team sees the operations tools.
 - **Your account and plan.** Free, Basic (R$ 29.90/month), or Pro (R$ 79.90/month), with the subscription managed right there.
 - **Your Hermes.** On a paid plan you get an agent instance of your own, with its own disk, and talk to it from the console dock, by chat or terminal.
 - **Details for each service**, with last access, favorites, and notifications.

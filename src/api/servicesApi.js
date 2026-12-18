@@ -2145,8 +2145,8 @@ graph LR
           pt: 'OficinaCloud'
         },
         description: {
-          en: 'A simple multi-tenant SaaS for small and mid-size auto repair shops: customers, vehicles, service orders, and stock in one place — built to replace spreadsheets and WhatsApp chaos.',
-          pt: 'SaaS multi-tenant simples para oficinas de pequeno e médio porte: clientes, veículos, ordens de serviço e estoque num só lugar — feito para substituir planilha e bagunça no WhatsApp.'
+          en: 'A simple multi-tenant SaaS for small and mid-size auto repair shops: customers, vehicles, service orders, and stock in one place — built to replace spreadsheets and WhatsApp chaos. Sign in with your Brenon.Cloud account.',
+          pt: 'SaaS multi-tenant simples para oficinas de pequeno e médio porte: clientes, veículos, ordens de serviço e estoque num só lugar — feito para substituir planilha e bagunça no WhatsApp. Entre com sua conta Brenon.Cloud.'
         },
         icon: 'settings',
         color: 'orange',
@@ -2183,7 +2183,7 @@ graph LR
         ],
         quickStart: [
           { title: { en: 'Open OficinaCloud', pt: 'Abrir OficinaCloud' }, description: { en: 'Visit oficina.brenon.cloud', pt: 'Acesse oficina.brenon.cloud' } },
-          { title: { en: 'Create your shop', pt: 'Criar sua oficina' }, description: { en: 'Sign up free — no credit card', pt: 'Cadastre grátis — sem cartão' } },
+          { title: { en: 'Create your shop', pt: 'Criar sua oficina' }, description: { en: 'Free with your Brenon.Cloud account, no credit card', pt: 'Grátis com sua conta Brenon.Cloud, sem cartão' } },
           { title: { en: 'Add first OS', pt: 'Abrir primeira OS' }, description: { en: 'Register a vehicle and open a service order', pt: 'Cadastre um veículo e abra uma OS' } }
         ],
         gettingStarted: {
