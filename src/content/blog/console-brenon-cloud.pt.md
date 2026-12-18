@@ -20,7 +20,7 @@ Tudo isso mora numa plataforma só. A porta de entrada dela é o **console**, em
 
 Pense no console da AWS, numa escala de casa. Você entra uma vez e encontra:
 
-- **Os seus serviços.** Cada tile é um serviço que a sua conta pode abrir. Quem é Free vê Draw, Akash Console Air, MinIO, SolarMap, BR Atlas e Tiballz. Quem assina Basic ou Pro vê também a sua instância Hermes e o Profitt. A equipe vê as ferramentas de operação.
+- **Os seus serviços.** Cada tile é um serviço que a sua conta pode abrir. Quem é Free vê Draw, Akash Console Air, MinIO, SolarMap, BR Atlas, Tiballz e Profitt. Quem assina Basic ou Pro vê também a sua instância Hermes. A equipe vê as ferramentas de operação.
 - **A sua conta e o seu plano.** Free, Basic (R$ 29,90/mês) ou Pro (R$ 79,90/mês), com a assinatura gerenciada ali mesmo.
 - **O seu Hermes.** No plano pago você ganha uma instância do agente só sua, com disco próprio, e conversa com ela pelo dock do console, por chat ou por terminal.
 - **Detalhes de cada serviço**, com o último acesso, favoritos e notificações.
