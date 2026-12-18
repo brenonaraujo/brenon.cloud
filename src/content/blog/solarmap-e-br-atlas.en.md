@@ -108,4 +108,4 @@ The Atlas gets better with every dataset that comes in. If you work at a city ha
 - **[bratlas.com.br](https://bratlas.com.br)**: BR Atlas.
 - **[solarmap.brenon.cloud](https://solarmap.brenon.cloud)**: SolarMap.
 - **[Octamap](/blog/octamap-como-nasceu)**: how the fuel station map was born.
-- **[Plans and access](/#access)**: what is free and what is paid on Brenon Cloud.
+- **[Products and services](/#products)**: what is public, free tier, Basic and Pro, and internal only on Brenon Cloud.

@@ -108,4 +108,4 @@ O Atlas fica melhor a cada base que entra. Se você trabalha numa prefeitura, nu
 - **[bratlas.com.br](https://bratlas.com.br)**: o BR Atlas.
 - **[solarmap.brenon.cloud](https://solarmap.brenon.cloud)**: o SolarMap.
 - **[Octamap](/blog/octamap-como-nasceu)**: como nasceu o mapa de postos.
-- **[Planos e acesso](/#access)**: o que é grátis e o que é pago na Brenon Cloud.
+- **[Produtos e serviços](/#products)**: o que é público, free tier, Basic e Pro, e somente interno na Brenon Cloud.
