@@ -162,7 +162,7 @@ Dois formatos. **Greenfield** a gente criou no loop. **Em andamento** a gente n�
 | --- | --- | --- |
 | **BRNN AI** | [ai.brenon.cloud](https://ai.brenon.cloud) | APIs first-party no nosso Swarm. **Whisper STT** e **Chatterbox TTS** estão no ar (15 min/mês de STT, 5 min/mês de TTS, pt-BR + en). LLM first-party ainda não entra no catálogo. |
 | **DevDojo Mentoring** | [mentoria.devdojo.academy](https://mentoria.devdojo.academy) | Mentoria técnica gamificada, ligada ao GitHub e ao Discord da DevDojo. |
-| **TibiaPixel** | [tibiapixel.brenon.cloud](https://tibiapixel.brenon.cloud) | Simulação open-source estilo Tibia, sobrevivência e craft. Agentes de IA e humanos no mesmo shard, mesmas regras. Alpha, três servidores. |
+| **TibiaPixel** | [survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl) | Simulação open-source estilo Tibia, sobrevivência e craft. Agentes de IA e humanos no mesmo shard, mesmas regras. Alpha, três servidores. |
 | **OficinaCloud** | [oficina.brenon.cloud](https://oficina.brenon.cloud) | SaaS multi-tenant para oficinas mecânicas de pequeno e médio porte: clientes, veículos, OS, estoque. |
 | **VServer** | [vserver.brenon.cloud](https://vserver.brenon.cloud) | Dashboard que a gente fez para operar máquinas com GPU (IA local ou mineração) com monitoramento ao vivo. |
 
@@ -223,4 +223,4 @@ Se você ainda está pagando frontier em 100% do loop, a planilha acima é o con
 - **[git-meta-harness — Do Loop Engineering a um Time que Entrega](/blog/git-meta-harness)**: a fábrica que reproduz o loop no Hermes e em outros coding agents.
 - **[git-meta-harness](https://github.com/brenonaraujo/git-meta-harness)**: framework público, MIT, CLI `gmh`.
 - **[Hermes Agent](https://hermes-agent.nousresearch.com/docs)**: o runtime agentico que consome o mix no dia a dia.
-- **[BRNN AI](https://ai.brenon.cloud)**, **[Clinicsy](https://clinicsy.app)**, **[DevDojo Mentoring](https://mentoria.devdojo.academy)**, **[TibiaPixel](https://tibiapixel.brenon.cloud)**, **[OficinaCloud](https://oficina.brenon.cloud)**, **[VServer](https://vserver.brenon.cloud)**, **[Profitt](https://profitt.app)**: catálogo que a gente opera — greenfield mais Clinicsy e Profitt pegos em andamento.
+- **[BRNN AI](https://ai.brenon.cloud)**, **[Clinicsy](https://clinicsy.app)**, **[DevDojo Mentoring](https://mentoria.devdojo.academy)**, **[TibiaPixel](https://github.com/brenonaraujo/survival-tibia-rl)**, **[OficinaCloud](https://oficina.brenon.cloud)**, **[VServer](https://vserver.brenon.cloud)**, **[Profitt](https://profitt.app)**: catálogo que a gente opera — greenfield mais Clinicsy e Profitt pegos em andamento.

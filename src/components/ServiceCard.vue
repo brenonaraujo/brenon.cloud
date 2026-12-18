@@ -11,6 +11,11 @@
         <div class="min-w-0">
           <h3 class="text-lg font-semibold leading-snug">{{ title }}</h3>
           <p v-if="hostname" class="text-xs text-gray-500 mt-1 truncate font-mono">{{ hostname }}</p>
+          <span
+            v-if="access"
+            class="mt-2 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ring-1"
+            :class="accessClass"
+          >{{ t(`serviceCard.access.${access}`) }}</span>
         </div>
       </div>
     </template>
@@ -59,7 +64,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Card from './ui/Card.vue'
-import { CheckmarkIcon, BoltIcon, CubeIcon, ChartIcon, SettingsIcon, WorkflowIcon, CloudStorageIcon } from './icons/Icons.js'
+import { CheckmarkIcon, BoltIcon, CubeIcon, ChartIcon, SettingsIcon, WorkflowIcon, CloudStorageIcon, MapIcon, SunIcon, FuelIcon, GameIcon } from './icons/Icons.js'
 
 const { t } = useI18n()
 
@@ -92,8 +97,21 @@ const props = defineProps({
     type: String,
     required: false,
     default: ''
+  },
+  access: {
+    type: String,
+    required: false,
+    default: null
   }
 })
+
+const ACCESS_CLASSES = {
+  public: 'bg-blue-500/15 text-blue-300 ring-blue-400/30',
+  free: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30',
+  paid: 'bg-amber-500/15 text-amber-300 ring-amber-400/30',
+  internal: 'bg-gray-500/15 text-gray-300 ring-gray-400/30'
+}
+const accessClass = computed(() => ACCESS_CLASSES[props.access] || ACCESS_CLASSES.internal)
 
 const iconComponent = computed(() => {
   const icons = {
@@ -104,6 +122,10 @@ const iconComponent = computed(() => {
     settings: SettingsIcon,
     workflow: WorkflowIcon,
     cloudstorage: CloudStorageIcon,
+    map: MapIcon,
+    sun: SunIcon,
+    fuel: FuelIcon,
+    game: GameIcon,
     // legacy PascalCase ids from older mock data
     ShieldCheckIcon: CheckmarkIcon,
     ServerIcon: CubeIcon,

@@ -170,7 +170,7 @@ O balanço não é "um lab que custa US$ 20". É um lab que também é um proved
 
 - **Pra operar a cloud:** ~US$ 20 de SaaS pago, energia abaixo de um dólar sem a caixa de GPU, ou ~US$ 80 com as duas GPUs, hoje pagas pela mineração, com ~US$ 10 de sobra.
 - **Pra continuar evoluindo no meu ritmo:** + ~US$ 150 de modelo. Esse recibo eu já escrevi.
-- **Entrando:** ~US$ 100 do Clinicsy, mais o que as GPUs pagam a mais na mineração, mais o que não vira fatura (estudo, família, mentoria, [OficinaCloud](https://oficina.brenon.cloud), [TibiaPixel](https://tibiapixel.brenon.cloud), identidade em [auth.brenon.cloud](https://auth.brenon.cloud)).
+- **Entrando:** ~US$ 100 do Clinicsy, mais o que as GPUs pagam a mais na mineração, mais o que não vira fatura (estudo, família, mentoria, [OficinaCloud](https://oficina.brenon.cloud), [TibiaPixel](https://github.com/brenonaraujo/survival-tibia-rl), identidade em [auth.brenon.cloud](https://auth.brenon.cloud)).
 
 Se você conta a IA como opcional e o Clinicsy como o primeiro cliente de verdade, a cloud não é conta de vaidade. É barata de manter, e já tem produto pagando um pedaço grande da luz.
 

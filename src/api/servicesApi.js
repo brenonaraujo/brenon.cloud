@@ -1784,6 +1784,286 @@ graph TD
         demoUrl: 'https://akash.brenon.cloud'
       },
       {
+        id: 'bratlas',
+        category: 'product',
+        title: {
+          en: 'BR Atlas: Brazil’s public data on one map',
+          pt: 'BR Atlas: os dados públicos do Brasil num mapa só'
+        },
+        shortName: {
+          en: 'BR Atlas',
+          pt: 'BR Atlas'
+        },
+        description: {
+          en: 'Ask about a place and see on the map what the public data says about it: services, leisure, mobility, floods, sun, and climate. Every answer shows its source and its limits.',
+          pt: 'Pergunte sobre um lugar e veja no mapa o que os dados públicos dizem dele: serviços, lazer, mobilidade, cheias, sol e clima. Cada resposta mostra a fonte e os limites.'
+        },
+        icon: 'map',
+        color: 'emerald',
+        learnMoreUrl: '/service?service=bratlas',
+        hostname: 'bratlas.com.br',
+        features: [
+          { en: 'One map that brings together public data you can place on a point', pt: 'Um mapa que junta os dados públicos que dá para pôr num ponto' },
+          { en: 'Ask in plain words: “Is it worth buying here?”, “Has it ever flooded?”', pt: 'Pergunte do seu jeito: “vale comprar aqui?”, “já alagou?”' },
+          { en: 'Every answer cites the source and says what the data does not cover', pt: 'Cada resposta cita a fonte e diz o que o dado não cobre' },
+          { en: 'Free layers and examples, no account needed', pt: 'Camadas e exemplos grátis, sem conta' },
+          { en: 'Two free credits on sign-up for your own analyses', pt: 'Dois créditos grátis ao criar a conta para as suas análises' },
+          { en: 'Hands roofs over to SolarMap and routes over to Octamap', pt: 'Passa o telhado para o SolarMap e a rota para o Octamap' }
+        ],
+        useCases: [
+          {
+            title: { en: 'Before buying or renting', pt: 'Antes de comprar ou alugar' },
+            description: {
+              en: 'Check what is around the address, how it moves, and what the record says about floods before the visit, not after the contract.',
+              pt: 'Veja o que há em volta do endereço, como se chega e o que o histórico diz de cheias antes da visita, não depois do contrato.'
+            }
+          },
+          {
+            title: { en: 'Living without a car', pt: 'Viver sem carro' },
+            description: {
+              en: 'Schools, hospitals, pharmacies, markets, and transit around the point, with distances.',
+              pt: 'Escolas, hospitais, farmácias, mercados e transporte em volta do ponto, com as distâncias.'
+            }
+          },
+          {
+            title: { en: 'Is solar worth it here?', pt: 'Vale pôr painel solar aqui?' },
+            description: {
+              en: 'Draw the roof, see the sun the place gets, and carry on the plan in SolarMap.',
+              pt: 'Desenhe o telhado, veja o sol que o lugar recebe e continue o plano no SolarMap.'
+            }
+          }
+        ],
+        integrations: [
+          { name: 'SolarMap', description: { en: 'Roof outline goes straight to the solar planner', pt: 'O contorno do telhado vai direto para o planejador solar' } },
+          { name: 'Octamap', description: { en: 'Road routes and fuel stations along the way', pt: 'Rotas pela estrada e postos no caminho' } },
+          { name: 'Brenon Cloud account', description: { en: 'Same sign-in as the rest of the house', pt: 'O mesmo login do resto da casa' } }
+        ],
+        quickStart: [
+          { title: { en: 'Open the map', pt: 'Abrir o mapa' }, description: { en: 'Visit bratlas.com.br, no account needed', pt: 'Acesse bratlas.com.br, sem conta' } },
+          { title: { en: 'Pick a place', pt: 'Escolher um lugar' }, description: { en: 'Search an address or tap the map', pt: 'Busque um endereço ou toque no mapa' } },
+          { title: { en: 'Ask', pt: 'Perguntar' }, description: { en: 'Try a free example or use your two credits', pt: 'Teste um exemplo grátis ou use seus dois créditos' } }
+        ],
+        gettingStarted: {
+          en: 'BR Atlas is where we gather every piece of public data, or data shared with us, that can be placed on the map. <a href="https://bratlas.com.br" class="text-emerald-400 hover:underline" target="_blank" rel="noopener noreferrer">Open the map</a> or read <a href="/blog/solarmap-e-br-atlas" class="text-emerald-400 hover:underline">how it came out of SolarMap</a>.',
+          pt: 'O BR Atlas é onde juntamos todo dado público, ou compartilhado com a gente, que dá para pôr no mapa. <a href="https://bratlas.com.br" class="text-emerald-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra o mapa</a> ou leia <a href="/blog/solarmap-e-br-atlas" class="text-emerald-400 hover:underline">como ele nasceu do SolarMap</a>.'
+        },
+        mermaidDiagram: `
+graph LR
+    A[Pergunta sobre um lugar] --> B[BR Atlas]
+    C[Dados públicos] --> B
+    D[Dados compartilhados] --> B
+    B --> E[Resposta no mapa com fonte]
+    B --> F[SolarMap]
+    B --> G[Octamap]
+    style B fill:#10b981,stroke:#059669,color:#fff
+`,
+        demoUrl: 'https://bratlas.com.br'
+      },
+      {
+        id: 'octamap',
+        category: 'product',
+        title: {
+          en: 'Octamap: fuel station reputation on a map',
+          pt: 'Octamap: a reputação dos postos no mapa'
+        },
+        shortName: {
+          en: 'Octamap',
+          pt: 'Octamap'
+        },
+        description: {
+          en: 'A fuel station map that puts the official ANP quality samples, the latest price collection, and the Google rating on the same card. Filter by fuel, premium brand, or octane.',
+          pt: 'Mapa de postos que junta na mesma ficha a amostra oficial de qualidade da ANP, o preço da última coleta e a nota do Google. Filtre por combustível, premium de marca ou octanagem.'
+        },
+        icon: 'fuel',
+        color: 'orange',
+        learnMoreUrl: '/service?service=octamap',
+        image: 'https://octamap.app/favicon.ico',
+        hostname: 'octamap.app',
+        features: [
+          { en: 'ANP quality samples, price, and Google rating on one card', pt: 'Amostra da ANP, preço e nota do Google na mesma ficha' },
+          { en: 'Filter by fuel, premium brand (Podium, Ipimax Pro, V-Power Racing), and octane', pt: 'Filtro por combustível, premium de marca (Podium, Ipimax Pro, V-Power Racing) e octanagem' },
+          { en: 'Routes tab: stations and tolls along the trip', pt: 'Aba Rotas: postos e pedágios no caminho da viagem' },
+          { en: 'Alerts when a favorite station changes price or runs out', pt: 'Avisos quando o posto favorito muda o preço ou fica sem o combustível' },
+          { en: 'iOS, Android, and web; the map opens without an account', pt: 'iOS, Android e web; o mapa abre sem conta' },
+          { en: 'Independent app, every number labeled with its source', pt: 'App independente, cada número rotulado com a origem' }
+        ],
+        useCases: [
+          {
+            title: { en: 'Where is the premium fuel?', pt: 'Onde tem a premium?' },
+            description: {
+              en: 'Find which stations actually sell the high-octane fuel your car asks for before leaving home.',
+              pt: 'Descubra quais postos vendem de fato a gasolina de alta octanagem que o seu carro pede antes de sair de casa.'
+            }
+          },
+          {
+            title: { en: 'Road trips', pt: 'Viagens' },
+            description: {
+              en: 'Plan the stops by where the fuel you want is, with tolls and fuel cost for the whole route.',
+              pt: 'Planeje as paradas pelos postos que têm o combustível que você quer, com pedágio e custo de combustível da viagem.'
+            }
+          }
+        ],
+        integrations: [
+          { name: 'ANP open data', description: { en: 'Quality monitoring program and price collection', pt: 'Programa de monitoramento da qualidade e coleta de preços' } },
+          { name: 'Brenon Cloud lab', description: { en: 'API and route engine run on our own cluster', pt: 'A API e o motor de rotas rodam no nosso cluster' } },
+          { name: 'BR Atlas', description: { en: 'Trip and station layers reused in the Atlas', pt: 'Rotas e postos reaproveitados no Atlas' } }
+        ],
+        quickStart: [
+          { title: { en: 'Download', pt: 'Baixar' }, description: { en: 'App Store, Google Play, or octamap.app/app', pt: 'App Store, Google Play ou octamap.app/app' } },
+          { title: { en: 'Filter', pt: 'Filtrar' }, description: { en: 'Pick the fuel you want', pt: 'Escolha o combustível que você quer' } },
+          { title: { en: 'Open the card', pt: 'Abrir a ficha' }, description: { en: 'See samples, price, and rating side by side', pt: 'Veja amostra, preço e nota lado a lado' } }
+        ],
+        gettingStarted: {
+          en: 'Octamap is free on <a href="https://apps.apple.com/app/id6828242352" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">App Store</a>, <a href="https://play.google.com/store/apps/details?id=app.octamap.android" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Google Play</a>, and the web at <a href="https://octamap.app" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">octamap.app</a>. Read <a href="/blog/octamap-como-nasceu" class="text-orange-400 hover:underline">how it was born</a>.',
+          pt: 'O Octamap é grátis na <a href="https://apps.apple.com/app/id6828242352" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">App Store</a>, no <a href="https://play.google.com/store/apps/details?id=app.octamap.android" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Google Play</a> e na web em <a href="https://octamap.app" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">octamap.app</a>. Leia <a href="/blog/octamap-como-nasceu" class="text-orange-400 hover:underline">como ele nasceu</a>.'
+        },
+        mermaidDiagram: `
+graph LR
+    A[Amostras da ANP] --> D[Ficha do posto]
+    B[Coleta de preços] --> D
+    C[Nota do Google] --> D
+    D --> E[App iOS e Android]
+    D --> F[octamap.app]
+    style D fill:#f97316,stroke:#ea580c,color:#fff
+`,
+        demoUrl: 'https://octamap.app'
+      },
+      {
+        id: 'solarmap',
+        category: 'product',
+        title: {
+          en: 'SolarMap: Brazil’s solar atlas and roof planner',
+          pt: 'SolarMap: atlas solar do Brasil e projeto de telhado'
+        },
+        shortName: {
+          en: 'SolarMap',
+          pt: 'SolarMap'
+        },
+        description: {
+          en: 'Check the solar irradiation anywhere in Brazil, draw your roof on the satellite image, and estimate generation, costs, and payback. Free PDF report.',
+          pt: 'Consulte a irradiação solar em qualquer ponto do Brasil, desenhe o telhado na imagem de satélite e estime geração, custos e retorno. Relatório em PDF grátis.'
+        },
+        icon: 'sun',
+        color: 'yellow',
+        learnMoreUrl: '/service?service=solarmap',
+        hostname: 'solarmap.brenon.cloud',
+        features: [
+          { en: 'Irradiation map of Brazil over satellite imagery', pt: 'Mapa de irradiação do Brasil sobre imagem de satélite' },
+          { en: 'Draw one or more roof areas of the same property', pt: 'Desenhe uma ou mais áreas de telhado da mesma propriedade' },
+          { en: 'Consumption from your bills or by appliance', pt: 'Consumo pelas contas de luz ou por aparelho' },
+          { en: 'Grid-tied and off-grid scenarios', pt: 'Cenários conectados à rede ou isolados' },
+          { en: 'Free 8-page PDF with monthly generation and maintenance plan', pt: 'PDF grátis de oito páginas com geração mensal e plano de manutenção' },
+          { en: 'Projects saved in your Brenon Cloud account', pt: 'Projetos salvos na sua conta Brenon Cloud' }
+        ],
+        useCases: [
+          {
+            title: { en: 'Before calling an installer', pt: 'Antes de chamar o instalador' },
+            description: {
+              en: 'Arrive at the quote knowing how much your roof can generate and what a fair payback looks like.',
+              pt: 'Chegue ao orçamento sabendo quanto o seu telhado gera e qual é um retorno razoável.'
+            }
+          },
+          {
+            title: { en: 'Compare scenarios', pt: 'Comparar cenários' },
+            description: {
+              en: 'Save a copy and change panels, losses, or tariff to see what moves the result.',
+              pt: 'Salve uma cópia e troque painéis, perdas ou tarifa para ver o que mexe no resultado.'
+            }
+          }
+        ],
+        integrations: [
+          { name: 'BR Atlas', description: { en: 'Roofs drawn in the Atlas open here', pt: 'Telhados desenhados no Atlas abrem aqui' } },
+          { name: 'Brenon Cloud account', description: { en: 'Google or e-mail sign-in, same identity as the house', pt: 'Login com Google ou e-mail, a mesma identidade da casa' } }
+        ],
+        quickStart: [
+          { title: { en: 'Sign in', pt: 'Entrar' }, description: { en: 'Google or e-mail', pt: 'Google ou e-mail' } },
+          { title: { en: 'Draw the roof', pt: 'Desenhar o telhado' }, description: { en: 'Mark the corners on the satellite image', pt: 'Marque os cantos na imagem de satélite' } },
+          { title: { en: 'Get the PDF', pt: 'Gerar o PDF' }, description: { en: 'Generation, costs, and maintenance', pt: 'Geração, custos e manutenção' } }
+        ],
+        gettingStarted: {
+          en: 'SolarMap is free with a Brenon Cloud account. <a href="https://solarmap.brenon.cloud" class="text-yellow-400 hover:underline" target="_blank" rel="noopener noreferrer">Simulate your roof</a> or read <a href="/blog/solarmap-e-br-atlas" class="text-yellow-400 hover:underline">the story behind it</a>.',
+          pt: 'O SolarMap é grátis com uma conta Brenon Cloud. <a href="https://solarmap.brenon.cloud" class="text-yellow-400 hover:underline" target="_blank" rel="noopener noreferrer">Simule o seu telhado</a> ou leia <a href="/blog/solarmap-e-br-atlas" class="text-yellow-400 hover:underline">a história por trás dele</a>.'
+        },
+        mermaidDiagram: `
+graph LR
+    A[Ponto no mapa] --> B[Irradiação]
+    B --> C[Telhado desenhado]
+    C --> D[Consumo]
+    D --> E[Sistema e custos]
+    E --> F[Relatório em PDF]
+    style C fill:#eab308,stroke:#ca8a04,color:#111
+`,
+        demoUrl: 'https://solarmap.brenon.cloud'
+      },
+      {
+        id: 'tiballz',
+        category: 'product',
+        title: {
+          en: 'Tiballz: 3D Ki battle royale in the browser',
+          pt: 'Tiballz: battle royale de Ki em 3D no navegador'
+        },
+        shortName: {
+          en: 'Tiballz',
+          pt: 'Tiballz'
+        },
+        description: {
+          en: 'Free 3D battle royale in the browser: 5-minute matches, five classes, flight, transformations, and the 7 Star Spheres. An authoritative online server, real players first and bots filling the arena.',
+          pt: 'Battle royale 3D grátis no navegador: partidas de 5 minutos, cinco classes, voo, transformações e as 7 Esferas Estelares. Servidor online autoritativo, jogadores reais primeiro e bots completando a arena.'
+        },
+        icon: 'game',
+        color: 'purple',
+        learnMoreUrl: '/service?service=tiballz',
+        hostname: 'tiballz.com',
+        features: [
+          { en: 'Authoritative game server: the server decides every hit, the client only draws', pt: 'Servidor de jogo autoritativo: o servidor decide cada golpe, o cliente só desenha' },
+          { en: 'Matchmaking queue, solo, duo, or squad', pt: 'Fila de partidas, solo, dupla ou esquadrão' },
+          { en: 'Career, ranks, and leaderboard saved per account', pt: 'Carreira, patentes e ranking salvos por conta' },
+          { en: 'Economy and live tuning through its own control plane', pt: 'Economia e ajustes ao vivo pelo próprio control plane' },
+          { en: 'Play as a guest, keep the progress when you sign up', pt: 'Jogue como convidado e mantenha o progresso ao criar a conta' },
+          { en: 'No download: runs in the browser', pt: 'Sem baixar nada: roda no navegador' }
+        ],
+        useCases: [
+          {
+            title: { en: 'More than a browser game', pt: 'Mais que um joguinho de navegador' },
+            description: {
+              en: 'Real-time multiplayer over WebSocket, server-side simulation, anti-cheat by design, telemetry, and balancing tools running on the same cluster as our products.',
+              pt: 'Multiplayer em tempo real por WebSocket, simulação no servidor, trapaça barrada por desenho, telemetria e ferramentas de balanceamento rodando no mesmo cluster dos nossos produtos.'
+            }
+          },
+          {
+            title: { en: 'Quick match after work', pt: 'Partida rápida depois do trabalho' },
+            description: {
+              en: 'Five minutes, a full arena, and your rank moving.',
+              pt: 'Cinco minutos, arena cheia e a sua patente subindo.'
+            }
+          }
+        ],
+        integrations: [
+          { name: 'Brenon Cloud account', description: { en: 'Same sign-in as the house, plus Google', pt: 'O mesmo login da casa, mais Google' } },
+          { name: 'Docker Swarm', description: { en: 'Game server and control plane on the GPU node', pt: 'Servidor do jogo e control plane no nó com GPU' } },
+          { name: 'Analytics', description: { en: 'Funnel and telemetry on our own Umami', pt: 'Funil e telemetria no nosso Umami' } }
+        ],
+        quickStart: [
+          { title: { en: 'Open', pt: 'Abrir' }, description: { en: 'Visit tiballz.com on a computer', pt: 'Acesse tiballz.com no computador' } },
+          { title: { en: 'Create your fighter', pt: 'Criar o guerreiro' }, description: { en: 'Pick a class and a look', pt: 'Escolha classe e visual' } },
+          { title: { en: 'Queue', pt: 'Entrar na fila' }, description: { en: 'The match starts within seconds', pt: 'A partida começa em segundos' } }
+        ],
+        gettingStarted: {
+          en: 'Tiballz is in open Alpha: free, in the browser, no download. <a href="https://tiballz.com" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Join a match</a>.',
+          pt: 'O Tiballz está em Alpha aberto: grátis, no navegador, sem baixar nada. <a href="https://tiballz.com" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Entre numa partida</a>.'
+        },
+        mermaidDiagram: `
+graph LR
+    A[Jogadores no navegador] -->|WebSocket| B[Servidor autoritativo]
+    B --> C[Simulação da partida]
+    B --> D[Fila e bots]
+    B --> E[Carreira e ranking]
+    F[Control plane] --> B
+    style B fill:#9333ea,stroke:#7c3aed,color:#fff
+`,
+        demoUrl: 'https://tiballz.com'
+      },
+      {
         id: 'brnn-ai',
         category: 'product',
         title: {

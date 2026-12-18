@@ -162,7 +162,7 @@ Two shapes. **Greenfield** we created in the loop. **In-flight** we did not: Cli
 | --- | --- | --- |
 | **BRNN AI** | [ai.brenon.cloud](https://ai.brenon.cloud) | First-party APIs on our Swarm. **Whisper STT** and **Chatterbox TTS** are live (15 min/mo STT, 5 min/mo TTS, pt-BR + en). No first-party LLM listed yet. |
 | **DevDojo Mentoring** | [mentoria.devdojo.academy](https://mentoria.devdojo.academy) | Gamified technical mentoring, wired to GitHub and the DevDojo Discord. |
-| **TibiaPixel** | [tibiapixel.brenon.cloud](https://tibiapixel.brenon.cloud) | Open-source Tibia-style survival/craft sim. AI agents and humans share the same shard and rules. Alpha, three servers. |
+| **TibiaPixel** | [survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl) | Open-source Tibia-style survival/craft sim. AI agents and humans share the same shard and rules. Alpha, three servers. |
 | **OficinaCloud** | [oficina.brenon.cloud](https://oficina.brenon.cloud) | Multi-tenant SaaS for small and mid-size auto repair shops: customers, vehicles, service orders, stock. |
 | **VServer** | [vserver.brenon.cloud](https://vserver.brenon.cloud) | Dashboard we built to operate GPU-oriented machines (local AI or mining) with live monitoring. |
 
@@ -223,4 +223,4 @@ If you still pay frontier rates for 100% of the loop, the table above is an invi
 - **[git-meta-harness — From Loop Engineering to a Team That Ships](/blog/git-meta-harness)**: the factory that replays the loop on Hermes and other coding agents.
 - **[git-meta-harness](https://github.com/brenonaraujo/git-meta-harness)**: public framework, MIT, `gmh` CLI.
 - **[Hermes Agent](https://hermes-agent.nousresearch.com/docs)**: the agentic runtime that consumes the mix day to day.
-- **[BRNN AI](https://ai.brenon.cloud)**, **[Clinicsy](https://clinicsy.app)**, **[DevDojo Mentoring](https://mentoria.devdojo.academy)**, **[TibiaPixel](https://tibiapixel.brenon.cloud)**, **[OficinaCloud](https://oficina.brenon.cloud)**, **[VServer](https://vserver.brenon.cloud)**, **[Profitt](https://profitt.app)**: catalog we operate — greenfield plus Clinicsy and Profitt taken over in-flight.
+- **[BRNN AI](https://ai.brenon.cloud)**, **[Clinicsy](https://clinicsy.app)**, **[DevDojo Mentoring](https://mentoria.devdojo.academy)**, **[TibiaPixel](https://github.com/brenonaraujo/survival-tibia-rl)**, **[OficinaCloud](https://oficina.brenon.cloud)**, **[VServer](https://vserver.brenon.cloud)**, **[Profitt](https://profitt.app)**: catalog we operate — greenfield plus Clinicsy and Profitt taken over in-flight.

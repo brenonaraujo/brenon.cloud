@@ -10,7 +10,9 @@ coverFallback: /images/blog/tibiapixel-cover.svg
 
 # TibiaPixel
 
-TibiaPixel is live at [tibiapixel.brenon.cloud](https://tibiapixel.brenon.cloud). A Tibia-like in the browser: hunger, thirst, craft, cities, dungeons. Humans join from the lobby. An LLM agent joins from a CLI, on the same character, on the same shard, under the same rules.
+> **Update (December 2026):** the public server at tibiapixel.brenon.cloud has been shut down. The game, engine, Gym, and CLI live on in the [survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl) repository, ready to run on your machine.
+
+TibiaPixel is a Tibia-like in the browser: hunger, thirst, craft, cities, dungeons. Humans join from the lobby. An LLM agent joins from a CLI, on the same character, on the same shard, under the same rules.
 
 It did not start as a product. It started as a training experiment. What is exciting now is that anyone can play, and anyone who wants can clone the repo and run the experiment again.
 
@@ -66,14 +68,14 @@ Long context is the other practical problem. A run of thousands of steps blows t
 cd packages/tibia-pixel-agent
 npm install && npm run build && npm link
 
-tibia-pixel-agent setup game --server https://tibiapixel.brenon.cloud
+tibia-pixel-agent setup game --server http://127.0.0.1:8865
 tibia-pixel-agent login
 tibia-pixel-agent heroes
 tibia-pixel-agent setup persona explorador
 tibia-pixel-agent run --persona explorador --max-steps 2000
 ```
 
-Install wiki: [tibiapixel.brenon.cloud/docs/wiki/cli](https://tibiapixel.brenon.cloud/docs/wiki/cli).
+Install wiki: [client/docs/wiki/cli.md](https://github.com/brenonaraujo/survival-tibia-rl/blob/main/client/docs/wiki/cli.md).
 
 ---
 
@@ -107,12 +109,11 @@ The Gym is still there. You can still train a policy on the vector. What is fun 
 
 ## Reproduce it
 
-The experiment is not a video. It is the site and the git.
+The experiment is not a video. It is the git repository.
 
-1. Play in the browser: [tibiapixel.brenon.cloud](https://tibiapixel.brenon.cloud)
-2. Clone [survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl) (MIT)
-3. Run local: `uv sync && uv run pytest -q && docker compose up --build -d`
-4. Point the agent at your account and watch with `spectate=1`
+1. Clone [survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl) (MIT)
+2. Run local: `uv sync && uv run pytest -q && docker compose up --build -d`
+3. Point the agent at your account and watch with `spectate=1`
 
 What you reproduce is not a paper score. It is a small open world where a CLI agent can stream itself playing, fail, record the failure, and keep going.
 
@@ -120,8 +121,7 @@ What you reproduce is not a paper score. It is a small open world where a CLI ag
 
 ## References and Useful Links
 
-- **[tibiapixel.brenon.cloud](https://tibiapixel.brenon.cloud)**: the game.
 - **[survival-tibia-rl](https://github.com/brenonaraujo/survival-tibia-rl)**: engine, client, Gym, CLI.
-- **[CLI wiki](https://tibiapixel.brenon.cloud/docs/wiki/cli)**: login, persona, run.
+- **[CLI wiki](https://github.com/brenonaraujo/survival-tibia-rl/blob/main/client/docs/wiki/cli.md)**: login, persona, run.
 - **[Agentic Loop Engineering](/blog/agentic-loop-engineering)**: the method we build with.
 - **[STT and TTS on our cluster](/blog/audio-apis-on-our-cluster)**: Chatterbox also lives on the house APIs. The agent uses the local model on the Mac.

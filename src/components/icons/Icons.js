@@ -302,3 +302,27 @@ export const GridIcon = strokeIcon('GridIcon', [
   h('rect', { x: '3', y: '14', width: '7', height: '7', rx: '1' }),
   h('rect', { x: '14', y: '14', width: '7', height: '7', rx: '1' })
 ])
+export const MapIcon = strokeIcon('MapIcon', [
+  h('path', { d: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z' }),
+  h('path', { d: 'M9 4v14' }),
+  h('path', { d: 'M15 6v14' })
+])
+
+export const SunIcon = strokeIcon('SunIcon', [
+  h('circle', { cx: '12', cy: '12', r: '4' }),
+  h('path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41' })
+])
+
+export const FuelIcon = strokeIcon('FuelIcon', [
+  h('path', { d: 'M3 22h12' }),
+  h('path', { d: 'M4 22V4a2 2 0 012-2h6a2 2 0 012 2v18' }),
+  h('path', { d: 'M4 10h10' }),
+  h('path', { d: 'M14 13h2a2 2 0 012 2v3a1.5 1.5 0 003 0V8l-3-3' })
+])
+
+export const GameIcon = strokeIcon('GameIcon', [
+  h('rect', { x: '2', y: '7', width: '20', height: '11', rx: '4' }),
+  h('path', { d: 'M7 11v3M5.5 12.5h3' }),
+  h('circle', { cx: '16', cy: '11.5', r: '1' }),
+  h('circle', { cx: '18', cy: '14', r: '1' })
+])
