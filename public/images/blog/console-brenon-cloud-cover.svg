@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1f2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="600" y="96" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18">console.brenon.cloud</text>
+  <text x="600" y="166" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="48" font-weight="700">O console da Brenon Cloud</text>
+  <text x="600" y="214" text-anchor="middle" fill="#93c5fd" font-family="sans-serif" font-size="24">lançar produto rápido, seguro e sem derrubar o que já roda</text>
+  <g font-family="monospace">
+    <rect x="110" y="290" width="440" height="230" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+    <text x="330" y="328" text-anchor="middle" fill="#93c5fd" font-size="17" font-weight="700">CONTROL PLANE</text>
+    <text x="330" y="372" text-anchor="middle" fill="#cbd5e1" font-size="15">console · catálogo</text>
+    <text x="330" y="404" text-anchor="middle" fill="#cbd5e1" font-size="15">identidade · cobrança</text>
+    <text x="330" y="436" text-anchor="middle" fill="#cbd5e1" font-size="15">deploy · provisionamento</text>
+    <text x="330" y="488" text-anchor="middle" fill="#64748b" font-size="13">pode piscar</text>
+    <rect x="650" y="290" width="440" height="230" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <text x="870" y="328" text-anchor="middle" fill="#6ee7b7" font-size="17" font-weight="700">DATA PLANE</text>
+    <text x="870" y="372" text-anchor="middle" fill="#cbd5e1" font-size="15">Octamap · BR Atlas · SolarMap</text>
+    <text x="870" y="404" text-anchor="middle" fill="#cbd5e1" font-size="15">Tiballz · Hermes · Draw</text>
+    <text x="870" y="436" text-anchor="middle" fill="#cbd5e1" font-size="15">sessões já abertas</text>
+    <text x="870" y="488" text-anchor="middle" fill="#64748b" font-size="13">não pode cair</text>
+  </g>
+  <path d="M560 405 L640 405" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/>
+</svg>
