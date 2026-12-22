@@ -1,367 +1,275 @@
 ---
 title: git-meta-harness — From Loop Engineering to a Team That Ships
-description: We designed the loop. Then we needed the loop itself to be a product — dynamic personas, harness memory, GitHub as substrate. Independently, Stanford IRIS published Meta-Harness. Same name, complementary layers, Hermes underneath, and two real deployments including Clinicsy.
+description: git-meta-harness takes what we learned from SDD, SPDD, and loop engineering and turns it into a framework that builds, on demand, a delivery harness for each project. Discovery and delivery agents, GitHub as memory, and one real cycle told from spec to release, including what broke along the way.
 date: 2026-08-27
 author: Brenon Araujo
-tags: [ai, agentic, loop-engineering, meta-harness, hermes, github, autonomous-agents]
+tags: [ai, agentic, sdd, spdd, loop-engineering, meta-harness, hermes, github, autonomous-agents]
 cover: /images/blog/git-meta-harness-cover.svg
 coverFallback: /images/blog/git-meta-harness-cover.svg
 ---
 
 # git-meta-harness — From Loop Engineering to a Team That Ships
 
-In [Agentic Loop Engineering](/blog/agentic-loop-engineering) we argued that the unit of work is no longer a prompt. It is a loop: plan, execute, verify, learn, deploy, repeat. That article was a field report from Hermes, Kanban, and GitHub. It answered *how agents should work*. It did not answer the next question: *how do you instantiate that loop on the next project without reinventing the team?*
+> **Version 2 of this post, December 22, 2026.** The text went through a full revision: it was rewritten from start to finish to explain the concept better, and it now covers v1.16 of the framework and the projects that came after the first version, from August.
 
-Every new repo still asked the same tax. Pick a stack. Write personas. Wire CI. Invent labels. Explain to the agent, again, that the domain expert does not write code and that a green test suite is not a release. The loop was real. The factory that produces the loop was not.
+**git-meta-harness** brings together what we have learned so far from SDD, SPDD, and loop engineering in a single framework. You hand it a spec, or a repository that already exists, and it builds a **delivery harness** made for that project: discovery agents that decide what to build, delivery agents that build and verify it, and GitHub keeping a record of every step. That team runs the whole cycle, from idea to release, and then starts again.
 
-So we built **git-meta-harness** — a framework that materializes a multi-agent delivery team from a functional spec, using GitHub Issues, PRs, and Actions as the native substrate. We called it *meta* because the unit it delivers is not one configured agent. It is an orchestrated team, with process, gates, and an audit trail. Some of those profiles are **created from the project itself** — a `domain-expert-clinicsy` is not a generic PM with the name swapped. It is instantiated from the spec, the stack, and the language of that product.
+In [Agentic Loop Engineering](/blog/agentic-loop-engineering) we showed the loop working. But we had put it together by hand. On the next project it all started over: pick the stack, write the roles, wire the CI, invent labels, explain to the agent that green tests are not a release. git-meta-harness exists so that setting up the loop takes one command.
 
-Then we went looking for whether anyone else had named the same idea. They had. In March 2026, Stanford IRIS (with MIT and KRAFTON) published **Meta-Harness: End-to-End Optimization of Model Harnesses** ([arXiv:2603.28052](https://arxiv.org/abs/2603.28052)). Same word. Different layer. Their paper searches over the *code that wraps a model*. Our framework governs the *team that ships software*. Under both sits **Hermes Agent**, which is already a harness for talking to the operating system — terminal, filesystem, `gh`, browsers. git-meta-harness does not reimplement that. It emits the project-specific agents, skills, tools, and memory that Hermes (or another runtime) then runs. This article is how those layers fit — and what happened when we stopped talking about the loop and started dropping it onto real products, including a SaaS already in production: [Clinicsy](https://clinicsy.app).
-
----
-
-## The gap after loop engineering
-
-Loop engineering, as we use it, has a short thesis: **you do not prompt the agent; you design the system that prompts the agent.** The five techniques we mapped in the previous post — SDD, SPDD, BMAD, harness architecture, and the loop itself — are not competing religions. They are layers. Specs reduce ambiguity. Plans make the path visible. Personas split roles. The harness is the orchestration. The loop is what makes the system improve.
-
-What still broke in practice was reuse.
-
-A harness that lives in one chat is a one-off. A harness that lives in one Hermes profile is a personal setup. The moment you start a second product — or, harder, drop agents onto a codebase that already has customers — you pay the setup tax again. Stack drift. Role collapse ("one agent does everything"). No sensors. No routing. No audit trail of *why* a decision was made.
-
-The missing product was not a better prompt. It was **the harness of harnesses**: a versioned contract that, given a spec, produces a team + a project + a pipeline, and then keeps producing the next change the same way.
-
-That is `git-meta-harness`. Public repo: [github.com/brenonaraujo/git-meta-harness](https://github.com/brenonaraujo/git-meta-harness). Current line is **v1.15.0**, MIT, with a `gmh` CLI.
+This post explains how it works and then follows a real project, Canteiro, from the spec to the last closed phase, including what went wrong.
 
 ---
 
-## Two meanings of "meta-harness"
+## Three words before we start
 
-The name collision is the interesting part, not an accident to paper over. Both projects are reacting to the same 2026 fact: **model weights are no longer the scarce resource. The wrapper around the model is.**
+- **Harness** is everything around the model that makes the work come out right: roles, context, tools, checks, and the rule for when to stop.
+- **Loop** is the harness in motion: discover, plan, execute, verify, ship, repeat.
+- **Meta-harness** is what makes harnesses. You describe the project and it builds the harness for that project.
 
-### Stanford IRIS: a harness that searches over harnesses
-
-Lee, Nair, Zhang, Lee, Khattab, and Finn define a harness as *the code that determines what information to store, retrieve, and present to the model*. Harnesses are still designed largely by hand. Text optimizers help, but they compress feedback too aggressively — memoryless scores, short templates, summaries that throw away the trace you needed to debug the last failure.
-
-Their **Meta-Harness** is an outer loop that searches over harness *code*. A coding-agent proposer inspects the source, scores, and execution traces of prior candidates through a filesystem (`grep`, `cat`), then writes a new harness. It does not ingest the whole history as one prompt. In their hardest setting the proposer reads a median of 82 files per iteration and looks at more than 20 prior candidates. A single evaluation can leave on the order of 10 million tokens of diagnostics.
-
-Results they report:
-
-- Online text classification: **+7.7 points** over Agentic Context Engineering (ACE), with **4× fewer** context tokens (11.4K vs 50.8K).
-- Retrieval-augmented math: a single discovered harness improves accuracy on **200 IMO-level problems by 4.7 points** on average across five held-out models.
-- Agentic coding: discovered harnesses beat strong hand-engineered baselines on **TerminalBench-2**.
-
-Reference code: [stanford-iris-lab/meta-harness](https://github.com/stanford-iris-lab/meta-harness). The paper is explicit that Meta-Harness is itself a harness in the broad sense — it decides what the proposer is allowed to see.
-
-### git-meta-harness: a harness that materializes a delivery team
-
-Our definition is operational, not experimental. A harness here is the configuration of one agent: model, skills, context, tools, system prompt. A **meta-harness** is the configuration of the factory: which roles exist, which sensors gate which transitions, which labels route which issues, which invariants cannot be violated, which human approvals are mandatory.
-
-The input is a **functional spec** — what the system does for users, not which language to pick. The output, after one materialization, is:
-
-- a roster of personas with explicit allowed / forbidden / exit evidence
-- **at least one domain-expert created from that project's context** (`domain-expert-<slug>`), never a generic `domain-expert`
-- GitHub issues with `type/*` routing
-- one PR per issue, gated by sensors
-- ADRs for decisions
-- durable **memory of the generated harness** (`harness/memory/snapshot.json`)
-- a process for the *next* change, including improving personas and skills from the issue trail
-
-The user does not design the loop. The user pastes the spec (or asks for spec discovery on an existing repo) and validates.
-
-These are not two implementations of the same system. They occupy different layers of the same stack.
-
-| Layer | Stanford Meta-Harness | git-meta-harness |
-|---|---|---|
-| **What is being improved** | The model's wrapper (memory, retrieval, prompts, tool logic) | The delivery organization (roles, gates, audit, CI) |
-| **Search space** | Candidate harness programs, scored on a task distribution | A versioned contract in `harness/`, instantiated per project |
-| **Feedback channel** | Filesystem of code + scores + traces | GitHub issues, PR checks, ADRs, sensor logs |
-| **Stop condition** | Fixed search budget, then test-set eval on the Pareto front | Sensors green **and** a human validates |
-| **Portability** | Task-specific discovered harness | Runtime-agnostic (`AGENTS.md`) across Hermes, Claude Code, Copilot, Codex, OpenCode, Devin, Cursor |
-| **Failure mode if used alone** | A better wrapper around a chaotic delivery process | A well-governed team whose *model* harness is still hand-tuned |
-
-We did not derive our framework from the paper. We built it from the Hermes profile loop, published it, and then found the paper while looking for who else had used the name. The overlap is the thesis, not the code.
-
----
-
-## Comparison at a glance
-
-Same table shape as the loop-engineering post, one row further.
-
-| Technique | Spec first | Agent model | What it produces | Verification |
-|---|---|---|---|---|
-| **SDD** | Spec → code | Single agent | Code | Tests |
-| **SPDD** | Spec → plan → code | Single agent + visible plan | Code + plan | Plan review + tests |
-| **Loop engineering** | Plan → execute → verify → learn | Orchestrator + workers | Working software that improves | Unit + E2E + CI |
-| **Stanford Meta-Harness** | Task + outer search | Coding-agent proposer | A better *model* harness | Benchmark scores + traces |
-| **git-meta-harness** | Functional spec → team | 8 personas, smart routing | Team + project + pipeline + ADRs | 13 sensors + 28 invariants + human gate |
-
-SDD makes the spec the contract. SPDD makes the plan visible. Loop engineering makes verification the bottleneck that is worth engineering. Stanford Meta-Harness automates improvement of the model's wrapper. git-meta-harness makes the *software factory* the thing you check in.
-
----
-
-## Building git-meta-harness
-
-We did not design this top-down. It was distilled from an 8-week exploration of Hermes profiles, documented in the repo's [ORIGIN](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/ORIGIN.md). The pattern that survived contact with real work was boring and strict: **one model, one role**. A reasoning model as `team-manager`. A specialized `domain-expert-<x>`. An architect who writes Definition of Done, not code. Builders who only build. QA who only falsifies. DevOps who owns the pipeline.
-
-### The team
-
-Eight personas. `team-manager` is always present. The `type/*` label on the issue picks the path. Personas inside a path run **in sequence**, not as a swarm.
-
-- `type/feature` — domain-expert → solutions-architect → builder → QA
-- `type/technical` — architect → builder → QA (no domain-expert)
-- `type/infra` — architect → devops-engineer → QA
-- `type/bug` — architect → builder → QA
-
-A later sensor exists because we cheated this table in the wild. **Sensor 13 (`feature-flow`)** blocks a `type/feature` from moving to in-progress unless refinement and DoD actually happened. The team-manager is not allowed to skip the people whose job is to think.
-
-### The verifiers
-
-Loop engineering said the verifier is the bottleneck. We took that literally. v1.14 ships **13 sensors** (00–13): lint, vuln, unit, contract, image scan, smoke, load, 12-factor, i18n, verify-after-build, decomposition safety, scope discipline, frontend polish, feature-flow.
-
-Most of them **block the merge**. Load blocks the release. Image scan blocks the deploy. Scope is a warning. That mix is deliberate: a loop that never stops is as useless as a loop that stops on the wrong thing.
-
-On top of sensors, `AGENTS.md` carries **28 invariants** — non-negotiable contracts. Examples that actually change behavior:
-
-- only the `team-manager` creates branches and moves the principal issue
-- `domain-expert` is always specialized (`domain-expert-<x>`), never generic
-- no PR with locally red CI
-- human validation before an issue closes
-
-The stop condition is testable: **all required sensors green, and a human has validated.** Both sides are machine-checkable or GitHub-enforceable (branch protection). That is the bar loop engineering asked for.
-
-### GitHub as substrate
-
-We did not invent a board product. Issues are memory. Labels are routing. PRs are the artifact. Actions are the sensors that cannot be argued with. Releases are the end of the loop. Adapters project the same contract onto Hermes profiles, Claude Code agents, Copilot agents, Codex, OpenCode, Devin, Cursor. The canonical files stay in `harness/`. Runtime files are projections.
-
-### The CLI, including brownfield
-
-Greenfield is the easy demo: paste a spec, `gmh install`, let the team-manager open issue #1.
-
-v1.14 added the path we actually needed:
-
-- `gmh adopt` — in-progress projects: detect the stack, adapt, do not pretend every repo is Go + Nuxt
-- `gmh new --spec` — create the project and the TODO from a spec
-- `gmh doctor --json` — health score 0–100, four dimensions
-- `gmh metrics` — Prometheus dashboard + Slack alerts
-
-`adopt` is the honest feature. Most software worth running is not greenfield.
-
-### Dynamic domain-expert, from the project, not from a template name
-
-Invariant 12 says there is never a generic `domain-expert`. That used to be a markdown rule and a stub CLI. v1.15 makes it an operation:
-
-```bash
-gmh personas create --domain clinicsy --from-spec docs/SPEC.md
-gmh personas create --domain "Home Care" --context "WhatsApp, LGPD, multi-tenant clinic SaaS"
+```mermaid
+flowchart LR
+  IN[Spec or existing repository] --> MH[git-meta-harness]
+  MH --> A[Mandaí harness]
+  MH --> B[Canteiro harness]
+  MH --> C[Clinicsy harness]
+  A --> LA((loop))
+  B --> LB((loop))
+  C --> LC((loop))
 ```
 
-The slug becomes `domain-expert-home-care`. The file is copied from the canonical template, placeholders filled, and a **Project context** section appended from the spec or the `--context` blob. Clinicsy does not get a banking persona with the title changed. It gets a specialist whose first job is the language of that clinic.
+There is one framework. Each project gets a different harness, and each harness runs its own loop.
 
-`gmh personas list` / `remove` exist. Overwrite is refused. `domain-expert-adopter` (the adopt-time adapter) cannot be deleted by accident.
+---
 
-### Two harnesses, stacked
+## What each technique left us
 
-This is the part we under-said in the first draft.
+SDD, SPDD, and loop engineering are usually presented as alternatives. In practice, each one solved a piece and left another open:
 
-**Hermes is already a harness** — for the machine. Tools, permissions, skills, memory, profiles, `gh`, the filesystem, the browser. We do not rebuild that inside git-meta-harness. We *use* it.
+| Technique | What we learned | What stayed open | Where it lives in git-meta-harness |
+|---|---|---|---|
+| **SDD** | The spec is the contract. Agents fill ambiguity with invention. | Who writes the spec, and what happens after the code | `docs/SPEC.md` is the input to everything |
+| **SPDD** | A product needs a chain: problem, acceptance criteria, architecture, slices. Each phase calls for a specialist. | Good documents do not guarantee delivery | **Discovery** agents, writing on the issues |
+| **Loop engineering** | The bottleneck is whoever verifies. Repeating with good verification beats getting it right the first time. | The loop was assembled by hand for each project | **Delivery** agents, sensors, and the automatic cycle |
 
-**git-meta-harness is the delivery harness.** Its result is context: which personas exist for *this* repo, which skills they load, which sensors gate a PR, which GitHub labels route work. `gmh agents sync` projects that context onto Hermes profiles (`SOUL.md`) and skills. The team-manager then runs *on Hermes*, with OS tools, against that project-specific context.
+Put together, they form one continuous line. SDD provides the input, SPDD provides discovery, and loop engineering provides delivery and the way back. git-meta-harness is that fit written down in files, versioned in git, and ready to be instantiated.
+
+---
+
+## How a harness is born
+
+```bash
+gmh seed my-app --spec ./SPEC.md --github you/my-app
+```
+
+That command leaves the repository with a team ready to work:
+
+1. the spec in `docs/SPEC.md`;
+2. the `harness/` folder, with roles, workflow, rules, and checks;
+3. a **domain expert created for that product**, from the spec;
+4. CI that fits the stack;
+5. the labels and the first issue on GitHub;
+6. the scheduled loop, which wakes the team up on its own.
+
+From then on, the conversation that created the project is over. The work continues through issues.
+
+### What is fixed and what changes
+
+The process is always the same: one issue, one branch, one PR, verification before the merge, and decisions on record. Everything else adapts to the project, and that is what "on demand" means here. Four harnesses that came out of the same framework:
+
+| | [Mandaí](https://github.com/brenonaraujo/mandai-v2) | [Canteiro](https://github.com/brenonaraujo/canteiro) | [home.cloud](https://github.com/brenonaraujo/home.cloud) | [Clinicsy](https://clinicsy.app) |
+|---|---|---|---|---|
+| **Product** | community group buying | tool and machinery rental | our own cloud platform | clinic management |
+| **Starting point** | empty repository | empty repository | spec and architecture | live product with customers |
+| **Domain expert** | neighborhood group buying | peer-to-peer rental | platform and console | clinic routine and LGPD |
+| **Stack** | Go and Nuxt | Go and Nuxt | Vue and Go | Next.js and Firebase |
+| **Where the agents run** | Hermes | Hermes | Hermes | Claude Code |
+| **Who approves the merge** | a person | QA, by the owner's decision | a person | a person, PR by PR |
+
+Clinicsy stores health data, so its team gained a role the framework does not ship: security. Canteiro was a lab, so the owner gave up approving each merge. These are project decisions, written in `harness/PROJECT.md`, which wins over the framework default whenever the two disagree.
+
+---
+
+## Discovery and delivery
+
+The team has two halves and one coordinator. The `team-manager` reads the state of the project, decides the next step, and calls whoever needs to come in. It does not write code.
 
 ```mermaid
 flowchart TB
-    subgraph OS["Hermes — OS and tool harness"]
-        T[terminal / fs / gh / browser]
-        M[profile memory]
-    end
-    subgraph DEL["git-meta-harness — delivery harness"]
-        P[personas including dynamic domain-expert]
-        S[skills]
-        G[sensors and invariants]
-        MEM["harness/memory/snapshot.json"]
-    end
-    SPEC[Project spec] --> DEL
-    DEL -->|materialize SOUL plus skills| OS
-    OS -->|comments on issues| DEL
+  IN[Spec, idea, or existing code] --> TM[team-manager]
+  TM --> DISC
+  subgraph DISC [Discovery: what to build]
+    direction LR
+    DE[project domain-expert] --> SA[solutions-architect]
+  end
+  DISC -->|issue ready to build| DELI
+  subgraph DELI [Delivery: build and prove]
+    direction LR
+    B[backend and frontend] --> QA[quality-assurance]
+    QA --> OPS[devops]
+  end
+  DELI --> REL[Release]
+  DELI --> NEW[What is missing becomes a new issue, back to the team-manager]
 ```
 
-### Memory of what was generated, and an evolve loop over it
+**Discovery** turns intent into work that can be executed:
 
-A materialized harness that lives only in a chat is the original problem again. v1.15 writes **`harness/memory/snapshot.json`**: schema, framework version, runtime (`hermes` when `~/.hermes` is there), the persona files, the skills, the Hermes profiles. That is the memory of the *generated* harness — not Hermes's user memory, the delivery snapshot.
+- The `domain-expert` writes the expected behavior, the acceptance criteria, and the edge cases, in the language of the business. It does not choose screens or tables.
+- The `solutions-architect` defines what "done" means technically, the risks, and the architecture decisions.
 
-Then we took the paper at its word. Stanford Meta-Harness keeps a filesystem of candidate *model* harnesses plus traces, and a proposer that reads them with `grep`/`cat`. We keep a filesystem of **issue and comment traces** and a proposer prompt for the Hermes team-manager:
+If the project already exists and has no spec, discovery starts earlier: the team reads the code and the history and writes the spec, marking each statement as **confirmed**, **inferred**, or **gap**. A person settles the open questions before any feature work.
 
-```bash
-gmh memory write
-gmh evolve --from-dir ./comments --apply
-```
+**Delivery** turns the ready issue into running software:
 
-`--apply` writes `harness/memory/traces/<utc>/{comments.json,proposal.md,PROMPT.md}`. It does **not** overwrite persona markdown. The team-manager, running on Hermes, reads the prompt, uses `gh` and the filesystem, and a human still validates before a persona or skill file changes. Personas and skills improve **on demand**, from the history the project already has — the same comments that sensor 13 already requires builders to read.
+- `backend-engineer` and `frontend-engineer` implement it and open the PR.
+- `quality-assurance` tries to fail it. It brings the system up and tests the behavior, without trusting the builder's report.
+- `devops-engineer` takes care of the pipeline and the infrastructure.
 
-That is the governance-side analog of the paper. We did not vendor their Python proposer. We reused the idea: richer access to prior experience, stored as files, not compressed into a one-shot prompt.
+Not every issue goes through everyone. Its type sets the path:
 
----
-
-## How this is loop engineering, instantiated
-
-The mapping is one-to-one with the building blocks we already used in the previous post.
-
-| Loop engineering | git-meta-harness |
+| Issue type | Path |
 |---|---|
-| Automations | GitHub Actions (push, PR, cron) |
-| Worktrees / parallel work | `feature/<id>-<slug>` per issue |
-| Skills | `harness/skills/*.md`, materialized per persona |
-| Connectors | GitHub + the agent runtime of the day |
-| Sub-agents | 8 personas, smart routing |
-| Memory outside the chat | Issues, ADRs, `versions.md`, invariants, **`harness/memory/`** |
+| Feature | domain-expert → architect → builder → QA |
+| Technical or debt | architect → builder → QA |
+| Infrastructure | architect → devops → QA |
+| Bug | domain-expert or architect, depending on the cause → builder → QA |
 
-The loop as a flowchart:
+---
+
+## The loop, end to end
+
+Every feature goes through the same states, and each state is a GitHub label:
 
 ```mermaid
-flowchart TD
-    H[Human: spec or discovery] --> SPEC[docs/SPEC.md]
-    SPEC --> TM[team-manager]
-    TM --> EPIC[Principal issue]
-    EPIC --> SUB[Sub-issues with type labels]
-    SUB --> P[Persona chain]
-    P --> PR[Pull Request]
-    PR --> QA[13 sensors]
-    QA --> PASS{Sensors green?}
-    PASS -->|No| P
-    PASS -->|Yes| HV[Human validation]
-    HV --> OK{Validated?}
-    OK -->|No| P
-    OK -->|Yes| REL[Merge and tagged release]
-    REL --> TM
+stateDiagram-v2
+  [*] --> triage
+  triage --> refined: acceptance criteria
+  refined --> ready: definition of done
+  ready --> in_progress: branch created
+  in_progress --> in_review: PR open
+  in_review --> qa: sensors green
+  in_review --> in_progress: failed
+  qa --> done: validated and merged
+  qa --> in_progress: rejected
+  done --> [*]
 ```
 
-And the same loop as a sequence, so the hand-offs are visible:
+GitHub is the team's memory. The issue holds the context and the decisions, the label says where the work stands, the PR is the delivery, and Actions runs the checks. If an agent dies halfway, the next one reads the issue and carries on. Nothing depends on a chat history.
+
+**What keeps the loop turning.** On Hermes, a scheduled job wakes the `team-manager` every two minutes. It reads issues and PRs, moves what can be moved, calls the next agent, and leaves. A second job, every five minutes, checks that the first one is still alive. On Claude Code the contract is the same, but the framework does not install that alarm clock yet.
+
+**What makes the loop stop.** There are 15 sensors: lint, vulnerabilities, tests, API contract, image, load, and others. Some of them watch the process itself. Sensor 13, for example, keeps a feature from being built without acceptance criteria and a definition of done recorded on the issue. An issue only closes with the required sensors green and the approval of whoever the project named.
+
+---
+
+## One full cycle: Canteiro
+
+[Canteiro](https://github.com/brenonaraujo/canteiro) is a peer-to-peer marketplace for renting tools and machinery, with booking, payment, deposits, and damage charges. The repository is public, so you can check everything below (the issues are in Portuguese).
+
+| Time | What happened |
+|---|---|
+| 0 | [Issue #1](https://github.com/brenonaraujo/canteiro/issues/1) opened with the spec |
+| 8 min | `domain-expert-canteiro` posts the refinement |
+| 17 min | `solutions-architect` posts the definition of done |
+| 22 min | `team-manager` opens seven phases, from foundation to reviews |
+| 13 h | first phase merged |
+| 48 h | booking and payment merged |
+| under 60 h | all seven phases closed |
+
+### The green PR that did not work
+
+The most interesting part is in [issue #5](https://github.com/brenonaraujo/canteiro/issues/5), booking and payment.
+
+The builder said it was done. The `team-manager` checked, found lint red, and sent it back. The builder fixed it and CI went fully green. Then QA brought the system up and called the new routes: **a 500 or a 404 on every one of them**. The code existed and passed its tests, but the migrations were not in the commit and nobody had wired the routes into the server. Coverage on the new packages was also below the requirement, and CI missed it because its threshold had been loosened in an earlier phase.
+
+QA only approved on the sixth round, after walking through all seven routes with the system up. From PR to approval it took three hours, with nobody in the middle.
+
+In a single-agent flow, that first "done" with green CI would have gone to main.
+
+### The owner changes the rule
+
+With QA approved, the loop stopped to wait for a person. I replied on the issue:
+
+> validado, mas jamais espere por validacao minha, apenas orquestre uma decisao!
+>
+> *(validated, but never wait for my validation, just orchestrate a decision!)*
+
+The team merged, and later the rule went [into the project file](https://github.com/brenonaraujo/canteiro/commit/e940bf9). The degree of autonomy is a setting of the harness: on Canteiro QA approves, on Clinicsy every merge waits for a person.
+
+### What the loop did not see
+
+With all seven phases closed, someone still had to use the site. Google login returned a 503, because the credential was not configured in production, and the look was still the template's. Both became issues, the team fixed them, and my answer was [one more issue](https://github.com/brenonaraujo/canteiro/issues/30): "infelizmente nada melhorou" (unfortunately nothing got better). After that the site still went down twice.
+
+Each problem came in through the same door, became an issue, followed the path for its type, and closed with a PR. In total, 17 issues and 18 PRs in five days. Canteiro did its job as a lab and is no longer online, but the trail is still there.
+
+The lesson is simple: a closed phase measures what the spec asked for and what the sensors know how to measure. Someone still has to open the product and use it.
+
+---
+
+## The second loop
+
+So far we have talked about the loop that ships software. There is another one around it, and it is what earns the "meta" in the name: **when a project fails in a new way, the fix goes into the framework, and the next projects are born with it.**
 
 ```mermaid
-sequenceDiagram
-    participant H as Human
-    participant TM as team-manager
-    participant DE as domain-expert
-    participant SA as solutions-architect
-    participant B as builder
-    participant QA as quality-assurance
-    participant GH as GitHub
-
-    H->>TM: Paste spec or run adopt
-    TM->>GH: Open principal issue plus sub-issues
-    TM->>DE: Refine acceptance criteria
-    DE->>GH: Comment on issue
-    TM->>SA: Write DoD and ADRs
-    SA->>GH: Comment on issue
-    TM->>B: Implement against comments
-    B->>GH: Branch, commit, PR
-    GH->>QA: Sensors on the PR
-    QA-->>TM: Green or send back
-    TM->>H: Ask for validation
-    H-->>GH: Approve
-    TM->>GH: Merge and tag
+flowchart TB
+  FW[git-meta-harness] -->|materializes| H[Project harness]
+  H -->|runs| L[Delivery loop]
+  L -->|ships| P[Product]
+  L -->|new failure| R[Rule, sensor, or command]
+  R -->|new version| FW
 ```
 
-Stanford Meta-Harness is the same shape one layer down: proposer inspects traces, writes a new wrapper, evaluates, repeats. Their filesystem of candidates is our GitHub history. Their Pareto front is our sensor report plus the human "validated". Different objects in the loop. Same discipline.
+It has happened several times:
+
+| What failed | What went into the framework |
+|---|---|
+| **Mandaí:** six builders in parallel in the same folder, two declared the same interface, and about four hours of work were lost | Sensor 10: each slice declares the files it touches, and overlapping slices do not run together |
+| **Mandaí:** the specialists delivered nearly finished code on the issue, and the builder just copied it | Sensor 11: warns when discovery goes past the "what" and into the "how", which belongs to the builder |
+| **home.cloud:** the agent read the instructions, but the loop never started, and the board sat in triage | `gmh seed`, which installs the loop, and sensor 14, which proves it is alive |
+
+The version with `gmh seed` came out on the night of August 31. Canteiro was born with it less than two hours later, and had its backlog open in 22 minutes. One project's failure became the next one's starting point.
+
+Inside each project there is a smaller version of the same idea. `gmh evolve` reads comments exported from the issues and proposes changes to personas and skills. It only proposes; a person changes the file, after reading it.
 
 ---
 
-## Case studies: a greenfield, and a SaaS that already had customers
+## What about Stanford's Meta-Harness?
 
-A framework that only works on empty repos is a tutorial. We used this one both ways.
+After publishing the framework, we found out the name was already in use. In March 2026, Stanford IRIS Lab published the paper [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052). The two are independent and take care of different layers:
 
-### mandai-v2 — greenfield, now public
+- **Stanford's** improves the code around the model. An agent reads previous attempts, writes a new version of the harness, and measures the result on a benchmark.
+- **Ours** builds the team around the project. The result is measured in approved PRs and a working product.
 
-**[mandai-v2](https://github.com/brenonaraujo/mandai-v2)** is public. It is the validation case named in the git-meta-harness README — the first full greenfield run of the factory, on Hermes Agent.
-
-The product is community group buying (compra coletiva por líder de praça), in the Meituan Select / Duoduo Maicai shape. SPEC v0.2: WhatsApp-first, Pix-first, mobile number as identity, multi-tenant by workspace (bairro digital), one account with three roles (Morador, Líder, Fornecedor) plus Admin. Stack matches the harness default: Go + Gin + GORM + PostgreSQL, Nuxt 4 + Nuxt UI + Pinia, i18n structure in place with a PT-BR-content waiver (ADR-0001).
-
-The repo carries the materialized harness: `harness/bootstrap.md`, `harness/AGENTS.md`, personas (including `examples/domain-expert-mandai.md`), sensors, issue templates, CI. The documented issue flow is `triage → refined → ready → in-progress → in-review → qa → done`.
-
-Counted on the public repo (2026-08-26): **80 issues**, all closed; **33 pull requests**; the MVP epic is [#97](https://github.com/brenonaraujo/mandai-v2/issues/97). That is the opposite of a toy scaffold. Spec in, team-manager routes, personas ship behind sensors, human validates.
-
-Greenfield is where `gmh install` + seed look magical. The team-manager creates issue #1. You do not configure the factory. You validate. Then the factory keeps running for the next 79 issues.
-
-### Clinicsy — adopt on a productive SaaS
-
-The harder test is a product that already runs.
-
-**[Clinicsy](https://clinicsy.app)** is a live multi-tenant SaaS for home care, consultórios, and clinics. The public site states the job in one line: get off spreadsheets. The feature list on the live landing is not a roadmap — it is what tenants already use:
-
-- intelligent scheduling with Google Maps travel time, plus a public booking link
-- WhatsApp reminders and confirmations
-- clinical evolution by audio, text, and images, with AI
-- customizable anamnesis
-- patient dossier with clinical and financial history
-- products, services, and session packages; revenue from the agenda
-- expenses, CSV import, reports
-- multi-user permissions, per-clinic branding, LGPD isolation by clinic
-
-Stack on the ground: **Next.js 15 + React 19 + TypeScript**, Firebase (Auth, Firestore, Storage), Stripe for trial and subscription. First tenant: **VittaLuz**, now one clinic inside the platform. Public trial is 14 days; listed plans sit in the R$29.90–R$50.00 range.
-
-This is not the harness default stack (Go + Gin + PostgreSQL / Nuxt). That is the point of `gmh adopt`. You do not get to pretend the repo is empty. You detect what is there, run `gmh personas create --domain clinicsy --context "home care, consultório, LGPD, WhatsApp, Stripe"`, and keep the invariants that still apply: tenant isolation, no secrets in git, tests with schema changes, human validation before merge. The specialist is **created from this product**, not copied from mandai.
-
-Clinicsy already had an agent culture before the meta-harness repo existed — Copilot custom agents in `.github/agents/` (orchestrator, implementer, reviewer, devops, browser tester), plus an `AGENTS.md` that is loaded on every session: tenant-scoped queries, auth gate, idempotent Stripe webhook, plan enforcement. Activating git-meta-harness here is not "generate a toy app". It is overlaying a team-manager, routing, and gates on a codebase with production traffic and a paying tenant.
-
-That is the claim we wanted to be able to make: the loop is not only for greenfield demos. It runs on a SaaS that already has to stay up.
+One can run inside the other: each agent on our team has a model harness underneath, today Hermes or Claude Code. We did borrow one idea from the paper for `gmh evolve`: keep the full trail in files instead of summarizing everything into a prompt.
 
 ---
 
-## Pitfalls and lessons
+## What is still missing
 
-### 1. Same name, different object
-
-The first confusion to kill in your own head: Stanford Meta-Harness will not open your GitHub issues. git-meta-harness will not discover a better context manager for IMO problems. If you merge the two in conversation, you will try to "optimize personas" with a benchmark that does not exist, or "govern" a research proposer with branch protection. Complementary layers. Do not collapse them.
-
-### 2. One agent, all roles, still loses
-
-We already knew this from the loop post. It got worse at 100+ files. The meta-harness exists because role collapse is the default of every coding agent left alone. Specialization is an invariant, not a suggestion. Sensor 13 exists because we skipped it.
-
-### 3. Greenfield templates on a brownfield stack
-
-`adopt` is slower than `install` on purpose. Forcing Go + Nuxt sensors onto a Next.js + Firestore app produces red CI that means nothing. Detect the stack. Keep the *discipline* (TDD, 12-factor where it applies, human gate). Swap the *commands*. A 12-factor audit that looks for `DATABASE_URL` and misses Firestore security rules is theater.
-
-### 4. The verifier is still the product
-
-A beautiful persona matrix with no blocking sensors is SPDD with extra markdown. If QA cannot fail the PR, you have a writing club. Load tests that never block a release are a blog post.
-
-### 5. Human validation is not a failure of autonomy
-
-The more the loop runs unattended, the more the merge gate matters. Architecture, auth, secrets, public API breaks, anything that touches patient data on Clinicsy — the orchestrator flags for a human. The paper's proposer never sees the test set; our team-manager never closes an issue because CI was green. Same instinct.
-
-### 6. Spec discovery is a feature, not a prelude you skip
-
-Existing repos without a spec are the common case. The harness documents a five-phase discovery path (reconnaissance → excavation → interpretation → generation → review) with confidence markers: confirmed, inferred, gap. Feature work does not start on a 🔴. Clinicsy had docs and `AGENTS.md`; many repos have neither. Do not let the team-manager invent the product.
+- **The automatic loop depends on Hermes.** On other runtimes the team and the rules work, but someone has to start them.
+- **Agents get stuck.** On Canteiro, builders hung without publishing anything and the `team-manager` had to call another one with smaller instructions. The loop recovers, but it spends time and tokens.
+- **QA tests APIs better than experience.** The template look got through every Canteiro phase. The interface sensor checks the code of the screen, but it cannot tell whether the screen is any good.
 
 ---
 
-## What is next
+## What stays
 
-The models are good enough. The interesting work is still orchestration — and the join between the two meta-harnesses is no longer only a sketch.
+With SDD, we learned to write down what we want. With SPDD, to think the product through before the code. With loop engineering, to build a cycle that verifies its own work. Each step took part of the operation off our hands and left us a larger share of the decisions.
 
-- **Evolve is shipped on the governance side.** `gmh evolve` writes traces and a Hermes prompt from issue comments. What is *not* shipped is calling Stanford's Python proposer over our persona files. Next: harvest comments live via `gh`, still with a human gate before any persona overwrite.
-- **More `adopt`, fewer greenfield victory laps.** Clinicsy is the template: live SaaS, non-default stack, production constraints, a domain-expert instantiated from that context.
-- **Keep the runtime list honest.** Adapters are projections. If a runtime does not support a capability, we document the gap instead of leaving inert files.
+git-meta-harness is the next step: the whole cycle becomes something you **instantiate**. You describe a product, and within minutes there is a team that understands that domain, knows what done means, distrusts its own "done", and leaves everything written where anyone can read it. And the next mistake it makes will improve the team of a project you have not even started yet.
 
-The promise is the same as in the loop-engineering post, with two extra sentences. Agents handle the mechanical work so engineers can keep the architecture, the product, and the human context. Extra sentence one: **the factory that assigns that work should itself be a checked-in artifact**, not a chat you had in July. Extra sentence two: **that factory sits on Hermes for tools, remembers what it generated, and can improve its own personas from the issue trail.**
+### Try it
 
-We built that factory. A lab at Stanford, independently, built a factory that improves the model's wrapper. Both are called meta-harness. Both belong in the same diagram. Only one of them is what we run on [Clinicsy](https://clinicsy.app) on a Tuesday.
+1. Read [Canteiro's issue #1](https://github.com/brenonaraujo/canteiro/issues/1) and then [#5](https://github.com/brenonaraujo/canteiro/issues/5). It is the quickest way to see the team at work.
+2. Write one page saying what your product does, for whom, and what stays out.
+3. Run `gmh seed` with it, following the [guide](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/SEED.md), and follow along on the issues.
 
 ---
 
-## References and Useful Links
+## Links
 
-- **[git-meta-harness](https://github.com/brenonaraujo/git-meta-harness)**: The framework. v1.15.0, MIT, `gmh` CLI.
-- **[v1.15.0 PR](https://github.com/brenonaraujo/git-meta-harness/pull/1)**: Dynamic domain-expert, harness memory, evolve loop.
-- **[EVOLVE.md](https://github.com/brenonaraujo/git-meta-harness/blob/feat/v1.15.0-persona-evolve/docs/EVOLVE.md)**: Hermes as OS/tool harness, snapshot memory, issue-trace evolve.
-- **[CONCEPT.md](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/CONCEPT.md)**: What it is, what it is not, why "meta".
-- **[LOOP.md](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/LOOP.md)**: Explicit mapping onto loop engineering.
-- **[ORIGIN.md](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/ORIGIN.md)**: How it came out of Hermes profiles.
-- **[COMPARISON.md](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/COMPARISON.md)**: Single-agent vs SDD vs SPDD vs meta-harness.
-- **[ECOSYSTEM.md](https://github.com/brenonaraujo/git-meta-harness/blob/main/docs/ECOSYSTEM.md)**: Stanford IRIS, SuperagenticAI, Towards AI, and this repo on one map.
-- **[Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052)**: Lee, Nair, Zhang, Lee, Khattab, Finn. arXiv:2603.28052, 30 Mar 2026.
-- **[stanford-iris-lab/meta-harness](https://github.com/stanford-iris-lab/meta-harness)**: Reference code for the paper.
-- **[Agentic Loop Engineering](/blog/agentic-loop-engineering)**: The previous field report this post continues.
-- **[Clinicsy](https://clinicsy.app)**: Live SaaS — home care, consultório, and clinic management. The brownfield case.
-- **[mandai-v2](https://github.com/brenonaraujo/mandai-v2)**: Public greenfield validation — 80 issues, 33 PRs, SPEC v0.2, materialized `harness/`.
-- **[Hermes Agent](https://hermes-agent.nousresearch.com/docs/)**: The runtime the validation case ran on.
-- **[brenon.cloud](https://brenon.cloud)**: Where this article is published.
+- **[git-meta-harness](https://github.com/brenonaraujo/git-meta-harness)**: the framework, MIT licensed, with the `gmh` CLI.
+- **[Canteiro](https://github.com/brenonaraujo/canteiro)**, **[Mandaí](https://github.com/brenonaraujo/mandai-v2)**, and **[home.cloud](https://github.com/brenonaraujo/home.cloud)**: three public projects with the harness and the full trail.
+- **[Agentic Loop Engineering](/blog/agentic-loop-engineering)**: the previous post, with SDD, SPDD, and the first loop.
+- **[The Brenon Cloud console](/blog/console-brenon-cloud)**: the platform the home.cloud harness ships.
+- **[Meta-Harness, Stanford IRIS](https://arxiv.org/abs/2603.28052)**: the paper and the [code](https://github.com/stanford-iris-lab/meta-harness).
+- **[Hermes Agent](https://hermes-agent.nousresearch.com/docs/)**: the runtime where the automatic loop runs.
