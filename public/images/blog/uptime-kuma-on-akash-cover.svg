@@ -1,41 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-  </defs>
-
-  <rect width="1200" height="630" fill="url(#bg)"/>
-
-  <g opacity="0.06" stroke="#22c55e" stroke-width="1">
-    <line x1="0" y1="126" x2="1200" y2="126"/>
-    <line x1="0" y1="252" x2="1200" y2="252"/>
-    <line x1="0" y1="378" x2="1200" y2="378"/>
-    <line x1="0" y1="504" x2="1200" y2="504"/>
-    <line x1="240" y1="0" x2="240" y2="630"/>
-    <line x1="480" y1="0" x2="480" y2="630"/>
-    <line x1="720" y1="0" x2="720" y2="630"/>
-    <line x1="960" y1="0" x2="960" y2="630"/>
-  </g>
-
-  <text x="600" y="108" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18">akash.brenon.cloud</text>
-  <text x="600" y="184" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="48" font-weight="700">Uptime Kuma</text>
-  <text x="600" y="236" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="26">fora do cluster</text>
-
-  <g font-family="monospace">
-    <rect x="310" y="300" width="240" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-    <text x="430" y="344" text-anchor="middle" fill="#94a3b8" font-size="14">HOME SWARM</text>
-    <text x="430" y="372" text-anchor="middle" fill="#64748b" font-size="13">serviços</text>
-
-    <rect x="650" y="300" width="240" height="100" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-    <text x="770" y="344" text-anchor="middle" fill="#86efac" font-size="14">AKASH</text>
-    <text x="770" y="372" text-anchor="middle" fill="#4ade80" font-size="13">uptime kuma</text>
-  </g>
-
-  <path d="M550 350 H650" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="600" y="338" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="11">checks</text>
-
-  <rect x="430" y="460" width="340" height="80" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
-  <text x="600" y="508" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="24" font-weight="700">US$ · 99,99%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Quem te avisa?">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity="0.06" stroke="#22c55e" stroke-width="1"><line x1="0" y1="126" x2="1200" y2="126"/><line x1="0" y1="252" x2="1200" y2="252"/><line x1="0" y1="378" x2="1200" y2="378"/><line x1="0" y1="504" x2="1200" y2="504"/><line x1="240" y1="0" x2="240" y2="630"/><line x1="480" y1="0" x2="480" y2="630"/><line x1="720" y1="0" x2="720" y2="630"/><line x1="960" y1="0" x2="960" y2="630"/></g>
+<text x="600" y="92" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18" font-weight="400">Uptime Kuma · Akash Network</text>
+<text x="600" y="168" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="54" font-weight="700">Quem te avisa?</text>
+<text x="600" y="216" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="24" font-weight="400">o vigia mora fora da casa que ele vigia</text>
+<rect x="110" y="300" width="350" height="130" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+<text x="285" y="350" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="19" font-weight="700">BRENON CLOUD</text>
+<text x="285" y="388" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="400">produtos · login · CI</text>
+<rect x="740" y="300" width="350" height="130" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="915" y="350" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="700">UPTIME KUMA</text>
+<text x="915" y="388" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="400">Akash · 0,5 CPU · 256 MB</text>
+<path d="M740 350H470" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="600" y="336" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="400">pergunta a cada minuto</text>
+<path d="M915 430V486" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="740" y="494" width="350" height="76" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="915" y="526" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="17" font-weight="700">AVISO</text>
+<text x="915" y="552" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">chega mesmo com a casa apagada</text>
+<rect x="110" y="494" width="350" height="76" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<text x="285" y="541" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="24" font-weight="700">US$ 1,11 por mês</text>
 </svg>

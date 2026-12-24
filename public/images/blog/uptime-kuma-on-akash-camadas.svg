@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 536" width="1000" height="536" role="img" aria-label="Quatro perguntas, da mais simples à que mais importa">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="536" fill="url(#bg)"/>
+<text x="500" y="54" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="25" font-weight="700">Quatro perguntas, da mais simples à que mais importa</text>
+<rect x="40" y="92" width="920" height="86" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+<text x="84" y="146" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="30" font-weight="700">1</text>
+<text x="124" y="129" text-anchor="start" fill="#f1f5f9" font-family="sans-serif" font-size="20" font-weight="700">O processo está vivo?</text>
+<text x="124" y="157" text-anchor="start" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">healthcheck do contêiner</text>
+<text x="934" y="143" text-anchor="end" fill="#93c5fd" font-family="monospace" font-size="14" font-weight="400">quem age: o orquestrador reinicia</text>
+<rect x="70" y="198" width="860" height="86" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+<text x="114" y="252" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="30" font-weight="700">2</text>
+<text x="154" y="235" text-anchor="start" fill="#f1f5f9" font-family="sans-serif" font-size="20" font-weight="700">Dá para chegar nele?</text>
+<text x="154" y="263" text-anchor="start" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">HTTP de fora, pela internet</text>
+<text x="904" y="249" text-anchor="end" fill="#c4b5fd" font-family="monospace" font-size="14" font-weight="400">quem age: o Kuma avisa</text>
+<rect x="100" y="304" width="800" height="86" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="144" y="358" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="30" font-weight="700">3</text>
+<text x="184" y="341" text-anchor="start" fill="#f1f5f9" font-family="sans-serif" font-size="20" font-weight="700">Ele faz o que promete?</text>
+<text x="184" y="369" text-anchor="start" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">calcular uma rota, abrir o login</text>
+<text x="874" y="355" text-anchor="end" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="400">quem age: o Kuma avisa</text>
+<rect x="130" y="410" width="740" height="86" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="174" y="464" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="30" font-weight="700">4</text>
+<text x="214" y="447" text-anchor="start" fill="#f1f5f9" font-family="sans-serif" font-size="20" font-weight="700">O que roda sozinho ainda roda?</text>
+<text x="214" y="475" text-anchor="start" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">sinal de vida enviado pela máquina</text>
+<text x="844" y="461" text-anchor="end" fill="#fcd34d" font-family="monospace" font-size="14" font-weight="400">quem age: o silêncio avisa</text>
+</svg>

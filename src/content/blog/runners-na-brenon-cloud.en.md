@@ -1,6 +1,6 @@
 ---
-title: CI Moved In With Us — Why Our Agents Now Ship on Brenon Cloud Runners
-description: With several agent loops shipping at once, CI became both the bottleneck and the bill. In one day we moved the tests of 13 repositories to our own machine, kept GitHub as the backup and measured everything. Here are the numbers, the screenshots, the design and what broke along the way.
+title: Why Did We Stop Relying Only on GitHub Runners and Start Running CI at Home?
+description: Our agentic flow opened 292 PRs and merged 267 in the first 23 days of December, and the harness runs CI on every push. The bill followed: the plan's 3,000 minutes were gone by the 15th, US$ 32 in extra charges came next, and the budget stopped our deliveries twice. In one day we moved the tests of 13 repositories to our own machine and kept GitHub as the backup. Here are the numbers, the screenshots and what broke along the way.
 date: 2026-12-23
 author: Brenon Araujo
 tags: [brenon-cloud, ci-cd, github-actions, self-hosted-runners, git-meta-harness, loop-engineering, agentic, docker, podman, grafana]
@@ -30,7 +30,8 @@ The month in numbers, up to the 23rd:
 
 | | December 2026 |
 |---|---|
-| PRs merged, across all repositories | 267 |
+| PRs opened, across all repositories | 292 |
+| PRs merged | 267 |
 | PRs merged in Urna alone | 89 |
 | CI runs in Urna alone | more than 1,200 |
 
@@ -169,7 +170,7 @@ And since a dashboard only warns whoever is looking at it, three alerts leave th
 
 ![Uptime Kuma event list with the three CI monitors and the test alarm](/images/blog/runners-na-brenon-cloud-kuma.png)
 
-The detail is where Uptime Kuma lives: [on Akash](/blog/uptime-kuma-on-akash), outside our home. The machine sends one signal a minute. If the whole house goes dark, the signal stops and the alert still arrives. The red alarm in the screenshot was a test.
+The detail is where Uptime Kuma lives: [on Akash](/blog/uptime-kuma-on-akash), outside our home. The machine sends a signal every 30 seconds. If the whole house goes dark, the signal stops and the alert still arrives. The red alarm in the screenshot was a test.
 
 ---
 

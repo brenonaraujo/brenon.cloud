@@ -1,6 +1,6 @@
 ---
-title: O CI veio para casa — por que nossos agentes agora entregam em runners da Brenon Cloud
-description: Com vários loops de agentes entregando ao mesmo tempo, o CI virou o gargalo e a conta. Em um dia a gente levou os testes de 13 repositórios para a nossa própria máquina, deixou o GitHub como reserva e mediu tudo. Aqui estão os números, os prints, o desenho e o que quebrou no caminho.
+title: Por que paramos de usar só os runners do GitHub e agora rodamos em casa?
+description: Nosso fluxo agêntico abriu 292 PRs e mergeou 267 em 23 dias de dezembro, e o CI do harness roda a cada push. A conta acompanhou: os 3.000 minutos do plano acabaram no dia 15, vieram US$ 32 de cobrança extra e o orçamento parou as entregas duas vezes. Em um dia a gente levou os testes de 13 repositórios para a nossa máquina e deixou o GitHub como reserva. Aqui estão os números, os prints e o que quebrou no caminho.
 date: 2026-12-23
 author: Brenon Araujo
 tags: [brenon-cloud, ci-cd, github-actions, self-hosted-runners, git-meta-harness, loop-engineering, agentic, docker, podman, grafana]
@@ -30,7 +30,8 @@ Os números do mês, até o dia 23:
 
 | | Dezembro de 2026 |
 |---|---|
-| PRs mergeados, somando todos os repositórios | 267 |
+| PRs abertos, somando todos os repositórios | 292 |
+| PRs mergeados | 267 |
 | PRs mergeados só na Urna | 89 |
 | Rodadas de CI só na Urna | mais de 1.200 |
 
@@ -169,7 +170,7 @@ E, como painel só avisa quem está olhando, três alertas saem de casa:
 
 ![Lista de eventos do Uptime Kuma com os três monitores do CI e o alarme de teste](/images/blog/runners-na-brenon-cloud-kuma.png)
 
-O detalhe é onde o Uptime Kuma mora: [na Akash](/blog/uptime-kuma-on-akash), fora da nossa casa. A máquina manda um sinal por minuto. Se a casa inteira apagar, o sinal para e o aviso chega mesmo assim. O alarme vermelho no print foi um teste.
+O detalhe é onde o Uptime Kuma mora: [na Akash](/blog/uptime-kuma-on-akash), fora da nossa casa. A máquina manda um sinal a cada 30 segundos. Se a casa inteira apagar, o sinal para e o aviso chega mesmo assim. O alarme vermelho no print foi um teste.
 
 ---
 
