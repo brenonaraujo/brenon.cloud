@@ -1,6 +1,6 @@
 ---
 title: Why Did We Stop Relying Only on GitHub Runners and Start Running CI at Home?
-description: Our agentic flow opened 292 PRs and merged 267 in the first 23 days of December, and the harness runs CI on every push. The bill followed: the plan's 3,000 minutes were gone by the 15th, US$ 32 in extra charges came next, and the budget stopped our deliveries twice. In one day we moved the tests of 13 repositories to our own machine and kept GitHub as the backup. Here are the numbers, the screenshots and what broke along the way.
+description: Our agentic flow opened 292 PRs and merged 267 in 23 days, and the harness runs CI on every push. GitHub's 3,000 minutes were gone by the 15th, US$ 32 in extra charges followed, and the budget stopped our deliveries twice. We moved the tests of 13 repositories home and kept GitHub as the backup.
 date: 2026-12-23
 author: Brenon Araujo
 tags: [brenon-cloud, ci-cd, github-actions, self-hosted-runners, git-meta-harness, loop-engineering, agentic, docker, podman, grafana]

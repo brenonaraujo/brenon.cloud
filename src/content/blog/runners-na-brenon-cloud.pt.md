@@ -1,6 +1,6 @@
 ---
 title: Por que paramos de usar só os runners do GitHub e agora rodamos em casa?
-description: Nosso fluxo agêntico abriu 292 PRs e mergeou 267 em 23 dias de dezembro, e o CI do harness roda a cada push. A conta acompanhou: os 3.000 minutos do plano acabaram no dia 15, vieram US$ 32 de cobrança extra e o orçamento parou as entregas duas vezes. Em um dia a gente levou os testes de 13 repositórios para a nossa máquina e deixou o GitHub como reserva. Aqui estão os números, os prints e o que quebrou no caminho.
+description: Nosso fluxo agêntico abriu 292 PRs e mergeou 267 em 23 dias, e o CI do harness roda a cada push. Os 3.000 minutos do GitHub acabaram no dia 15, vieram US$ 32 de cobrança extra e o orçamento parou as entregas duas vezes. Levamos os testes de 13 repositórios para casa e deixamos o GitHub de reserva.
 date: 2026-12-23
 author: Brenon Araujo
 tags: [brenon-cloud, ci-cd, github-actions, self-hosted-runners, git-meta-harness, loop-engineering, agentic, docker, podman, grafana]
