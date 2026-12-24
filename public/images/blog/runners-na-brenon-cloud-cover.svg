@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="O CI veio para casa">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity="0.06" stroke="#8b5cf6" stroke-width="1"><line x1="0" y1="126" x2="1200" y2="126"/><line x1="0" y1="252" x2="1200" y2="252"/><line x1="0" y1="378" x2="1200" y2="378"/><line x1="0" y1="504" x2="1200" y2="504"/><line x1="240" y1="0" x2="240" y2="630"/><line x1="480" y1="0" x2="480" y2="630"/><line x1="720" y1="0" x2="720" y2="630"/><line x1="960" y1="0" x2="960" y2="630"/></g>
+<text x="600" y="92" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18" font-weight="400">git-meta-harness · GitHub Actions · Docker</text>
+<text x="600" y="166" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="52" font-weight="700">O CI veio para casa</text>
+<text x="600" y="214" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="24" font-weight="400">os loops entregam no nosso hardware, com o GitHub de reserva</text>
+<rect x="90" y="320" width="280" height="150" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+<text x="230" y="366" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="19" font-weight="700">GITHUB</text>
+<text x="230" y="402" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="400">código · issues · PRs</text>
+<text x="230" y="434" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="14" font-weight="400">a memória do loop</text>
+<circle cx="560" cy="395" r="34" fill="#1e293b" stroke="url(#accent)" stroke-width="3"/>
+<text x="560" y="401" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="18" font-weight="700">CI</text>
+<text x="560" y="456" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="14" font-weight="400">uma variável escolhe</text>
+<path d="M370 395H520" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M592 378L760 320" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M592 412L760 478" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<rect x="770" y="262" width="340" height="122" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="940" y="300" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="19" font-weight="700">BRENON CLOUD</text>
+<text x="940" y="332" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="400">3 jobs ao mesmo tempo</text>
+<text x="940" y="360" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="14" font-weight="400">roda os testes</text>
+<rect x="770" y="418" width="340" height="122" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="940" y="456" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="19" font-weight="700">RESERVA</text>
+<text x="940" y="488" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="400">3.000 min por mês</text>
+<text x="940" y="516" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="14" font-weight="400">GitHub Actions</text>
+<text x="600" y="594" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="15" font-weight="400">13 repositórios · 21 vagas · uma máquina que já estava ligada</text>
+</svg>

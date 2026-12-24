@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="What a job can reach">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="400" fill="url(#bg)"/>
+<text x="500" y="58" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="30" font-weight="700">What a job can reach</text>
+<rect x="330" y="130" width="340" height="220" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+<text x="500" y="178" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="18" font-weight="700">JOB CONTAINER</text>
+<text x="500" y="222" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">born for a single job</text>
+<text x="500" y="256" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">its own Docker, no root on the host</text>
+<text x="500" y="290" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">gone when it ends</text>
+<text x="130" y="112" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="700">can reach</text>
+<text x="870" y="112" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="15" font-weight="700">cannot reach</text>
+<rect x="20" y="142" width="220" height="50" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="130" y="173" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">internet</text>
+<path d="M330 190L250 167" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="20" y="214" width="220" height="50" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="130" y="245" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">GitHub</text>
+<path d="M330 240L250 239" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="20" y="286" width="220" height="50" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="130" y="317" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">package registries</text>
+<path d="M330 290L250 311" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="760" y="130" width="220" height="44" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="870" y="158" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="15" font-weight="400">home network</text>
+<path d="M670 170L742 152" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 6"/>
+<path d="M736 144l12 16m0 -16l-12 16" stroke="#ef4444" stroke-width="3"/>
+<rect x="760" y="190" width="220" height="44" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="870" y="218" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="15" font-weight="400">internal services</text>
+<path d="M670 215L742 212" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 6"/>
+<path d="M736 204l12 16m0 -16l-12 16" stroke="#ef4444" stroke-width="3"/>
+<rect x="760" y="250" width="220" height="44" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="870" y="278" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="15" font-weight="400">the host's Docker</text>
+<path d="M670 260L742 272" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 6"/>
+<path d="M736 264l12 16m0 -16l-12 16" stroke="#ef4444" stroke-width="3"/>
+<rect x="760" y="310" width="220" height="44" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="870" y="338" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="15" font-weight="400">disks and GPUs</text>
+<path d="M670 305L742 332" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 6"/>
+<path d="M736 324l12 16m0 -16l-12 16" stroke="#ef4444" stroke-width="3"/>
+</svg>

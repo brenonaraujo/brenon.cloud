@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590" role="img" aria-label="Vários loops, uma fila">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="590" fill="url(#bg)"/>
+<text x="500" y="58" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="30" font-weight="700">Vários loops, uma fila</text>
+<rect x="40" y="104" width="230" height="72" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+<text x="155" y="135" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="17" font-weight="700">Urna</text>
+<text x="155" y="158" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">agentes entregando</text>
+<path d="M270 140C330 140 340 284 402 284" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="200" width="230" height="72" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+<text x="155" y="231" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="17" font-weight="700">Profitt</text>
+<text x="155" y="254" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">agentes entregando</text>
+<path d="M270 236C330 236 340 284 402 284" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="296" width="230" height="72" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+<text x="155" y="327" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="17" font-weight="700">OficinaCloud</text>
+<text x="155" y="350" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">agentes entregando</text>
+<path d="M270 332C330 332 340 284 402 284" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="40" y="392" width="230" height="72" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="155" y="423" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="17" font-weight="700">BR Atlas</text>
+<text x="155" y="446" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">agentes entregando</text>
+<path d="M270 428C330 428 340 284 402 284" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="410" y="204" width="180" height="160" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<text x="500" y="254" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="17" font-weight="700">FILA DO CI</text>
+<text x="500" y="288" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14" font-weight="400">cada job espera</text>
+<text x="500" y="310" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14" font-weight="400">a sua vez</text>
+<rect x="730" y="128" width="230" height="76" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="845" y="161" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="17" font-weight="700">vaga 1</text>
+<text x="845" y="185" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">2 CPUs · 6 GB</text>
+<path d="M590 284C650 284 660 166 722 166" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="730" y="246" width="230" height="76" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="845" y="279" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="17" font-weight="700">vaga 2</text>
+<text x="845" y="303" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">2 CPUs · 6 GB</text>
+<path d="M590 284C650 284 660 284 722 284" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="730" y="364" width="230" height="76" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+<text x="845" y="397" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="17" font-weight="700">vaga 3</text>
+<text x="845" y="421" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="13" font-weight="400">2 CPUs · 6 GB</text>
+<path d="M590 284C650 284 660 402 722 402" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="150" y="502" width="700" height="52" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="500" y="534" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="15" font-weight="400">verde ou vermelho volta para a issue, e o loop continua</text>
+</svg>
