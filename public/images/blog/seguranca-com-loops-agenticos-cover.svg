@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g opacity="0.06" stroke="#8b5cf6" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+
+  <text x="600" y="92" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="18">security · agentic loops</text>
+  <text x="600" y="168" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="52" font-weight="700">From Finding to Production</text>
+  <text x="600" y="218" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="24">four projects, one security review, days instead of months</text>
+
+  <g font-family="monospace">
+    <rect x="130" y="300" width="210" height="110" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <text x="235" y="348" text-anchor="middle" fill="#93c5fd" font-size="18" font-weight="700">REPORT</text>
+    <text x="235" y="378" text-anchor="middle" fill="#94a3b8" font-size="13">tested vs. read</text>
+
+    <rect x="375" y="300" width="210" height="110" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="480" y="348" text-anchor="middle" fill="#c4b5fd" font-size="18" font-weight="700">ISSUES</text>
+    <text x="480" y="378" text-anchor="middle" fill="#94a3b8" font-size="13">one per finding</text>
+
+    <rect x="620" y="300" width="210" height="110" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="725" y="348" text-anchor="middle" fill="#c4b5fd" font-size="18" font-weight="700">BATCHES</text>
+    <text x="725" y="378" text-anchor="middle" fill="#94a3b8" font-size="13">one builder at a time</text>
+
+    <rect x="865" y="300" width="210" height="110" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="970" y="348" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="700">PRODUCTION</text>
+    <text x="970" y="378" text-anchor="middle" fill="#94a3b8" font-size="13">checked, logs watched</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#arr)">
+    <line x1="344" y1="355" x2="371" y2="355"/>
+    <line x1="589" y1="355" x2="616" y2="355"/>
+    <line x1="834" y1="355" x2="861" y2="355"/>
+  </g>
+
+  <rect x="330" y="470" width="540" height="72" rx="8" fill="#1e293b" stroke="url(#accent)" stroke-width="2"/>
+  <text x="600" y="502" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="16" font-weight="600">Approval pinned to the exact commit</text>
+  <text x="600" y="526" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="13">the human decides · the loop delivers</text>
+</svg>
