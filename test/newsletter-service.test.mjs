@@ -107,3 +107,113 @@ test('unsubscribe stops further broadcasts', async () => {
   assert.equal(again.sent, 0)
   assert.equal(sent.length, 0)
 })
+
+async function confirmed(store, emails, locale = 'pt') {
+  for (const email of emails) await store.addConfirmed({ email, locale })
+}
+
+const POST = { slug: 'post', locale: 'pt', title: 'Post', description: 'd', urlPath: '/blog/post' }
+
+test('broadcast twice sends each reader the post only once', async () => {
+  const { sent, store, service } = setup()
+  await confirmed(store, ['a@example.com', 'b@example.com'])
+
+  const first = await service.broadcast(POST)
+  assert.equal(first.sent, 2)
+  assert.equal(first.complete, true)
+
+  const second = await service.broadcast(POST)
+  assert.equal(second.already, true)
+  assert.equal(second.sent, 0)
+  assert.equal(sent.length, 2)
+})
+
+test('broadcast after a failed send only retries the reader that failed', async () => {
+  const sent = []
+  const store = new MemorySubscriberStore()
+  let failFor = 'b@example.com'
+  let clock = 1_700_000_000_000
+  const service = createNewsletterService({
+    store,
+    sendEmail: async (msg) => {
+      if (msg.to === failFor) throw new Error('resend 429')
+      sent.push(msg)
+    },
+    secret: 'test-secret',
+    siteUrl: 'https://brenon.cloud',
+    from: 'Brenon.Cloud <news@brenon.cloud>',
+    now: () => clock
+  })
+  await confirmed(store, ['a@example.com', 'b@example.com', 'c@example.com'])
+
+  const first = await service.broadcast(POST)
+  assert.deepEqual([first.sent, first.failed, first.complete], [2, 1, false])
+
+  failFor = null
+  clock += 60_000
+  const second = await service.broadcast(POST)
+  assert.deepEqual([second.sent, second.failed, second.complete], [1, 0, true])
+  assert.deepEqual(sent.map((m) => m.to), ['a@example.com', 'c@example.com', 'b@example.com'])
+})
+
+test('broadcast stops at the deadline and the next call finishes the list', async () => {
+  const { sent, store, service } = setup()
+  await confirmed(store, ['a@example.com', 'b@example.com'])
+
+  const first = await service.broadcast(POST, { deadline: 0 })
+  assert.deepEqual([first.sent, first.pending, first.complete], [0, 2, false])
+
+  const second = await service.broadcast(POST)
+  assert.deepEqual([second.sent, second.complete], [2, true])
+  assert.equal(sent.length, 2)
+})
+
+test('broadcast in progress elsewhere is not started a second time', async () => {
+  const { sent, store, service } = setup()
+  await confirmed(store, ['a@example.com'])
+  await store.saveBroadcast({
+    slug: 'post',
+    locale: 'pt',
+    attempts: 1,
+    delivered: [],
+    lockedUntil: 1_700_000_000_000 + 60_000
+  })
+  const result = await service.broadcast(POST)
+  assert.equal(result.busy, true)
+  assert.equal(sent.length, 0)
+})
+
+test('broadcast gives up on a reader that keeps failing, without resending to the others', async () => {
+  const sent = []
+  const store = new MemorySubscriberStore()
+  let clock = 1_700_000_000_000
+  const service = createNewsletterService({
+    store,
+    sendEmail: async (msg) => {
+      if (msg.to === 'bad@example.com') throw new Error('resend 422')
+      sent.push(msg)
+    },
+    secret: 'test-secret',
+    siteUrl: 'https://brenon.cloud',
+    from: 'Brenon.Cloud <news@brenon.cloud>',
+    now: () => clock
+  })
+  await confirmed(store, ['ok@example.com', 'bad@example.com'])
+  for (let i = 0; i < 5; i += 1) {
+    await service.broadcast(POST, { maxAttempts: 5 })
+    clock += 60_000
+  }
+  const last = await service.broadcast(POST)
+  assert.equal(last.already, true)
+  assert.equal(sent.length, 1)
+})
+
+test('broadcast sends nothing when the send record cannot be saved', async () => {
+  const { sent, store, service } = setup()
+  await confirmed(store, ['a@example.com'])
+  store.saveBroadcast = async () => {
+    throw new Error('blobs unavailable')
+  }
+  await assert.rejects(() => service.broadcast(POST))
+  assert.equal(sent.length, 0)
+})
