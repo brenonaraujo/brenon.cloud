@@ -81,3 +81,11 @@ test('reconcile sends nothing when a feed cannot be read', async () => {
   await assert.rejects(() => reconcile({ service, store, fetchFeed }))
   assert.equal(sent.length, 0)
 })
+
+test('reconcile never emails a post that has no date', async () => {
+  const { sent, store, service } = await setup()
+  const undated = { slug: 'undated', title: 'Undated', description: '' }
+  const result = await reconcile({ service, store, fetchFeed: async (l) => feed(l, [undated, OLD]) })
+  assert.deepEqual(result.pending, [])
+  assert.equal(sent.length, 0)
+})
