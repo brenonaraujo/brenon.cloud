@@ -51,14 +51,14 @@
         </div>
 
         <!-- Architecture Diagram -->
-        <section v-if="service.mermaidDiagram" aria-labelledby="architecture-title" class="max-w-5xl mx-auto">
+        <section v-if="service.mermaidDiagram" aria-labelledby="architecture-title" class="max-w-6xl mx-auto">
           <h2 id="architecture-title" class="text-xl sm:text-2xl font-semibold text-center text-white">
             {{ t('servicePage.architecture.title', { name: service.shortName }) }}
           </h2>
           <p class="mt-3 mb-6 mx-auto max-w-3xl text-center text-gray-300 leading-relaxed">
             {{ service.integrationSummary }}
           </p>
-          <MermaidDiagram :diagram="service.mermaidDiagram" />
+          <MermaidDiagram :diagram="service.mermaidDiagram" :stages="service.diagramStages" />
         </section>
 
         <!-- Features & Use Cases Grid -->

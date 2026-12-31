@@ -29,29 +29,31 @@
       "cta": "Visit the blog"
     },
     "docker": {
+      "steps": ["Account", "Incoming request", "Execution", "Metrics", "Alerts"],
       "title": "Platform building blocks",
-      "description": "The open-source stack I run to deploy, route, secure, and observe everything on the home Swarm — Authentik, Kong, Docker, monitoring, automation, and more.",
+      "description": "What happens between asking BR Atlas for directions and seeing a line on the map? Meet the services that receive the request, calculate the route and notify us if the trip calculation fails.",
       "learnMore": "Learn more about Docker deployments",
       "howWeUse": "How I use Portainer",
       "openPortainer": "Open Portainer",
       "features": {
         "managed": {
-          "title": "Managed with Portainer",
-          "description": "Visual UI to deploy and manage Swarm stacks, networks, volumes, and secrets across nodes."
+          "title": "One image per release",
+          "description": "GitHub Actions builds the application image. In Portainer, the team selects the version the stack will run."
         },
         "stacks": {
-          "title": "Swarm Stacks",
-          "description": "Compose v3 with deploy policies, health checks, and rolling updates for reliable releases."
+          "title": "Where each replica runs",
+          "description": "The manager reads the Compose file and schedules tasks on nodes that meet each service’s requirements."
         },
         "scalable": {
-          "title": "Scalable & Resilient",
-          "description": "Scale replicas per service and leverage node failover to keep apps available."
+          "title": "How we know it worked",
+          "description": "Swarm checks container health. From a separate network, Uptime Kuma checks that products respond at their public addresses."
         }
       }
     },
     "howItWorks": {
-      "title": "How the home Swarm runs",
-      "description": "A 3-node Docker Swarm managed with Portainer: compose stacks go in, replicas schedule across nodes, and rolling updates ship from a simple UI — with Cloudflare at the edge for public hostnames."
+      "steps": ["Compose", "Portainer", "Docker Swarm", "Replica rollout", "External check"],
+      "title": "How a release goes live",
+      "description": "The Brenon.Cloud cluster has three servers. A release starts on GitHub and ends with a check over the same path you use to open the product."
     },
     "about": {
       "title": "The infrastructure behind it",
@@ -290,6 +292,9 @@
       "returnHome": "Return Home"
     },
     "architecture": {
+      "full": "Full map",
+      "stages": "By stage",
+      "view": "Diagram view",
       "title": "How {name} integrates with Brenon.Cloud",
       "diagram": "Integration diagram",
       "product": "Product",

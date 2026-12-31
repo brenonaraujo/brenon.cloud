@@ -39,84 +39,43 @@ export class ServicesApiClient {
         id: 'authentik',
         category: 'platform',
         title: {
-          en: 'Authentik - Identity Provider',
-          pt: 'Authentik - Provedor de Identidade'
+          en: 'Authentik — one account across apps',
+          pt: 'Authentik — uma conta para vários aplicativos'
         },
         shortName: {
           en: 'Authentik',
           pt: 'Authentik'
         },
+        cardDescription: {
+          en: 'Sign in to the console and open Draw or OficinaCloud with the same account. Each app checks what you have permission to do.',
+          pt: 'Você entra no console e abre o Draw ou o OficinaCloud com a mesma conta. Cada aplicativo verifica as permissões de quem chegou.'
+        },
         description: {
-          en: 'The security foundation block that enables zero-trust architecture across your entire cloud-native stack, eliminating the complexity and cost of managing separate authentication systems',
-          pt: 'O bloco de fundação de segurança que permite arquitetura de confiança zero em toda sua stack nativa de nuvem, eliminando a complexidade e custo de gerenciar sistemas de autenticação separados'
+          en: 'Once you sign in to Brenon.Cloud, you can open Draw without creating another password. Opening Grafana with that same account requires staff access. Authentik verifies your identity and supplies the information apps use to decide what to allow.',
+          pt: 'Quem já entrou na Brenon.Cloud pode abrir o Draw sem criar outra senha. Ao tentar abrir o Grafana, a mesma pessoa precisa ter acesso de equipe. O Authentik confirma a identidade e informa aos aplicativos quais permissões considerar.'
         },
         icon: 'ShieldCheckIcon',
         color: 'blue',
         learnMoreUrl: '/service?service=authentik',
         image: 'https://avatars.githubusercontent.com/u/82976448?v=4',
         features: [
-          {
-            en: 'Single Sign-On (SSO) across all applications',
-            pt: 'Single Sign-On (SSO) em todas as aplicações'
-          },
-          {
-            en: 'Multi-Factor Authentication (MFA) with TOTP, WebAuthn',
-            pt: 'Autenticação Multi-Fator (MFA) com TOTP, WebAuthn'
-          },
-          {
-            en: 'Fine-grained access policies and permissions',
-            pt: 'Políticas de acesso e permissões granulares'
-          },
-          {
-            en: 'User management with groups and roles',
-            pt: 'Gerenciamento de usuários com grupos e papéis'
-          },
-          {
-            en: 'OAuth2, SAML, and OpenID Connect support',
-            pt: 'Suporte para OAuth2, SAML e OpenID Connect'
-          },
-          {
-            en: 'LDAP integration for enterprise environments',
-            pt: 'Integração LDAP para ambientes empresariais'
-          },
-          {
-            en: 'Custom branding and theming',
-            pt: 'Marca personalizada e temas'
-          },
-          {
-            en: 'Audit logs and security monitoring',
-            pt: 'Logs de auditoria e monitoramento de segurança'
-          }
+          { en: 'Single sign-on over OpenID Connect', pt: 'Login único pelo protocolo OpenID Connect' },
+          { en: 'Access policies for each app and account group', pt: 'Permissões por aplicativo e grupo de contas' },
+          { en: 'Direct integration with Grafana and proxy access for Draw and n8n', pt: 'Integração direta com Grafana e por proxy com Draw e n8n' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Zero-Trust Security Architecture',
-              pt: 'Arquitetura de Segurança Zero-Trust'
-            },
+            title: { en: 'From console to whiteboard', pt: 'Do console para o quadro' },
             description: {
-              en: 'Every Golang microservice, Python API, and web application deployed on Brenon.Cloud is protected by Authentik. Users authenticate once and gain secure access to all authorized services without managing multiple credentials.',
-              pt: 'Cada microsserviço Golang, API Python e aplicação web implantada no Brenon.Cloud é protegida pelo Authentik. Os usuários se autenticam uma vez e obtêm acesso seguro a todos os serviços autorizados sem gerenciar múltiplas credenciais.'
+              en: 'When you open Draw, its proxy checks the Authentik session before loading Excalidraw. A Free account is enough to start drawing.',
+              pt: 'Ao abrir o Draw, o proxy consulta a sessão do Authentik antes de carregar o Excalidraw. Uma conta Free já permite desenhar.'
             }
           },
           {
-            title: {
-              en: 'Developer Team Management',
-              pt: 'Gerenciamento de Equipe de Desenvolvedores'
-            },
+            title: { en: 'From the blog to your account', pt: 'Do blog para a área da conta' },
             description: {
-              en: 'Create developer groups with specific permissions - frontend teams access monitoring dashboards, DevOps teams manage containers via Portainer, and business teams view analytics in Grafana, all through role-based access control.',
-              pt: 'Crie grupos de desenvolvedores com permissões específicas - equipes frontend acessam dashboards de monitoramento, equipes DevOps gerenciam contêineres via Portainer, e equipes de negócios visualizam análises no Grafana, tudo através de controle de acesso baseado em papéis.'
-            }
-          },
-          {
-            title: {
-              en: 'AI Agent Authentication',
-              pt: 'Autenticação de Agentes IA'
-            },
-            description: {
-              en: 'Secure your AI bots and automation agents with service accounts in Authentik. N8n workflows, Discord bots, and Telegram integrations authenticate seamlessly using OAuth2 tokens, ensuring secure two-way communication.',
-              pt: 'Proteja seus bots de IA e agentes de automação com contas de serviço no Authentik. Workflows N8n, bots Discord e integrações Telegram se autenticam perfeitamente usando tokens OAuth2, garantindo comunicação bidirecional segura.'
+              en: 'Anyone can read this site and check service status. The sign-in prompt appears when you open the console or a restricted app.',
+              pt: 'Uma pessoa pode ler este site e consultar o status sem entrar. O pedido de login aparece quando ela abre o console ou um aplicativo restrito.'
             }
           }
         ],
@@ -151,40 +110,31 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Access Admin Panel',
-              pt: 'Acessar Painel Administrativo'
-            }, 
+          {
+            title: { en: 'Open the console', pt: 'Abrir o console' },
             description: {
-              en: 'Login to Authentik admin interface',
-              pt: 'Faça login na interface administrativa do Authentik'
+              en: 'Choose Go to console in the site menu.',
+              pt: 'Escolha Acessar console no menu do site.'
             }
           },
-          { 
-            title: {
-              en: 'Configure Application',
-              pt: 'Configurar Aplicação'
-            }, 
+          {
+            title: { en: 'Sign in', pt: 'Entrar na conta' },
             description: {
-              en: 'Add your service as a new application',
-              pt: 'Adicione seu serviço como uma nova aplicação'
+              en: 'Authentik verifies your identity and returns you to the console.',
+              pt: 'O Authentik confirma sua identidade e devolve a sessão ao console.'
             }
           },
-          { 
-            title: {
-              en: 'Test SSO',
-              pt: 'Testar SSO'
-            }, 
+          {
+            title: { en: 'Choose an app', pt: 'Escolher um app' },
             description: {
-              en: 'Verify single sign-on functionality',
-              pt: 'Verifique a funcionalidade de single sign-on'
+              en: 'Open a service available to your account.',
+              pt: 'Abra um dos serviços disponíveis para a sua conta.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Authentik is your security foundation - deploy it once, secure everything forever. Like a LEGO baseplate, it provides the stable foundation that all other services connect to. Every new service you deploy automatically inherits enterprise-grade security without additional configuration. <a href="https://auth.brenon.cloud" class="text-blue-400 hover:underline">Start building your secure cloud ecosystem here</a>.',
-          pt: 'Authentik é sua fundação de segurança - implante uma vez, proteja tudo para sempre. Como uma base LEGO, fornece a fundação estável que todos os outros serviços se conectam. Cada novo serviço que você implanta herda automaticamente segurança de nível empresarial sem configuração adicional. <a href="https://auth.brenon.cloud" class="text-blue-400 hover:underline">Comece a construir seu ecossistema de nuvem seguro aqui</a>.'
+          en: 'Staff manage Authentik. To use your account across products, start in the Brenon.Cloud console.',
+          pt: 'A administração do Authentik é interna. Para usar a mesma conta nos produtos, comece pelo console da Brenon.Cloud.'
         },
         demoUrl: 'https://auth.brenon.cloud'
       },
@@ -192,84 +142,43 @@ export class ServicesApiClient {
         id: 'kong',
         category: 'platform',
         title: {
-          en: 'Kong API Gateway',
-          pt: 'Kong API Gateway'
+          en: 'Kong — routing API requests',
+          pt: 'Kong — o caminho das chamadas de API'
         },
         shortName: {
           en: 'Kong',
           pt: 'Kong'
         },
+        cardDescription: {
+          en: 'Transcription requests go to BRNN AI. S3 operations go to MinIO. Kong matches the route and applies the rules for that API.',
+          pt: 'Um pedido de transcrição vai para a BRNN AI. Uma operação S3 vai para o MinIO. O Kong identifica a rota e aplica as regras da API.'
+        },
         description: {
-          en: 'The networking building block that transforms simple containerized services into enterprise-grade APIs with routing, security, and observability - no expensive API management platforms required',
-          pt: 'O bloco de construção de rede que transforma serviços containerizados simples em APIs de nível empresarial com roteamento, segurança e observabilidade - sem necessidade de plataformas caras de gerenciamento de API'
+          en: 'An app sends audio to api.brenon.cloud/brnnai. How does the request reach the speech service? Kong reads the path, applies the request limit and forwards the call. BRNN AI checks the app’s key before using a GPU.',
+          pt: 'Um aplicativo envia áudio para api.brenon.cloud/brnnai. Como a chamada chega ao serviço de voz? O Kong lê o caminho, aplica o limite de requisições e encaminha o pedido. A BRNN AI confere a chave do aplicativo antes de usar a GPU.'
         },
         icon: 'ServerIcon',
         color: 'green',
         learnMoreUrl: '/service?service=kong',
         image: 'https://images.seeklogo.com/logo-png/39/2/kong-logo-png_seeklogo-394595.png',
         features: [
-          {
-            en: 'Intelligent API routing and load balancing',
-            pt: 'Roteamento inteligente de API e balanceamento de carga'
-          },
-          {
-            en: 'Authentication and authorization plugins',
-            pt: 'Plugins de autenticação e autorização'
-          },
-          {
-            en: 'Rate limiting and traffic control',
-            pt: 'Limitação de taxa e controle de tráfego'
-          },
-          {
-            en: 'Request/response transformation',
-            pt: 'Transformação de requisições/respostas'
-          },
-          {
-            en: 'API analytics and monitoring',
-            pt: 'Análise e monitoramento de API'
-          },
-          {
-            en: 'SSL termination and security',
-            pt: 'Terminação SSL e segurança'
-          },
-          {
-            en: 'Plugin ecosystem with 50+ plugins',
-            pt: 'Ecossistema de plugins com mais de 50 plugins'
-          },
-          {
-            en: 'Service discovery and health checks',
-            pt: 'Descoberta de serviços e verificações de saúde'
-          }
+          { en: 'Service selection by hostname and request path', pt: 'Seleção de serviço pelo domínio e caminho da requisição' },
+          { en: 'Request limits and cross-origin rules (CORS)', pt: 'Limites de chamadas e regras de acesso entre origens (CORS)' },
+          { en: 'Route and plugin configuration through Konga', pt: 'Configuração de rotas e plugins pelo Konga' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Golang Microservices Gateway',
-              pt: 'Gateway de Microsserviços Golang'
-            },
+            title: { en: 'Two audio operations', pt: 'Duas operações de áudio' },
             description: {
-              en: 'Deploy containerized Golang REST APIs behind Kong. Automatically route /api/users to your user service, /api/orders to order service, with built-in load balancing across multiple container replicas and zero-downtime deployments.',
-              pt: 'Implante APIs REST Golang containerizadas atrás do Kong. Roteie automaticamente /api/users para seu serviço de usuário, /api/orders para serviço de pedidos, com balanceamento de carga integrado entre múltiplas réplicas de contêiner e implantações sem tempo de inatividade.'
+              en: 'Transcription and speech synthesis share the BRNN AI route. Inside the product, Whisper receives audio and Chatterbox receives text.',
+              pt: 'Transcrição e síntese de voz chegam pela rota da BRNN AI. Dentro do produto, o Whisper recebe áudio e o Chatterbox recebe texto.'
             }
           },
           {
-            title: {
-              en: 'Authentication & Authorization Layer',
-              pt: 'Camada de Autenticação e Autorização'
-            },
+            title: { en: 'An S3 client requests a file', pt: 'Um cliente S3 pede um arquivo' },
             description: {
-              en: 'Kong applies the Authentik OIDC plugin to every API endpoint. Users authenticate once through Authentik, Kong validates JWT tokens, and applies role-based routing - admins access admin APIs, users access public APIs.',
-              pt: 'Kong aplica o plugin OIDC do Authentik a cada endpoint da API. Os usuários se autenticam uma vez através do Authentik, Kong valida tokens JWT e aplica roteamento baseado em papéis - administradores acessam APIs de admin, usuários acessam APIs públicas.'
-            }
-          },
-          {
-            title: {
-              en: 'AI & Bot API Management',
-              pt: 'Gerenciamento de API de IA e Bots'
-            },
-            description: {
-              en: 'Rate limit AI model APIs, apply different quotas for premium vs free users, and route WhatsApp/Telegram bot webhooks to appropriate n8n workflows. Kong transforms requests and responses, ensuring consistent API contracts.',
-              pt: 'Limite a taxa de APIs de modelos de IA, aplique quotas diferentes para usuários premium vs gratuitos, e roteie webhooks de bots WhatsApp/Telegram para workflows n8n apropriados. Kong transforma requisições e respostas, garantindo contratos de API consistentes.'
+              en: 'Kong routes the operation to MinIO. The app uses the S3 protocol to retrieve the object without opening a browser session.',
+              pt: 'O Kong encaminha a operação para o MinIO. O aplicativo usa o protocolo S3 e consegue ler o objeto sem abrir uma sessão no painel web.'
             }
           }
         ],
@@ -304,40 +213,31 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Define Service',
-              pt: 'Definir Serviço'
-            }, 
+          {
+            title: { en: 'Identify the route', pt: 'Identificar a rota' },
             description: {
-              en: 'Register your backend service in Kong',
-              pt: 'Registre seu serviço backend no Kong'
+              en: 'BRNN AI audio requests use the /brnnai prefix.',
+              pt: 'Na BRNN AI, as chamadas de áudio usam o prefixo /brnnai.'
             }
           },
-          { 
-            title: {
-              en: 'Create Route',
-              pt: 'Criar Rota'
-            }, 
+          {
+            title: { en: 'Send the request', pt: 'Enviar o pedido' },
             description: {
-              en: 'Map URLs to your service endpoints',
-              pt: 'Mapear URLs para seus endpoints de serviço'
+              en: 'The gateway selects the service and applies the route rules.',
+              pt: 'O gateway seleciona o serviço e aplica as regras da rota.'
             }
           },
-          { 
-            title: {
-              en: 'Add Plugins',
-              pt: 'Adicionar Plugins'
-            }, 
+          {
+            title: { en: 'Read the response', pt: 'Ler a resposta' },
             description: {
-              en: 'Enable auth, rate limiting, or other features',
-              pt: 'Habilitar autenticação, limitação de taxa ou outros recursos'
+              en: 'The result comes back through the same public address.',
+              pt: 'O resultado volta pelo mesmo endereço público.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Kong is your networking Swiss Army knife - it transforms any simple HTTP service into a professional API. Like LEGO Technic beams that connect and strengthen your build, Kong connects your services with enterprise features. Deploy a Golang API container, point Kong to it, add the Authentik plugin, and instantly have a secure, rate-limited, monitored API. <a href="https://api.brenon.cloud" class="text-blue-400 hover:underline">See the magic in action</a>.',
-          pt: 'Kong é seu canivete suíço de rede - transforma qualquer serviço HTTP simples em uma API profissional. Como vigas LEGO Technic que conectam e fortalecem sua construção, Kong conecta seus serviços com recursos empresariais. Implante um contêiner de API Golang, aponte Kong para ele, adicione o plugin Authentik, e instantaneamente tenha uma API segura, com limitação de taxa e monitorada. <a href="https://api.brenon.cloud" class="text-blue-400 hover:underline">Veja a mágica em ação</a>.'
+          en: 'Staff manage the gateway. App developers use the address and credentials of the API they need.',
+          pt: 'A equipe configura o gateway. Quem integra um aplicativo usa o endereço e as credenciais da API escolhida.'
         },
         demoUrl: 'https://api.brenon.cloud'
       },
@@ -345,84 +245,44 @@ export class ServicesApiClient {
         id: 'docker',
         category: 'platform',
         title: {
-          en: 'Docker Swarm Orchestration',
-          pt: 'Orquestração Docker Swarm'
+          en: 'Docker Swarm — the three Brenon.Cloud servers',
+          pt: 'Docker Swarm — os três servidores da Brenon.Cloud'
         },
         shortName: {
           en: 'Docker',
           pt: 'Docker'
         },
+        cardDescription: {
+          en: 'Swarm schedules containers across three servers and replaces replicas as a new version rolls out.',
+          pt: 'O Swarm distribui os contêineres por três servidores e substitui as réplicas à medida que uma nova versão entra no ar.'
+        },
         description: {
-          en: 'The infrastructure building block: a real 3-node Docker Swarm at home (Server 1 manager + Server 2/3 workers) — 18 CPU / 92 GB RAM, NVIDIA RTX 3080 + RTX 5080, 20+ stacks, rolling updates, Portainer ops, and Grafana observability without a managed K8s bill',
-          pt: 'O bloco de infraestrutura: um Docker Swarm real de 3 nós em casa (Server 1 manager + workers Server 2/3) — 18 CPU / 92 GB RAM, NVIDIA RTX 3080 + RTX 5080, 20+ stacks, rolling updates, operação via Portainer e observabilidade com Grafana sem conta de K8s gerenciado'
+          en: 'What happens if an API container stops? Swarm compares the running tasks with the service definition. If a replica is missing, it looks for a node with the resources to start a replacement.',
+          pt: 'O que acontece se o contêiner de uma API parar? O Swarm compara o que está rodando com a configuração do serviço. Se faltar uma réplica, ele procura um nó com os recursos necessários para iniciar outra.'
         },
         icon: 'CubeIcon',
         color: 'cyan',
         learnMoreUrl: '/service?service=docker',
         image: 'https://cdn4.iconfinder.com/data/icons/logos-and-brands/512/97_Docker_logo_logos-512.png',
         features: [
-          {
-            en: 'Docker Swarm cluster orchestration',
-            pt: 'Orquestração de cluster Docker Swarm'
-          },
-          {
-            en: 'Compose v3 stack deployments',
-            pt: 'Implantações de stack Compose v3'
-          },
-          {
-            en: 'Rolling updates with zero downtime',
-            pt: 'Atualizações contínuas com zero tempo de inatividade'
-          },
-          {
-            en: 'Service scaling and load balancing',
-            pt: 'Dimensionamento de serviços e balanceamento de carga'
-          },
-          {
-            en: 'Health checks and auto-recovery',
-            pt: 'Verificações de saúde e recuperação automática'
-          },
-          {
-            en: 'Secrets and config management',
-            pt: 'Gerenciamento de segredos e configurações'
-          },
-          {
-            en: 'Multi-node high availability',
-            pt: 'Alta disponibilidade multi-nó'
-          },
-          {
-            en: 'Resource constraints and limits',
-            pt: 'Restrições e limites de recursos'
-          }
+          { en: 'One manager and two workers', pt: 'Um nó gerenciador e dois nós de trabalho' },
+          { en: 'Placement based on CPU, memory and service requirements', pt: 'Distribuição por limites de CPU, memória e requisitos do serviço' },
+          { en: 'Rolling updates across replicas', pt: 'Atualização gradual das réplicas' },
+          { en: 'Health checks and restart policies', pt: 'Verificações de saúde e políticas de reinício' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Cloud-Native Golang Deployments',
-              pt: 'Implantações Golang Cloud-Native'
-            },
+            title: { en: 'An API and a database in one stack', pt: 'Uma API e um banco na mesma stack' },
             description: {
-              en: 'Build multi-stage Docker images for Golang services with scratch base images (2-10MB final size). Deploy via docker-compose stacks with health checks, resource limits, and automatic restarts. Services auto-register with Kong for instant API access.',
-              pt: 'Construa imagens Docker multi-estágio para serviços Golang com imagens base scratch (tamanho final de 2-10MB). Implante via stacks docker-compose com verificações de saúde, limites de recursos e reinicializações automáticas. Serviços se auto-registram com Kong para acesso instantâneo à API.'
+              en: 'The API can add replicas to handle more requests. The database needs access to the volume holding its records. Each service has its own placement rules.',
+              pt: 'A API pode ganhar réplicas para atender mais chamadas. O banco precisa reencontrar o volume que guarda os registros. A configuração de cada serviço leva essa diferença em conta.'
             }
           },
           {
-            title: {
-              en: 'Cost-Efficient Scaling Strategy',
-              pt: 'Estratégia de Dimensionamento Eficiente'
-            },
+            title: { en: 'The process is healthy but the site is down', pt: 'O processo responde, mas o site caiu' },
             description: {
-              en: 'Run dozens of containers across 3 nodes (18 CPU / 92.2 GB RAM pooled) plus two NVIDIA GPUs (RTX 3080 and RTX 5080) for local AI and other GPU workloads. Swarm schedules stacks across Server 1–3; Portainer shows live service health, volumes, and rolling updates, while Grafana tracks metrics.',
-              pt: 'Rode dezenas de containers em 3 nós (18 CPU / 92,2 GB RAM no pool) mais duas GPUs NVIDIA (RTX 3080 e RTX 5080) para IA local e outros workloads de GPU. O Swarm agenda stacks entre Server 1–3; o Portainer mostra saúde dos serviços, volumes e rolling updates, e o Grafana acompanha as métricas.',
-            }
-          },
-          {
-            title: {
-              en: 'Development-to-Production Pipeline',
-              pt: 'Pipeline de Desenvolvimento para Produção'
-            },
-            description: {
-              en: 'Developers push to Git, GitHub Actions builds containers, Portainer deploys to staging environment for testing, then promotes to production with rolling updates. Zero infrastructure management overhead.',
-              pt: 'Desenvolvedores fazem push para Git, GitHub Actions constrói contêineres, Portainer implanta no ambiente de staging para testes, depois promove para produção com atualizações contínuas. Zero overhead de gerenciamento de infraestrutura.'
+              en: 'The internal check can pass while the tunnel is down. That is why Uptime Kuma also checks the public address from outside the network.',
+              pt: 'A verificação interna pode passar mesmo com o túnel indisponível. Por isso o Uptime Kuma também acessa o endereço público de fora da rede.'
             }
           }
         ],
@@ -457,125 +317,76 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Create Stack',
-              pt: 'Criar Stack'
-            }, 
+          {
+            title: { en: 'Define the stack', pt: 'Definir a stack' },
             description: {
-              en: 'Define services in docker-compose.yml',
-              pt: 'Defina serviços no docker-compose.yml'
+              en: 'Specify each service’s images, networks and volumes.',
+              pt: 'Especifique imagens, redes e volumes de cada serviço.'
             }
           },
-          { 
-            title: {
-              en: 'Deploy Stack',
-              pt: 'Implantar Stack'
-            }, 
+          {
+            title: { en: 'Schedule tasks', pt: 'Distribuir as tarefas' },
             description: {
-              en: 'Launch your application stack on the cluster',
-              pt: 'Lance sua stack de aplicação no cluster'
+              en: 'The manager selects nodes that meet the requirements.',
+              pt: 'O gerenciador escolhe os nós que atendem aos requisitos.'
             }
           },
-          { 
-            title: {
-              en: 'Monitor Health',
-              pt: 'Monitorar Saúde'
-            }, 
+          {
+            title: { en: 'Check the replicas', pt: 'Conferir as réplicas' },
             description: {
-              en: 'Check service status and performance',
-              pt: 'Verifique status e performance dos serviços'
+              en: 'Compare the number of running tasks with the requested count.',
+              pt: 'Compare as tarefas em execução com a quantidade solicitada.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Deploy your applications as Docker containers or Compose stacks. Use our Portainer interface to manage deployments, or deploy directly via Docker CLI. All services run on our multi-node Swarm cluster for high availability.',
-          pt: 'Implante suas aplicações como contêineres Docker ou stacks Compose. Use nossa interface Portainer para gerenciar implantações, ou implante diretamente via Docker CLI. Todos os serviços executam em nosso cluster Swarm multi-nó para alta disponibilidade.'
+          en: 'The team defines the application in a Compose file and follows its progress in Portainer.',
+          pt: 'A equipe descreve a aplicação em um arquivo Compose e acompanha a execução pelo Portainer.'
         },
-        demoUrl: 'http://portainer.brenon.cloud'
+        demoUrl: 'https://portainer.brenon.cloud'
       },
       {
         id: 'uptime-kuma',
         category: 'platform',
         title: {
-          en: 'Uptime Kuma - Service Monitor',
-          pt: 'Uptime Kuma - Monitor de Serviços'
+          en: 'Uptime Kuma — checking Brenon.Cloud from outside',
+          pt: 'Uptime Kuma — a Brenon.Cloud vista de fora'
         },
         shortName: {
           en: 'Uptime Kuma',
           pt: 'Uptime Kuma'
         },
+        cardDescription: {
+          en: 'Even if the lab loses its connection, the monitor on Akash keeps checking Octamap sign-in and BR Atlas route calculations.',
+          pt: 'Mesmo quando a internet de casa cai, o monitor na Akash continua testando o login do Octamap e o cálculo de rotas do BR Atlas.'
+        },
         description: {
-          en: 'The reliability building block that provides enterprise-level monitoring and alerting without the complexity and cost of traditional APM solutions, keeping your services available 99.9% of the time',
-          pt: 'O bloco de construção de confiabilidade que fornece monitoramento e alertas de nível empresarial sem a complexidade e custo de soluções APM tradicionais, mantendo seus serviços disponíveis 99,9% do tempo'
+          en: 'One Sunday, twelve monitors turned red in two minutes. A failure had split the home network. Uptime Kuma could still send the alert because it ran elsewhere, on a different connection and power supply.',
+          pt: 'Em um domingo, doze monitores ficaram vermelhos em dois minutos. Uma falha dividiu a rede de casa. O Uptime Kuma avisou porque rodava em outro lugar, com outra conexão e outra fonte de energia.'
         },
         icon: 'ChartBarIcon',
         color: 'green',
         learnMoreUrl: '/service?service=uptime-kuma',
         image: 'https://uptimekuma.org/wp-content/uploads/2025/01/Uptime-Kuma-Logo.png',
         features: [
-          {
-            en: 'HTTP/HTTPS endpoint monitoring',
-            pt: 'Monitoramento de endpoints HTTP/HTTPS'
-          },
-          {
-            en: 'TCP port and ping monitoring',
-            pt: 'Monitoramento de portas TCP e ping'
-          },
-          {
-            en: 'SSL certificate expiration tracking',
-            pt: 'Rastreamento de expiração de certificados SSL'
-          },
-          {
-            en: 'Custom status pages',
-            pt: 'Páginas de status personalizadas'
-          },
-          {
-            en: 'Multi-channel notifications (Discord, Slack, Email)',
-            pt: 'Notificações multi-canal (Discord, Slack, Email)'
-          },
-          {
-            en: 'Response time tracking and charts',
-            pt: 'Rastreamento de tempo de resposta e gráficos'
-          },
-          {
-            en: 'Maintenance windows scheduling',
-            pt: 'Agendamento de janelas de manutenção'
-          },
-          {
-            en: 'Public status page sharing',
-            pt: 'Compartilhamento de páginas de status públicas'
-          }
+          { en: 'External website and API checks', pt: 'Checagens externas de páginas e APIs' },
+          { en: 'Checks on specific fields in an API response', pt: 'Validação de campos na resposta de uma requisição' },
+          { en: 'Alerts when a background task stops sending heartbeats', pt: 'Aviso quando uma tarefa deixa de enviar sinais de vida' },
+          { en: 'Public status page with availability history', pt: 'Página pública com o histórico de disponibilidade' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Proactive Infrastructure Monitoring',
-              pt: 'Monitoramento Proativo de Infraestrutura'
-            },
+            title: { en: 'A route has to reach its destination', pt: 'Uma rota precisa chegar ao destino' },
             description: {
-              en: 'Monitor all Golang APIs, Python services, and web applications with sub-second response time tracking. Uptime Kuma checks every endpoint through Kong Gateway, detecting issues before users notice them.',
-              pt: 'Monitore todas as APIs Golang, serviços Python e aplicações web com rastreamento de tempo de resposta sub-segundo. Uptime Kuma verifica cada endpoint através do Kong Gateway, detectando problemas antes que os usuários os notem.'
+              en: 'Every minute, the monitor asks BR Atlas for a route between two known points. The response must confirm that Octamap and its routing engine could calculate the trip.',
+              pt: 'A cada minuto, o monitor pede ao BR Atlas uma rota entre dois pontos conhecidos. Para passar, a resposta precisa confirmar que o Octamap e o motor de rotas conseguiram calcular o percurso.'
             }
           },
           {
-            title: {
-              en: 'Intelligent Alert Integration',
-              pt: 'Integração Inteligente de Alertas'
-            },
+            title: { en: 'When the test host goes quiet', pt: 'O silêncio da máquina de testes' },
             description: {
-              en: 'When services go down, Uptime Kuma triggers n8n workflows that analyze the issue, check related services, and send contextual alerts to Discord, Telegram, or WhatsApp with automated recovery suggestions and status updates.',
-              pt: 'Quando serviços ficam fora do ar, Uptime Kuma aciona workflows n8n que analisam o problema, verificam serviços relacionados e enviam alertas contextuais para Discord, Telegram ou WhatsApp com sugestões de recuperação automatizadas e atualizações de status.'
-            }
-          },
-          {
-            title: {
-              en: 'Transparent Service Status',
-              pt: 'Status de Serviços Transparente'
-            },
-            description: {
-              en: 'Public status page at status.brenon.cloud shows real-time availability of all services. Users can subscribe to updates via Telegram bot, and AI agents can query status programmatically to provide intelligent support responses.',
-              pt: 'Página de status público em status.brenon.cloud mostra disponibilidade em tempo real de todos os serviços. Usuários podem se inscrever para atualizações via bot Telegram, e agentes IA podem consultar status programaticamente para fornecer respostas de suporte inteligentes.'
+              en: 'The host running our tests sends a heartbeat every 30 seconds. If it loses power, the missing heartbeat triggers the alert.',
+              pt: 'A máquina que executa os testes envia um sinal a cada 30 segundos. Se ela perder energia, o próprio atraso do próximo sinal dispara o aviso.'
             }
           }
         ],
@@ -610,40 +421,31 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Add Monitor',
-              pt: 'Adicionar Monitor'
-            }, 
+          {
+            title: { en: 'Check status', pt: 'Consultar o status' },
             description: {
-              en: 'Configure monitoring for your service endpoint',
-              pt: 'Configure monitoramento para seu endpoint de serviço'
+              en: 'Open Status in the site menu.',
+              pt: 'Abra Status no menu do site.'
             }
           },
-          { 
-            title: {
-              en: 'Set Alerts',
-              pt: 'Configurar Alertas'
-            }, 
+          {
+            title: { en: 'Find the service', pt: 'Localizar o serviço' },
             description: {
-              en: 'Configure notification channels and thresholds',
-              pt: 'Configure canais de notificação e limites'
+              en: 'Find the product you were using.',
+              pt: 'Procure o produto que você estava usando.'
             }
           },
-          { 
-            title: {
-              en: 'Create Status Page',
-              pt: 'Criar Página de Status'
-            }, 
+          {
+            title: { en: 'Compare times', pt: 'Comparar horários' },
             description: {
-              en: 'Build public status page for transparency',
-              pt: 'Construa página de status público para transparência'
+              en: 'See if the incident matches the time you experienced the issue.',
+              pt: 'Veja se o incidente coincide com o horário da falha.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Monitor all your services with Uptime Kuma. Set up monitors for your applications and receive alerts when issues occur. View service status and uptime statistics at our monitoring dashboard.',
-          pt: 'Monitore todos os seus serviços com Uptime Kuma. Configure monitores para suas aplicações e receba alertas quando problemas ocorrerem. Visualize status de serviços e estatísticas de tempo de atividade em nosso dashboard de monitoramento.'
+          en: 'The status page is public. Staff maintain checks and alert rules in the internal dashboard.',
+          pt: 'A página de status é pública. A equipe mantém os testes e as regras de alerta no painel interno.'
         },
         demoUrl: 'https://uptime.brenon.cloud'
       },
@@ -651,84 +453,44 @@ export class ServicesApiClient {
         id: 'grafana',
         category: 'platform',
         title: {
-          en: 'Grafana - Observability Platform',
-          pt: 'Grafana - Plataforma de Observabilidade'
+          en: 'Grafana — what changed in the cluster',
+          pt: 'Grafana — o que mudou no cluster'
         },
         shortName: {
           en: 'Grafana',
           pt: 'Grafana'
         },
+        cardDescription: {
+          en: 'Did a test run slow down the site? In Grafana, we compare CPU usage, disk writes and response times over the same period.',
+          pt: 'Uma rodada de testes deixou o site mais lento? No Grafana, a equipe compara uso de CPU, escrita no disco e tempo de resposta no mesmo horário.'
+        },
         description: {
-          en: 'The observability building block that transforms your infrastructure into a data-driven operation, providing enterprise-grade analytics at a fraction of the cost of commercial monitoring solutions',
-          pt: 'O bloco de construção de observabilidade que transforma sua infraestrutura em uma operação baseada em dados, fornecendo análises de nível empresarial por uma fração do custo de soluções de monitoramento comerciais'
+          en: 'When we moved our GitHub test runs into the lab, we wanted to know how they would affect products sharing the machine. In Grafana we put test activity alongside database latency and application response times.',
+          pt: 'Quando trouxemos os testes do GitHub para casa, surgiu uma dúvida. O que aconteceria com os produtos enquanto os testes usassem a mesma máquina? No Grafana, colocamos o consumo dos testes ao lado da latência do banco e do tempo de resposta da aplicação.'
         },
         icon: 'ChartLineIcon',
         color: 'orange',
         learnMoreUrl: '/service?service=grafana',
         image: 'https://images.icon-icons.com/2699/PNG/512/grafana_logo_icon_171048.png',
         features: [
-          {
-            en: 'Custom dashboard creation with drag-and-drop',
-            pt: 'Criação de dashboards personalizados com arrastar e soltar'
-          },
-          {
-            en: 'Multi-datasource support (Prometheus, InfluxDB, etc)',
-            pt: 'Suporte a múltiplas fontes de dados (Prometheus, InfluxDB, etc)'
-          },
-          {
-            en: 'Advanced visualization options and chart types',
-            pt: 'Opções avançadas de visualização e tipos de gráficos'
-          },
-          {
-            en: 'Alerting and notification rules',
-            pt: 'Regras de alertas e notificações'
-          },
-          {
-            en: 'Team collaboration and sharing features',
-            pt: 'Recursos de colaboração e compartilhamento em equipe'
-          },
-          {
-            en: 'Dashboard templating and variables',
-            pt: 'Templates de dashboard e variáveis'
-          },
-          {
-            en: 'Plugin ecosystem for extensions',
-            pt: 'Ecossistema de plugins para extensões'
-          },
-          {
-            en: 'Time-series data analysis and forecasting',
-            pt: 'Análise de dados de séries temporais e previsões'
-          }
+          { en: 'CPU, memory and disk dashboards per host', pt: 'Painéis de CPU, memória e disco por máquina' },
+          { en: 'Container resource usage over time', pt: 'Consumo de recursos por contêiner ao longo do tempo' },
+          { en: 'Continuous integration activity, failures and runner utilization', pt: 'Execuções, falhas e ocupação dos testes de integração contínua' },
+          { en: 'Alert rules connected to n8n workflows', pt: 'Regras de alerta ligadas a fluxos do n8n' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Real-Time Infrastructure Observability',
-              pt: 'Observabilidade de Infraestrutura em Tempo Real'
-            },
+            title: { en: '50% CPU and a 1 ms response', pt: 'CPU em 50% e a Urna respondendo em 1 ms' },
             description: {
-              en: 'Track CPU, memory, and disk usage across mini PC cluster nodes. Monitor Docker container resources, Kong API gateway metrics, and Golang service performance. Prometheus collectors feed data to beautiful Grafana dashboards with 1-second granularity.',
-              pt: 'Acompanhe uso de CPU, memória e disco em nós do cluster de mini PCs. Monitore recursos de contêineres Docker, métricas do gateway de API Kong e performance de serviços Golang. Coletores Prometheus alimentam dados para dashboards Grafana lindos com granularidade de 1 segundo.'
+              en: 'During a low-traffic run, CPU use reached 50%. Database disk writes took 1–3 ms and the Urna app still responded in 1 ms. Peak traffic is the next comparison.',
+              pt: 'Em uma rodada com pouco tráfego, a CPU chegou à metade da capacidade. A escrita no disco do banco levou de 1 a 3 ms e a Urna continuou respondendo em 1 ms. O próximo teste é comparar um horário de pico.'
             }
           },
           {
-            title: {
-              en: 'Application Performance Intelligence',
-              pt: 'Inteligência de Performance de Aplicações'
-            },
+            title: { en: 'Which container grew?', pt: 'Qual contêiner cresceu?' },
             description: {
-              en: 'Custom Golang metrics expose business KPIs directly in code using prometheus/client_golang. Track API response times, user registrations, payment transactions, and error rates. Alert via n8n when SLA thresholds are breached.',
-              pt: 'Métricas personalizadas Golang expõem KPIs de negócio diretamente no código usando prometheus/client_golang. Acompanhe tempos de resposta de API, registros de usuário, transações de pagamento e taxas de erro. Alerte via n8n quando limites de SLA são violados.'
-            }
-          },
-          {
-            title: {
-              en: 'Cost Optimization Dashboards',
-              pt: 'Dashboards de Otimização de Custos'
-            },
-            description: {
-              en: 'Visualize resource efficiency - containers per node, cost per service, and scaling recommendations. Business stakeholders see real-time user analytics while developers monitor technical debt metrics, all in unified dashboards.',
-              pt: 'Visualize eficiência de recursos - contêineres por nó, custo por serviço e recomendações de dimensionamento. Stakeholders de negócio veem análises de usuário em tempo real enquanto desenvolvedores monitoram métricas de débito técnico, tudo em dashboards unificados.'
+              en: 'One chart shows memory across the whole host. Viewing the same time window by container reveals which service accounts for the increase.',
+              pt: 'Um gráfico mostra a memória da máquina inteira. Ao abrir a mesma janela por contêiner, a equipe identifica qual serviço explica o aumento.'
             }
           }
         ],
@@ -763,40 +525,31 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Connect Data Source',
-              pt: 'Conectar Fonte de Dados'
-            }, 
+          {
+            title: { en: 'Set the time window', pt: 'Marcar o horário' },
             description: {
-              en: 'Link Prometheus or other metrics source',
-              pt: 'Conecte Prometheus ou outra fonte de métricas'
+              en: 'Include a few minutes before and after the alert.',
+              pt: 'Inclua alguns minutos antes e depois do alerta.'
             }
           },
-          { 
-            title: {
-              en: 'Create Dashboard',
-              pt: 'Criar Dashboard'
-            }, 
+          {
+            title: { en: 'Compare nodes', pt: 'Comparar os nós' },
             description: {
-              en: 'Build custom visualizations and panels',
-              pt: 'Construa visualizações e painéis personalizados'
+              en: 'Check whether the spike affected one machine or the entire cluster.',
+              pt: 'Confira se o pico apareceu em uma máquina ou no cluster todo.'
             }
           },
-          { 
-            title: {
-              en: 'Set Up Alerts',
-              pt: 'Configurar Alertas'
-            }, 
+          {
+            title: { en: 'Find the task', pt: 'Localizar a tarefa' },
             description: {
-              en: 'Configure notifications for threshold breaches',
-              pt: 'Configure notificações para violações de limite'
+              en: 'Compare the chart with replica logs in Portainer.',
+              pt: 'Cruze o gráfico com os logs da réplica no Portainer.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Create powerful dashboards to visualize your infrastructure metrics. Connect to data sources like Prometheus and build custom charts to monitor performance, resource usage, and application health.',
-          pt: 'Crie dashboards poderosos para visualizar suas métricas de infraestrutura. Conecte a fontes de dados como Prometheus e construa gráficos personalizados para monitorar performance, uso de recursos e saúde de aplicações.'
+          en: 'The dashboards are internal. This is how we investigate an alert.',
+          pt: 'Os painéis são internos. Esta é a sequência que usamos para investigar um alerta.'
         },
         demoUrl: 'https://grafana.brenon.cloud'
       },
@@ -804,84 +557,43 @@ export class ServicesApiClient {
         id: 'n8n',
         category: 'platform',
         title: {
-          en: 'n8n - Automation Engine',
-          pt: 'n8n - Motor de Automação'
+          en: 'n8n — event-driven workflows',
+          pt: 'n8n — automação por eventos'
         },
         shortName: {
           en: 'n8n',
           pt: 'n8n'
         },
+        cardDescription: {
+          en: 'A Grafana alert or a WhatsApp message can start an n8n workflow. Each workflow determines the next action and whom to notify.',
+          pt: 'Um alerta do Grafana ou uma mensagem de WhatsApp pode iniciar um fluxo no n8n. Cada fluxo decide o que fazer e quem avisar.'
+        },
         description: {
-          en: 'The automation building block that connects all your services with AI-powered workflows, enabling intelligent operations and two-way communication channels that would cost thousands in enterprise integration platforms',
-          pt: 'O bloco de construção de automação que conecta todos os seus serviços com workflows alimentados por IA, habilitando operações inteligentes e canais de comunicação bidirecionais que custariam milhares em plataformas empresariais de integração'
+          en: 'How does a technical alert become a useful notification? In n8n, we select fields such as service, time and status and define what to do with each event. The execution history shows how far the message got.',
+          pt: 'Como transformar um alerta técnico em um aviso útil? No n8n, a equipe escolhe os dados que importam, como serviço, horário e estado, e define a ação para cada evento. O histórico da execução mostra até onde a mensagem chegou.'
         },
         icon: 'CogIcon',
         color: 'blue',
         learnMoreUrl: '/service?service=n8n',
         image: 'https://brandlogos.net/wp-content/uploads/2025/05/n8n_icon-logo_brandlogos.net_3mw34-512x270.png',
         features: [
-          {
-            en: 'Visual workflow designer with drag-and-drop',
-            pt: 'Designer de workflows visual com arrastar e soltar'
-          },
-          {
-            en: '200+ pre-built integrations and nodes',
-            pt: 'Mais de 200 integrações e nós pré-construídos'
-          },
-          {
-            en: 'Custom JavaScript code execution',
-            pt: 'Execução de código JavaScript personalizado'
-          },
-          {
-            en: 'Scheduled and event-triggered workflows',
-            pt: 'Workflows agendados e acionados por eventos'
-          },
-          {
-            en: 'HTTP webhooks and API endpoints',
-            pt: 'Webhooks HTTP e endpoints de API'
-          },
-          {
-            en: 'Advanced data transformation and processing',
-            pt: 'Transformação e processamento avançado de dados'
-          },
-          {
-            en: 'Error handling and retry logic',
-            pt: 'Tratamento de erros e lógica de repetição'
-          },
-          {
-            en: 'Workflow templates and community sharing',
-            pt: 'Templates de workflow e compartilhamento da comunidade'
-          }
+          { en: 'Scheduled and HTTP triggers', pt: 'Início por horário ou por chamada HTTP' },
+          { en: 'Conditional branches based on event data', pt: 'Filtros e caminhos diferentes conforme o conteúdo do evento' },
+          { en: 'API requests and execution history', pt: 'Chamadas a APIs e histórico de cada execução' }
         ],
         useCases: [
           {
-            title: {
-              en: 'AI-Powered Infrastructure Automation',
-              pt: 'Automação de Infraestrutura com IA'
-            },
+            title: { en: 'A service comes back online', pt: 'Um serviço voltou ao ar' },
             description: {
-              en: 'When Grafana alerts fire, n8n workflows analyze the issue using OpenAI GPT, check service dependencies, attempt automatic recovery (restart containers, scale replicas), and send intelligent reports to WhatsApp/Telegram with suggested actions and impact assessment.',
-              pt: 'Quando alertas do Grafana disparam, workflows n8n analisam o problema usando OpenAI GPT, verificam dependências de serviços, tentam recuperação automática (reiniciar contêineres, escalar réplicas) e enviam relatórios inteligentes para WhatsApp/Telegram com ações sugeridas e avaliação de impacto.'
+              en: 'A workflow can use the Grafana status to tell an outage from a recovery and prepare a different message for each.',
+              pt: 'O fluxo pode usar o estado recebido do Grafana para distinguir o início de uma falha do aviso de recuperação e preparar mensagens diferentes.'
             }
           },
           {
-            title: {
-              en: 'Two-Way Communication Bridge',
-              pt: 'Ponte de Comunicação Bidirecional'
-            },
+            title: { en: 'A reply on WhatsApp', pt: 'Uma resposta pelo WhatsApp' },
             description: {
-              en: 'Users send commands to Telegram bot (@brenoncloud_bot), n8n processes requests, deploys services via Portainer API, checks status through Kong, and responds with deployment URLs. Admins get WhatsApp notifications for approvals, creating human-in-the-loop automation.',
-              pt: 'Usuários enviam comandos para bot Telegram (@brenoncloud_bot), n8n processa requisições, implanta serviços via API Portainer, verifica status através do Kong e responde com URLs de implantação. Admins recebem notificações WhatsApp para aprovações, criando automação com humano no loop.'
-            }
-          },
-          {
-            title: {
-              en: 'No-Code Business Process Integration',
-              pt: 'Integração de Processos de Negócio Sem Código'
-            },
-            description: {
-              en: 'Connect Stripe webhook → validate payment → trigger Golang user activation API → send welcome email via SendGrid → create Grafana dashboard access → notify Discord channel. All without coding, using visual workflows with error handling and retry logic.',
-              pt: 'Conecte webhook Stripe → valide pagamento → acione API de ativação de usuário Golang → envie email de boas-vindas via SendGrid → crie acesso ao dashboard Grafana → notifique canal Discord. Tudo sem codificação, usando workflows visuais com tratamento de erros e lógica de repetição.'
+              en: 'Evolution API delivers the event through a webhook. A workflow can select the fields a product needs and pass them to its API.',
+              pt: 'A Evolution API entrega o evento por webhook. O fluxo pode selecionar os campos de que o produto precisa e repassá-los à API correspondente.'
             }
           }
         ],
@@ -916,40 +628,31 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Design Workflow',
-              pt: 'Projetar Workflow'
-            }, 
+          {
+            title: { en: 'Choose the event', pt: 'Escolher o evento' },
             description: {
-              en: 'Use visual editor to create automation logic',
-              pt: 'Use editor visual para criar lógica de automação'
+              en: 'Identify what should trigger the workflow.',
+              pt: 'Identifique o que deve iniciar o fluxo.'
             }
           },
-          { 
-            title: {
-              en: 'Connect Services',
-              pt: 'Conectar Serviços'
-            }, 
+          {
+            title: { en: 'Set the condition', pt: 'Definir a condição' },
             description: {
-              en: 'Link your Brenon.Cloud services together',
-              pt: 'Conecte seus serviços Brenon.Cloud entre si'
+              en: 'Separate events that require different actions.',
+              pt: 'Separe os eventos que exigem ações diferentes.'
             }
           },
-          { 
-            title: {
-              en: 'Test & Deploy',
-              pt: 'Testar e Implantar'
-            }, 
+          {
+            title: { en: 'Verify delivery', pt: 'Verificar a entrega' },
             description: {
-              en: 'Validate workflow and set it live',
-              pt: 'Valide o workflow e coloque-o em produção'
+              en: 'Check the API response in the latest run.',
+              pt: 'Confira a resposta da API na última execução.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Automate repetitive tasks by connecting different services and APIs. Create workflows that trigger on events, process data, and integrate your tools seamlessly. Build powerful automations without writing code.',
-          pt: 'Automatize tarefas repetitivas conectando diferentes serviços e APIs. Crie workflows que são acionados por eventos, processam dados e integram suas ferramentas perfeitamente. Construa automações poderosas sem escrever código.'
+          en: 'Staff access the editor. An external system can start a workflow through its designated webhook.',
+          pt: 'O editor é restrito à equipe. Um sistema externo pode iniciar um fluxo pelo webhook configurado para ele.'
         },
         demoUrl: 'https://n8n.brenon.cloud'
       },
@@ -957,84 +660,44 @@ export class ServicesApiClient {
         id: 'portainer',
         category: 'platform',
         title: {
-          en: 'Portainer - Container Management',
-          pt: 'Portainer - Gerenciamento de Contêineres'
+          en: 'Portainer — Swarm deployments and operations',
+          pt: 'Portainer — publicação e operação do Swarm'
         },
         shortName: {
           en: 'Portainer',
           pt: 'Portainer'
         },
+        cardDescription: {
+          en: 'Which version is live? In Portainer, the team checks each service’s image, follows the rollout and reads logs from individual replicas.',
+          pt: 'Que versão está no ar? No Portainer, a equipe confere a imagem de cada serviço, acompanha a atualização e lê os logs das réplicas.'
+        },
         description: {
-          en: 'The management building block that democratizes container operations, allowing any developer to deploy and scale cloud-native applications without DevOps expertise or expensive orchestration training',
-          pt: 'O bloco de construção de gerenciamento que democratiza operações de contêineres, permitindo que qualquer desenvolvedor implante e dimensione aplicações cloud-native sem expertise DevOps ou treinamento caro de orquestração'
+          en: 'GitHub Actions has finished building the image. Is the release live yet? We use Portainer to compare the version specified in the stack with the one each replica runs. If a task stops during the rollout, the dashboard tells us which machine to investigate.',
+          pt: 'O GitHub Actions terminou de gerar a imagem. Já dá para usar a nova versão? No Portainer, a gente compara a versão pedida na stack com a que cada réplica executa. Se uma delas parou no meio da atualização, o painel mostra em qual máquina procurar a causa.'
         },
         icon: 'ServerIcon',
         color: 'purple',
         learnMoreUrl: '/service?service=portainer',
         image: 'https://www.portainer.io/hubfs/Brand%20Assets/Logos/Portainer%20Logo%20Solid%20All%20-%20Blue%20no%20padding.svg',
         features: [
-          {
-            en: 'Visual Docker Swarm management interface',
-            pt: 'Interface de gerenciamento visual do Docker Swarm'
-          },
-          {
-            en: 'Stack deployment from Compose files',
-            pt: 'Implantação de stacks a partir de arquivos Compose'
-          },
-          {
-            en: 'Real-time container monitoring and logs',
-            pt: 'Monitoramento e logs de contêineres em tempo real'
-          },
-          {
-            en: 'Resource usage analytics and insights',
-            pt: 'Análises e insights de uso de recursos'
-          },
-          {
-            en: 'User access control and team management',
-            pt: 'Controle de acesso de usuários e gerenciamento de equipes'
-          },
-          {
-            en: 'Template library for common services',
-            pt: 'Biblioteca de templates para serviços comuns'
-          },
-          {
-            en: 'Network and volume management tools',
-            pt: 'Ferramentas de gerenciamento de rede e volumes'
-          },
-          {
-            en: 'Registry integration and image management',
-            pt: 'Integração de registro e gerenciamento de imagens'
-          }
+          { en: 'Compose stacks with versioned images', pt: 'Stacks definidas em Compose, com imagens identificadas por versão' },
+          { en: 'Desired and running replica counts', pt: 'Estado desejado e número de réplicas em execução' },
+          { en: 'Task history and per-container logs', pt: 'Histórico de tarefas e logs por contêiner' },
+          { en: 'Networks and volumes attached to each service', pt: 'Redes e volumes vinculados a cada serviço' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Visual DevOps for Non-Experts',
-              pt: 'DevOps Visual para Não-Especialistas'
-            },
+            title: { en: 'An Octamap release', pt: 'Uma versão nova do Octamap' },
             description: {
-              en: 'Developers with zero Docker Swarm knowledge deploy Golang services by uploading docker-compose.yml files through Portainer UI. Set resource limits, health checks, and secrets through forms instead of YAML configuration, making cloud-native accessible to all skill levels.',
-              pt: 'Desenvolvedores com zero conhecimento de Docker Swarm implantam serviços Golang enviando arquivos docker-compose.yml através da UI do Portainer. Definem limites de recursos, verificações de saúde e segredos através de formulários em vez de configuração YAML, tornando cloud-native acessível para todos os níveis de habilidade.'
+              en: 'When the API image changes, we watch each replica roll over. A route check in BR Atlas confirms that the release can still calculate a trip.',
+              pt: 'Ao trocar a imagem da API, a equipe acompanha a substituição das réplicas. O teste de rota no BR Atlas confirma se a versão publicada responde a uma viagem de verdade.'
             }
           },
           {
-            title: {
-              en: 'Template-Driven Service Deployment',
-              pt: 'Implantação de Serviços Baseada em Templates'
-            },
+            title: { en: 'A replica keeps restarting', pt: 'Uma réplica insiste em reiniciar' },
             description: {
-              en: 'Pre-built templates for common patterns: "Golang REST API + PostgreSQL", "Python ML Model + Redis Cache", "Static Website + CDN". One-click deployment with automatic Kong route creation, Authentik integration, and Grafana monitoring setup.',
-              pt: 'Templates pré-construídos para padrões comuns: "API REST Golang + PostgreSQL", "Modelo ML Python + Cache Redis", "Website Estático + CDN". Implantação com um clique com criação automática de rotas Kong, integração Authentik e configuração de monitoramento Grafana.'
-            }
-          },
-          {
-            title: {
-              en: 'Cost-Conscious Resource Management',
-              pt: 'Gerenciamento de Recursos Consciente de Custos'
-            },
-            description: {
-              en: 'Visual resource allocation across mini PC cluster. See real-time CPU/memory usage per container, identify resource-hungry services, and optimize placement. Stack deployment wizard calculates resource requirements and suggests optimal node distribution for maximum efficiency.',
-              pt: 'Alocação visual de recursos no cluster de mini PCs. Veja uso de CPU/memória em tempo real por contêiner, identifique serviços que consomem muitos recursos e otimize a colocação. Assistente de implantação de stack calcula requisitos de recursos e sugere distribuição otimizada de nós para máxima eficiência.'
+              en: 'Task history identifies the node where the failure happened. We match the log timestamps to memory and disk activity on that node in Grafana.',
+              pt: 'O histórico mostra em qual nó a tarefa falhou. A equipe compara o horário dos logs com os gráficos de memória e disco daquele nó no Grafana.'
             }
           }
         ],
@@ -1069,125 +732,75 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Access Interface',
-              pt: 'Acessar Interface'
-            }, 
+          {
+            title: { en: 'Check the version', pt: 'Conferir a versão' },
             description: {
-              en: 'Login to Portainer web management console',
-              pt: 'Faça login no console de gerenciamento web do Portainer'
+              en: 'Compare the stack image with the version built by GitHub Actions.',
+              pt: 'Compare a imagem da stack com a versão gerada pelo GitHub Actions.'
             }
           },
-          { 
-            title: {
-              en: 'Deploy Stack',
-              pt: 'Implantar Stack'
-            }, 
+          {
+            title: { en: 'Watch the tasks', pt: 'Acompanhar as tarefas' },
             description: {
-              en: 'Upload compose file and deploy services',
-              pt: 'Envie arquivo compose e implante serviços'
+              en: 'Check how many replicas started and which nodes run them.',
+              pt: 'Confira quantas réplicas entraram em execução e em quais nós.'
             }
           },
-          { 
-            title: {
-              en: 'Monitor Services',
-              pt: 'Monitorar Serviços'
-            }, 
+          {
+            title: { en: 'Check the product', pt: 'Validar o produto' },
             description: {
-              en: 'Track container health and performance',
-              pt: 'Acompanhe saúde e performance dos contêineres'
+              en: 'Test the changed feature through the public address.',
+              pt: 'Teste a função que mudou pelo endereço usado pelo público.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Portainer provides a web-based interface for managing your Docker deployments. Access it at <a href="http://portainer.brenon.cloud" class="text-blue-400 hover:underline">portainer.brenon.cloud</a> to deploy stacks, monitor services, and manage your containerized applications.',
-          pt: 'Portainer fornece uma interface baseada na web para gerenciar suas implantações Docker. Acesse em <a href="http://portainer.brenon.cloud" class="text-blue-400 hover:underline">portainer.brenon.cloud</a> para implantar stacks, monitorar serviços e gerenciar suas aplicações containerizadas.'
+          en: 'The administration panel is for staff. Here is how we follow a release.',
+          pt: 'O painel de administração é interno. A equipe acompanha uma publicação em três passos.'
         },
-        demoUrl: 'http://portainer.brenon.cloud'
+        demoUrl: 'https://portainer.brenon.cloud'
       },
       {
         id: 'minio',
         category: 'platform',
         title: {
-          en: 'MinIO - Object Storage',
-          pt: 'MinIO - Armazenamento de Objetos'
+          en: 'MinIO — file storage through the S3 API',
+          pt: 'MinIO — arquivos pela API S3'
         },
         shortName: {
           en: 'MinIO',
           pt: 'MinIO'
         },
+        cardDescription: {
+          en: 'An app stores and retrieves files over S3. In the MinIO console, you can find the same object using its bucket name and key.',
+          pt: 'Um app grava e lê arquivos pela API S3. Pelo console do MinIO, você pode localizar o mesmo objeto pelo nome do bucket e pela chave.'
+        },
         description: {
-          en: 'High-performance, S3 compatible object storage that transforms your cloud into a data lake, empowering modern applications with unlimited, cost-effective storage scalability',
-          pt: 'Armazenamento de objetos de alta performance compatível com S3 que transforma sua nuvem em um data lake, capacitando aplicações modernas com escalabilidade de armazenamento ilimitada e econômica'
+          en: 'Suppose an app generates a PDF report. To retrieve it after an update, the app needs to know where it was saved. In MinIO, that address consists of a bucket name and an object key such as reports/january.pdf.',
+          pt: 'Imagine que uma aplicação gerou um relatório em PDF. Para recuperá-lo depois de uma atualização, ela precisa saber onde o guardou. No MinIO, esse endereço é o nome do bucket e a chave do arquivo, como relatorios/janeiro.pdf.'
         },
         icon: 'cloudstorage',
         color: 'red',
         learnMoreUrl: '/service?service=minio',
         image: 'https://static.cdnlogo.com/logos/m/74/minio_thumb.png',
         features: [
-          {
-            en: 'S3-compatible API for seamless integration',
-            pt: 'API compatível com S3 para integração perfeita'
-          },
-          {
-            en: 'Multi-cloud and hybrid cloud deployment',
-            pt: 'Implantação multi-cloud e nuvem híbrida'
-          },
-          {
-            en: 'Enterprise-grade security and encryption',
-            pt: 'Segurança e criptografia de nível empresarial'
-          },
-          {
-            en: 'Built-in data protection and versioning',
-            pt: 'Proteção de dados e versionamento integrados'
-          },
-          {
-            en: 'High-performance distributed storage',
-            pt: 'Armazenamento distribuído de alta performance'
-          },
-          {
-            en: 'Web-based management console',
-            pt: 'Console de gerenciamento baseado na web'
-          },
-          {
-            en: 'Lambda notifications and event-driven workflows',
-            pt: 'Notificações Lambda e workflows orientados por eventos'
-          },
-          {
-            en: 'Data lifecycle management and retention policies',
-            pt: 'Gerenciamento de ciclo de vida de dados e políticas de retenção'
-          }
+          { en: 'Files organized into buckets and identified by key', pt: 'Arquivos organizados em buckets e identificados por chave' },
+          { en: 'Reads and writes through S3-compatible clients', pt: 'Leitura e gravação com clientes compatíveis com S3' },
+          { en: 'Web console for browsing objects available to your account', pt: 'Console web para consultar os objetos permitidos à conta' }
         ],
         useCases: [
           {
-            title: {
-              en: 'AI/ML Data Pipeline Storage',
-              pt: 'Armazenamento de Pipeline de Dados AI/ML'
-            },
+            title: { en: 'Find an export', pt: 'Encontrar um arquivo exportado' },
             description: {
-              en: 'Store massive datasets for machine learning training, model artifacts, and inference results. MinIO integrates seamlessly with TensorFlow, PyTorch, and MLflow workflows deployed on Brenon.Cloud, providing scalable storage for data scientists and AI engineers.',
-              pt: 'Armazene conjuntos de dados massivos para treinamento de machine learning, artefatos de modelo e resultados de inferência. MinIO se integra perfeitamente com workflows TensorFlow, PyTorch e MLflow implantados no Brenon.Cloud, fornecendo armazenamento escalável para cientistas de dados e engenheiros de IA.'
+              en: 'A key such as reports/january.pdf identifies a file within its bucket. A different bucket can use that same key for another file.',
+              pt: 'Uma chave como relatorios/janeiro.pdf identifica o arquivo dentro do bucket. Outro bucket pode usar a mesma chave para um arquivo diferente.'
             }
           },
           {
-            title: {
-              en: 'Application Asset Storage',
-              pt: 'Armazenamento de Assets de Aplicação'
-            },
+            title: { en: 'Update the application', pt: 'Atualizar a aplicação' },
             description: {
-              en: 'Host static assets, user uploads, images, videos, and documents for your web applications. Your Vue.js frontends and Python/Golang APIs can directly upload and serve files through MinIO\'s S3-compatible interface, reducing server load and improving performance.',
-              pt: 'Hospede assets estáticos, uploads de usuários, imagens, vídeos e documentos para suas aplicações web. Seus frontends Vue.js e APIs Python/Golang podem fazer upload e servir arquivos diretamente através da interface compatível com S3 do MinIO, reduzindo a carga do servidor e melhorando a performance.'
-            }
-          },
-          {
-            title: {
-              en: 'Backup and Disaster Recovery',
-              pt: 'Backup e Recuperação de Desastres'
-            },
-            description: {
-              en: 'Automated backup storage for databases, application data, and Docker volumes. Integrate with n8n workflows for scheduled backups, retention policies, and disaster recovery procedures. Your PostgreSQL dumps, MongoDB exports, and application logs are safely stored with versioning support.',
-              pt: 'Armazenamento automatizado de backup para bancos de dados, dados de aplicação e volumes Docker. Integre com workflows n8n para backups agendados, políticas de retenção e procedimentos de recuperação de desastres. Seus dumps PostgreSQL, exportações MongoDB e logs de aplicação são armazenados com segurança com suporte a versionamento.'
+              en: 'After the container that produced the report is replaced, the new version can read it at the same S3 address if it has permission.',
+              pt: 'Ao substituir o contêiner que gerou o relatório, a nova versão pode buscar o arquivo no mesmo endereço S3, desde que tenha permissão de leitura.'
             }
           }
         ],
@@ -1222,125 +835,76 @@ export class ServicesApiClient {
           }
         ],
         quickStart: [
-          { 
-            title: {
-              en: 'Access MinIO Console',
-              pt: 'Acessar Console MinIO'
-            }, 
+          {
+            title: { en: 'Open MinIO', pt: 'Abrir o MinIO' },
             description: {
-              en: 'Login to MinIO web interface',
-              pt: 'Faça login na interface web do MinIO'
+              en: 'Sign in through the Brenon.Cloud console.',
+              pt: 'Entre pelo console da Brenon.Cloud.'
             }
           },
-          { 
-            title: {
-              en: 'Create Bucket',
-              pt: 'Criar Bucket'
-            }, 
+          {
+            title: { en: 'Choose a bucket', pt: 'Escolher o bucket' },
             description: {
-              en: 'Set up your first storage bucket',
-              pt: 'Configure seu primeiro bucket de armazenamento'
+              en: 'Select a bucket your account can access.',
+              pt: 'Selecione um dos buckets que a sua conta pode consultar.'
             }
           },
-          { 
-            title: {
-              en: 'Configure Access Keys',
-              pt: 'Configurar Chaves de Acesso'
-            }, 
+          {
+            title: { en: 'Find the object', pt: 'Localizar o objeto' },
             description: {
-              en: 'Generate API keys for application integration',
-              pt: 'Gere chaves de API para integração com aplicações'
+              en: 'Use the key to identify the file.',
+              pt: 'Use a chave para identificar o arquivo desejado.'
             }
           }
         ],
         gettingStarted: {
-          en: 'MinIO transforms your infrastructure into an unlimited data lake - like adding infinite storage space to your digital workshop. Every application you build can store, retrieve, and serve files at enterprise scale without complexity. <a href="https://minio.brenon.cloud" class="text-red-400 hover:underline">Start building your data-driven applications here</a>.',
-          pt: 'MinIO transforma sua infraestrutura em um data lake ilimitado - como adicionar espaço de armazenamento infinito ao seu workshop digital. Cada aplicação que você constrói pode armazenar, recuperar e servir arquivos em escala empresarial sem complexidade. <a href="https://minio.brenon.cloud" class="text-red-400 hover:underline">Comece a construir suas aplicações orientadas a dados aqui</a>.'
+          en: 'The console shows objects available to your account. An S3 integration uses its own credentials.',
+          pt: 'O console mostra os objetos disponíveis para a sua conta. Uma integração S3 usa credenciais próprias.'
         },
-        demoUrl: 'http://minio-console.brenon.cloud'
+        demoUrl: 'https://minio-console.brenon.cloud'
       },
       {
         id: 'console-air',
         category: 'platform',
         title: {
-          en: 'Console Air - Akash Network Self-Custodial Deployments',
-          pt: 'Console Air - Deployments Self-Custodial na Akash Network'
+          en: 'Console Air — running containers on Akash',
+          pt: 'Console Air — contêineres na rede Akash'
         },
         shortName: {
           en: 'Console Air',
           pt: 'Console Air'
         },
+        cardDescription: {
+          en: 'Choose an Akash provider, deploy a container and read its logs. The Free plan includes console access. Compute is billed separately.',
+          pt: 'Escolha um provedor na Akash, publique um contêiner e acompanhe os logs. O plano Free dá acesso ao painel. A execução tem custo próprio.'
+        },
         description: {
-          en: 'A self-hosted Akash Network Console Air deployment that lets anyone connect a decentralized wallet, swap AKT for ACTs (10 AKT minimum), and run permissionless cloud deployments — no email signup, no credit card required.',
-          pt: 'Um deployment self-hosted do Console Air da Akash Network que permite conectar uma carteira descentralizada, trocar AKT por ACTs (mínimo de 10 AKT) e executar deployments permissionless na nuvem — sem cadastro por e-mail, sem cartão de crédito.'
+          en: 'If the lab loses power, who tells us the services went down? That is why our Uptime Kuma runs on Akash. Console Air lets you choose a provider outside your network to run a container too.',
+          pt: 'Se a energia do laboratório acabar, quem avisa que os serviços caíram? É por isso que nosso Uptime Kuma roda na Akash. Com o Console Air, você também pode escolher um provedor fora da sua rede para executar um contêiner.'
         },
         icon: 'bolt',
         color: 'red',
         learnMoreUrl: '/service?service=console-air',
         image: 'https://avatars.githubusercontent.com/u/41277739?v=4',
         features: [
-          {
-            en: 'Wallet-only access via Keplr and compatible Cosmos wallets',
-            pt: 'Acesso somente por carteira via Keplr e carteiras Cosmos compatíveis'
-          },
-          {
-            en: 'Swap AKT for ACTs in-app (10 AKT minimum) to fund deployments',
-            pt: 'Troca de AKT por ACTs no próprio app (mínimo de 10 AKT) para custear deployments'
-          },
-          {
-            en: 'Full SDL editor with provider bidding and lease management',
-            pt: 'Editor SDL completo com seleção de providers via bid e gerenciamento de leases'
-          },
-          {
-            en: 'Logs, shell access and live updates for running deployments',
-            pt: 'Logs, acesso shell e atualizações ao vivo para deployments ativos'
-          },
-          {
-            en: 'No email, password, KYC or credit card required',
-            pt: 'Sem e-mail, senha, KYC ou cartão de crédito'
-          },
-          {
-            en: 'Open to any Akash provider — no gatekeeping layer',
-            pt: 'Aberto a qualquer provider Akash — sem camada de gatekeeping'
-          },
-          {
-            en: 'Multi-depositor escrow support (AEP-75)',
-            pt: 'Suporte a escrow multi-depositor (AEP-75)'
-          },
-          {
-            en: 'On-chain deployment history tied to your wallet address',
-            pt: 'Histórico de deployments on-chain vinculado ao seu endereço de carteira'
-          }
+          { en: 'Image, CPU, memory and storage requirements in SDL', pt: 'Especificação da imagem, da CPU, da memória e do disco em SDL' },
+          { en: 'Comparison of provider bids', pt: 'Comparação de ofertas dos provedores da rede' },
+          { en: 'Wallet signatures and lease tracking', pt: 'Assinatura de transações pela carteira e acompanhamento do contrato' },
+          { en: 'Logs and shell access for the running container', pt: 'Logs e terminal do contêiner em execução' }
         ],
         useCases: [
           {
-            title: {
-              en: 'Permissionless Cloud for Builders',
-              pt: 'Nuvem Permissionless para Builders'
-            },
+            title: { en: 'Monitor from another network', pt: 'Monitorar de outra rede' },
             description: {
-              en: 'Spin up containerized workloads on the Akash Network without creating yet another SaaS account. Connect Keplr, fund your wallet with AKT, and deploy in minutes — ideal for indie hackers, OSS maintainers and anyone who wants to ship without a billing relationship.',
-              pt: 'Suba workloads containerizados na Akash Network sem criar mais uma conta SaaS. Conecte o Keplr, financie sua carteira com AKT e faça o deploy em minutos — ideal para indie hackers, mantenedores de OSS e qualquer um que queira publicar sem relação de billing.'
+              en: 'If the Brenon.Cloud tunnel goes down, the monitor on Akash can still record the failure and alert the team.',
+              pt: 'Se o túnel da Brenon.Cloud ficar indisponível, o monitor na Akash ainda consegue registrar a falha e avisar a equipe.'
             }
           },
           {
-            title: {
-              en: 'AKT → ACT Swaps for Deployment Credits',
-              pt: 'Trocas AKT → ACT para Crédito de Deployment'
-            },
+            title: { en: 'Inspect the first run', pt: 'Conferir a primeira execução' },
             description: {
-              en: 'Convert AKT directly into ACTs from inside the app — minimum 10 AKT — to keep your active leases topped up. The whole flow stays self-custodial: every transaction is signed by your wallet against on-chain escrow.',
-              pt: 'Converta AKT diretamente em ACTs dentro do app — mínimo de 10 AKT — para manter seus leases ativos abastecidos. Todo o fluxo permanece self-custodial: cada transação é assinada pela sua carteira contra o escrow on-chain.'
-            }
-          },
-          {
-            title: {
-              en: 'A Public, Free-to-Use Deployment Endpoint',
-              pt: 'Um Endpoint de Deployment Público e Gratuito'
-            },
-            description: {
-              en: 'After Akash split Console into a managed (KYC + credit card) platform and Console Air (AEP-84), Brenon.Cloud hosts an open Console Air instance so anyone can keep deploying to Akash with zero registration friction. Currently in testing — feedback welcome.',
-              pt: 'Após a Akash dividir o Console em uma plataforma gerenciada (KYC + cartão) e o Console Air (AEP-84), o Brenon.Cloud hospeda uma instância aberta do Console Air para quem quiser continuar fazendo deploy na Akash sem nenhum atrito de cadastro. Atualmente em testes — feedback é bem-vindo.'
+              en: 'Once the provider starts the container, its logs show whether the app loaded its configuration and began serving requests.',
+              pt: 'Depois que o provedor inicia o contêiner, os logs mostram se a aplicação conseguiu carregar a configuração e começar a atender pedidos.'
             }
           }
         ],
@@ -1376,39 +940,30 @@ export class ServicesApiClient {
         ],
         quickStart: [
           {
-            title: {
-              en: 'Open Console Air',
-              pt: 'Abrir o Console Air'
-            },
+            title: { en: 'Sign in to Console Air', pt: 'Entrar no Console Air' },
             description: {
-              en: 'Visit the Brenon.Cloud-hosted instance — no signup required',
-              pt: 'Acesse a instância hospedada no Brenon.Cloud — sem cadastro'
+              en: 'Open the service from your Brenon.Cloud console.',
+              pt: 'Abra o serviço no console da Brenon.Cloud.'
             }
           },
           {
-            title: {
-              en: 'Connect Keplr & Fund AKT',
-              pt: 'Conectar Keplr e Financiar AKT'
-            },
+            title: { en: 'Connect your wallet', pt: 'Conectar a carteira' },
             description: {
-              en: 'Approve the Keplr connection and load AKT into your wallet',
-              pt: 'Aprove a conexão Keplr e carregue AKT na sua carteira'
+              en: 'Use Keplr or another compatible Cosmos wallet.',
+              pt: 'Use a Keplr ou outra carteira Cosmos compatível.'
             }
           },
           {
-            title: {
-              en: 'Swap AKT → ACT and Deploy',
-              pt: 'Trocar AKT → ACT e Deployar'
-            },
+            title: { en: 'Compare bids', pt: 'Comparar as ofertas' },
             description: {
-              en: 'Convert at least 10 AKT to ACTs, paste your SDL and lease a provider',
-              pt: 'Converta no mínimo 10 AKT em ACTs, cole seu SDL e arremate um provider'
+              en: 'Review the resources and provider cost before confirming a lease.',
+              pt: 'Confira os recursos e o custo do provedor antes de confirmar o contrato.'
             }
           }
         ],
         gettingStarted: {
-          en: 'Console Air is the permissionless front door to the Akash Network — and Brenon.Cloud now runs a public instance of it. Bring a Keplr wallet, swap a minimum of 10 AKT into ACTs, and ship containers to a real decentralized cloud without ever leaving a custodial account behind. The instance is in testing; expect rapid iterations. Read the rationale for the split in the official Akash <a href="https://akash.network/roadmap/aep-84/" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">AEP-84 roadmap entry</a>.',
-          pt: 'O Console Air é a porta de entrada permissionless da Akash Network — e o Brenon.Cloud agora roda uma instância pública dele. Use uma carteira Keplr, troque no mínimo 10 AKT por ACTs e suba containers para uma nuvem realmente descentralizada sem deixar nenhum cadastro custodial pelo caminho. A instância está em testes; espere iterações rápidas. Leia o racional da divisão na entrada oficial <a href="https://akash.network/roadmap/aep-84/" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">AEP-84 do roadmap da Akash</a>.'
+          en: 'You need a Brenon.Cloud account to open the console. Your wallet signs Akash transactions and you pay separately for leased resources.',
+          pt: 'Você precisa de uma conta Brenon.Cloud para abrir o painel. A carteira assina as operações na Akash e os recursos contratados são pagos separadamente.'
         },
         demoUrl: 'https://akash.brenon.cloud'
       },
@@ -1667,8 +1222,8 @@ export class ServicesApiClient {
           pt: 'BRNN AI'
         },
         description: {
-          en: 'Our own AI APIs for builders: Speech-to-Text is live (free tier), with TTS and LLMs on the roadmap. Sign up, create a key, try the sandbox.',
-          pt: 'Nossas próprias APIs de IA para builders: Speech-to-Text já está no ar (tier grátis), com TTS e LLMs no roadmap. Crie conta, gere uma key e teste no sandbox.'
+          en: 'Transcribe recordings with Whisper or turn text into speech with Chatterbox. Try both audio APIs in the BRNN AI sandbox.',
+          pt: 'Transcreva gravações com o Whisper ou transforme texto em voz com o Chatterbox. Teste as duas APIs de áudio no ambiente da BRNN AI.'
         },
         icon: 'bolt',
         color: 'purple',
@@ -1679,7 +1234,7 @@ export class ServicesApiClient {
           { en: 'Speech-to-Text API live (Whisper STT)', pt: 'API de Speech-to-Text no ar (Whisper STT)' },
           { en: '15 free STT minutes/month, no card required', pt: '15 minutos grátis de STT/mês, sem cartão' },
           { en: 'API keys + sandbox for quick trials', pt: 'API keys + sandbox para testes rápidos' },
-          { en: 'TTS and LLMs coming soon', pt: 'TTS e LLMs em breve' },
+          { en: 'Speech synthesis with Chatterbox', pt: 'Síntese de voz com o Chatterbox' },
           { en: 'Built for developers, simple onboarding', pt: 'Feito para desenvolvedores, onboarding simples' },
           { en: 'Hosted on the Brenon.Cloud Swarm', pt: 'Hospedado no Swarm do Brenon.Cloud' }
         ],
@@ -1710,8 +1265,8 @@ export class ServicesApiClient {
           { title: { en: 'Try the STT sandbox', pt: 'Testar o sandbox STT' }, description: { en: 'Upload a short clip and transcribe', pt: 'Envie um áudio curto e transcreva' } }
         ],
         gettingStarted: {
-          en: 'BRNN AI is our developer-facing AI platform. Speech-to-Text is production-ready today; TTS and LLMs are next. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Start free at ai.brenon.cloud</a>.',
-          pt: 'BRNN AI é nossa plataforma de IA voltada a devs. Speech-to-Text já está pronto; TTS e LLMs vêm a seguir. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Comece grátis em ai.brenon.cloud</a>.'
+          en: 'Create an API key to try transcription or speech synthesis. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Start free at ai.brenon.cloud</a>.',
+          pt: 'Crie uma chave de API para testar a transcrição ou a síntese de voz. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Comece grátis em ai.brenon.cloud</a>.'
         },
         demoUrl: 'https://ai.brenon.cloud'
       },
@@ -2021,16 +1576,20 @@ export class ServicesApiClient {
         id: 'analytics',
         category: 'platform',
         title: {
-          en: 'Analytics — Umami product analytics',
-          pt: 'Analytics — métricas de uso com Umami'
+          en: 'Analytics — page views and referrals in Umami',
+          pt: 'Analytics — visitas e origens no Umami'
         },
         shortName: {
           en: 'Analytics',
           pt: 'Analytics'
         },
+        cardDescription: {
+          en: 'Which articles still draw readers after launch? Umami shows page views and traffic sources on our own dashboard.',
+          pt: 'Quais artigos continuam recebendo visitas depois do lançamento? O Umami mostra páginas e origens de tráfego no nosso próprio painel.'
+        },
         description: {
-          en: 'A self-hosted Umami instance that measures how every product of the house is used — no cookies, no third parties, the data stays in our own PostgreSQL. The dashboard is staff-only, behind Authentik SSO.',
-          pt: 'Instância própria do Umami que mede o uso de cada produto da casa — sem cookies, sem terceiros, o dado fica no nosso PostgreSQL. O painel é só para a equipe, atrás do SSO Authentik.'
+          en: 'A reader finding an old article through search tells us which topics still matter. Each product has its own space in Umami, so we can compare periods without mixing blog readers with app visitors.',
+          pt: 'Quando alguém encontra um artigo antigo pela busca, a visita ajuda a mostrar quais assuntos continuam úteis. Cada produto tem seu espaço no Umami, para que a equipe possa comparar períodos sem misturar o público do blog com o de um aplicativo.'
         },
         icon: 'chart',
         color: 'purple',
@@ -2038,26 +1597,23 @@ export class ServicesApiClient {
         image: 'https://avatars.githubusercontent.com/u/105618662?v=4',
         hostname: 'analytics.brenon.cloud',
         features: [
-          { en: 'Umami, self-hosted on the home Swarm', pt: 'Umami self-hosted no Swarm home' },
-          { en: 'Cookieless: no consent banner needed for measurement', pt: 'Sem cookies: a medição não pede banner de consentimento' },
-          { en: 'One instance, one website per product', pt: 'Uma instância, um website por produto' },
-          { en: 'Page views, referrers, devices and custom events', pt: 'Páginas vistas, origens, dispositivos e eventos próprios' },
-          { en: 'Data stays in our own PostgreSQL', pt: 'O dado fica no nosso PostgreSQL' },
-          { en: 'Staff-only dashboard behind Authentik SSO', pt: 'Painel só para a equipe, atrás do SSO Authentik' }
+          { en: 'Page views by path, period and referrer', pt: 'Visualizações por página, período e origem' },
+          { en: 'Separate sites for each product in one Umami instance', pt: 'Sites separados por produto na mesma instância do Umami' },
+          { en: 'Cookie-free tracking that respects Do Not Track on this site', pt: 'Medição sem cookies e com suporte a Do Not Track neste site' }
         ],
         useCases: [
           {
-            title: { en: 'See what each product is used for', pt: 'Ver para que cada produto é usado' },
+            title: { en: 'A visit to the blog', pt: 'Uma visita ao blog' },
             description: {
-              en: 'Which pages get read, where visitors come from and which features get clicked, per product, without sending anything to an ad network.',
-              pt: 'Quais páginas são lidas, de onde vêm as visitas e quais recursos são clicados, por produto, sem mandar nada para rede de anúncios.'
+              en: 'When a blog link contains campaign parameters, this site sends only the page path to Umami. The article can be identified by that path.',
+              pt: 'Se um link do blog incluir parâmetros de campanha, o site envia ao Umami apenas o caminho da página. O título do artigo pode ser identificado pelo endereço.'
             }
           },
           {
-            title: { en: 'Measure the blog that brings people in', pt: 'Medir o blog que traz gente' },
+            title: { en: 'Where did readers come from?', pt: 'De onde vieram os leitores?' },
             description: {
-              en: 'Follow which articles earn search traffic and which ones turn readers into sign-ups.',
-              pt: 'Acompanhe quais artigos ganham tráfego de busca e quais viram cadastro.'
+              en: 'The dashboard compares referrals from search and other websites when the browser provides that information.',
+              pt: 'O painel permite comparar acessos vindos de buscas e de outros sites quando o navegador informa a origem.'
             }
           }
         ],
@@ -2068,13 +1624,31 @@ export class ServicesApiClient {
           { name: 'Cloudflare', description: { en: 'Edge at analytics.brenon.cloud', pt: 'Borda em analytics.brenon.cloud' } }
         ],
         quickStart: [
-          { title: { en: 'Register the product', pt: 'Registrar o produto' }, description: { en: 'Add it as a website in the dashboard', pt: 'Adicione como website no painel' } },
-          { title: { en: 'Load the script', pt: 'Carregar o script' }, description: { en: 'One script tag with the website id', pt: 'Uma tag de script com o id do website' } },
-          { title: { en: 'Read the numbers', pt: 'Ler os números' }, description: { en: 'Open the dashboard with your staff account', pt: 'Abra o painel com sua conta de equipe' } }
+          {
+            title: { en: 'Choose a site', pt: 'Escolher o site' },
+            description: {
+              en: 'Select the product to analyze.',
+              pt: 'Selecione o produto que deseja analisar.'
+            }
+          },
+          {
+            title: { en: 'Set a date range', pt: 'Definir o período' },
+            description: {
+              en: 'Compare launch week with the following weeks.',
+              pt: 'Compare a semana de lançamento com as semanas seguintes.'
+            }
+          },
+          {
+            title: { en: 'Review sources', pt: 'Examinar as origens' },
+            description: {
+              en: 'Check which pages drew traffic from each source.',
+              pt: 'Confira quais páginas receberam visitas de cada origem.'
+            }
+          }
         ],
         gettingStarted: {
-          en: 'Analytics is the Umami instance we operate on the home Swarm to measure our own products. The dashboard is restricted to Brenon.Cloud staff.',
-          pt: 'Analytics é a instância do Umami que operamos no Swarm home para medir os nossos produtos. O painel é restrito à equipe do Brenon.Cloud.'
+          en: 'Staff use the internal Umami dashboard to read reports.',
+          pt: 'A equipe consulta os relatórios pelo painel interno do Umami.'
         },
         demoUrl: 'https://analytics.brenon.cloud'
       },
@@ -2082,16 +1656,20 @@ export class ServicesApiClient {
         id: 'draw',
         category: 'platform',
         title: {
-          en: 'Draw — Excalidraw whiteboard',
-          pt: 'Draw — whiteboard Excalidraw'
+          en: 'Draw — an Excalidraw whiteboard',
+          pt: 'Draw — quadro de desenho com Excalidraw'
         },
         shortName: {
           en: 'Draw',
           pt: 'Draw'
         },
+        cardDescription: {
+          en: 'Sketch a request path, mark the point of failure and export the diagram for your team. A Free account opens Draw.',
+          pt: 'Desenhe o caminho de uma requisição, marque onde ela falhou e exporte o esquema para a equipe. O Draw abre com a conta Free.'
+        },
         description: {
-          en: 'A self-hosted Excalidraw whiteboard we operate on Brenon.Cloud for hand-drawn diagrams, architecture sketches, and collaborative whiteboarding — available to any logged-in Brenon.Cloud account via Authentik.',
-          pt: 'Whiteboard Excalidraw self-hosted que operamos no Brenon.Cloud para diagramas hand-drawn, rascunhos de arquitetura e colaboração — disponível para qualquer conta logada no Brenon.Cloud via Authentik.'
+          en: 'A request left the app and never reached the database. Where do you look? In Draw you can sketch the browser, Kong, the API and the database on one board and mark the last step that responded.',
+          pt: 'Uma chamada saiu do aplicativo e nunca chegou ao banco. Onde procurar? No Draw, você pode colocar o navegador, o Kong, a API e o banco no mesmo quadro e marcar o último trecho que respondeu.'
         },
         icon: 'workflow',
         color: 'cyan',
@@ -2099,26 +1677,23 @@ export class ServicesApiClient {
         image: 'https://draw.brenon.cloud/favicon.ico',
         hostname: 'draw.brenon.cloud',
         features: [
-          { en: 'Excalidraw virtual whiteboard', pt: 'Whiteboard virtual Excalidraw' },
-          { en: 'Hand-drawn style diagrams', pt: 'Diagramas com visual hand-drawn' },
-          { en: 'Self-hosted on the home Swarm', pt: 'Self-hosted no Swarm home' },
-          { en: 'Public HTTPS via Cloudflare', pt: 'HTTPS público via Cloudflare' },
-          { en: 'Authentik SSO — any logged-in Brenon.Cloud account', pt: 'SSO Authentik — qualquer conta logada no Brenon.Cloud' },
-          { en: 'Great for architecture and teaching notes', pt: 'Ótimo para arquitetura e anotações de aula' }
+          { en: 'Shapes, arrows, text and freehand drawing', pt: 'Formas, setas, texto e desenho à mão livre' },
+          { en: 'Browser whiteboard with Brenon.Cloud sign-in', pt: 'Quadro no navegador com a conta Brenon.Cloud' },
+          { en: 'PNG and SVG export', pt: 'Exportação em PNG e SVG' }
         ],
         useCases: [
           {
-            title: { en: 'Sketch systems before coding', pt: 'Esboçar sistemas antes de codar' },
+            title: { en: 'Architecture review', pt: 'Revisão de arquitetura' },
             description: {
-              en: 'Drop boxes and arrows for Swarm topologies, service maps, and mentoring diagrams without leaving Brenon.Cloud.',
-              pt: 'Jogue caixas e setas para topologias Swarm, mapas de serviço e diagramas de mentoria sem sair do Brenon.Cloud.'
+              en: 'Sketch deployments above the user request path. That makes it easier to explain why Portainer handles releases while Kong serves requests.',
+              pt: 'Desenhe o fluxo de publicação acima do tráfego de usuários. Fica mais fácil explicar por que o Portainer participa da atualização e o Kong atende as chamadas.'
             }
           },
           {
-            title: { en: 'Teaching and pairing sessions', pt: 'Aulas e pair programming' },
+            title: { en: 'A lesson on queues', pt: 'Uma aula sobre filas' },
             description: {
-              en: 'Share a lightweight canvas during DevDojo sessions or design reviews.',
-              pt: 'Compartilhe um canvas leve em sessões DevDojo ou design reviews.'
+              en: 'In a mentoring session, draw one card per job. Move cards between the queue and execution slots to show what happens when all slots are busy.',
+              pt: 'Na mentoria, represente cada tarefa com um cartão. Mova os cartões entre a fila e os espaços de execução para mostrar o que acontece quando todas as vagas estão ocupadas.'
             }
           }
         ],
@@ -2128,13 +1703,31 @@ export class ServicesApiClient {
           { name: 'Cloudflare', description: { en: 'Edge at draw.brenon.cloud', pt: 'Borda em draw.brenon.cloud' } }
         ],
         quickStart: [
-          { title: { en: 'Open Draw', pt: 'Abrir Draw' }, description: { en: 'Visit draw.brenon.cloud', pt: 'Acesse draw.brenon.cloud' } },
-          { title: { en: 'Start sketching', pt: 'Começar a desenhar' }, description: { en: 'Use shapes, arrows, and text', pt: 'Use formas, setas e texto' } },
-          { title: { en: 'Export if needed', pt: 'Exportar se quiser' }, description: { en: 'Save PNG/SVG from the toolbar', pt: 'Salve PNG/SVG pela toolbar' } }
+          {
+            title: { en: 'Open the board', pt: 'Abrir o quadro' },
+            description: {
+              en: 'Choose Draw in the console.',
+              pt: 'Escolha Draw no console.'
+            }
+          },
+          {
+            title: { en: 'Sketch a flow', pt: 'Traçar o fluxo' },
+            description: {
+              en: 'Draw a box for each service and label the arrows with what they carry.',
+              pt: 'Use uma caixa por serviço e escreva nas setas o que circula entre eles.'
+            }
+          },
+          {
+            title: { en: 'Export the drawing', pt: 'Exportar o desenho' },
+            description: {
+              en: 'Choose PNG for a message or SVG for documentation.',
+              pt: 'Escolha PNG para uma mensagem ou SVG para a documentação.'
+            }
+          }
         ],
         gettingStarted: {
-          en: 'Draw is the Excalidraw whiteboard we operate on the home Swarm. Sign in with your Brenon.Cloud account and sketch. <a href="https://draw.brenon.cloud" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Open the whiteboard</a>.',
-          pt: 'Draw é o whiteboard Excalidraw que operamos no Swarm home. Entre com sua conta Brenon.Cloud e desenhe. <a href="https://draw.brenon.cloud" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra o whiteboard</a>.'
+          en: 'Draw is available on every Brenon.Cloud plan, including Free.',
+          pt: 'Você pode abrir o Draw em qualquer plano da Brenon.Cloud, inclusive o Free.'
         },
         demoUrl: 'https://draw.brenon.cloud'
       },

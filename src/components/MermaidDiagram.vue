@@ -1,9 +1,25 @@
 <template>
-  <figure class="rounded-2xl border border-gray-700/60 bg-gray-800/30 overflow-hidden">
+  <figure class="overflow-hidden rounded-2xl border border-gray-700/60 bg-gray-800/30">
+    <div class="flex flex-wrap items-center justify-center gap-3 border-b border-gray-700/60 p-3 sm:justify-between">
+      <div v-if="stages.length" role="group" :aria-label="t('servicePage.architecture.view')" class="flex gap-1">
+        <button type="button" :aria-pressed="!byStage" @click="selection = false">
+          {{ t('servicePage.architecture.full') }}
+        </button>
+        <button type="button" :aria-pressed="byStage" @click="selection = true">
+          {{ t('servicePage.architecture.stages') }}
+        </button>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" :disabled="zoom <= 100" :aria-label="t('servicePage.architecture.zoomOut')" @click="zoom -= 25">−</button>
+        <span class="font-mono text-center w-12 text-sm" aria-live="polite">{{ zoom }}%</span>
+        <button type="button" :disabled="zoom >= 300" :aria-label="t('servicePage.architecture.zoomIn')" @click="zoom += 25">+</button>
+        <button type="button" :disabled="zoom === 100" @click="zoom = 100">{{ t('servicePage.architecture.reset') }}</button>
+      </div>
+    </div>
     <div
-      class="diagram-viewport overflow-auto focus-visible:outline-offset-[-3px]"
-      :class="{ 'max-h-[70vh]': zoom > 100 }"
       ref="viewport"
+      class="diagram-viewport overflow-auto"
+      :class="{ 'max-h-[72vh]': zoom > 100 }"
       role="region"
       :aria-label="t('servicePage.architecture.diagram')"
       :tabindex="zoom > 100 ? 0 : undefined"
@@ -12,60 +28,64 @@
       <p v-if="failed" role="status" class="p-6 text-center text-gray-300">
         {{ t('servicePage.architecture.unavailable') }}
       </p>
-      <div
-        v-else
-        class="mermaid-diagram mx-auto"
-        :style="{ width: zoom + '%', maxWidth: naturalWidth ? naturalWidth * zoom / 100 + 'px' : undefined }"
-        v-html="svg"
-      />
+      <div v-for="(part, i) in drawings" :key="i" class="part">
+        <h3 v-if="part.title" class="text-base font-semibold text-center text-blue-200">{{ part.title }}</h3>
+        <div
+          class="mermaid-diagram mx-auto"
+          :style="{ width: zoom + '%', maxWidth: part.width * zoom / 100 + 'px' }"
+          v-html="part.svg"
+        />
+      </div>
     </div>
-    <figcaption v-if="!failed" class="border-t border-gray-700/60 px-4 py-3 sm:px-6 flex flex-wrap justify-center sm:justify-between items-center gap-x-6 gap-y-2 text-sm text-gray-300">
-      <div class="flex flex-wrap justify-center gap-x-5 gap-y-1">
-        <span v-if="diagram.includes(':::product')" class="inline-flex items-center gap-2">
-          <span class="h-2.5 w-2.5 bg-emerald-400 rounded-sm"></span>{{ t('servicePage.architecture.product') }}
-        </span>
-        <span class="inline-flex items-center gap-2">
-          <span class="h-2.5 w-2.5 bg-blue-400 rounded-sm"></span>{{ t('servicePage.architecture.platform') }}
-        </span>
-      </div>
-      <div class="flex items-center gap-1">
-        <button type="button" :disabled="zoom <= 100" :aria-label="t('servicePage.architecture.zoomOut')" @click="setZoom(zoom - 25)">−</button>
-        <span class="font-mono text-center w-12" aria-live="polite">{{ zoom }}%</span>
-        <button type="button" :disabled="zoom >= 300" :aria-label="t('servicePage.architecture.zoomIn')" @click="setZoom(zoom + 25)">+</button>
-        <button type="button" class="px-3 text-sm" :disabled="zoom === 100" @click="setZoom(100)">{{ t('servicePage.architecture.reset') }}</button>
-      </div>
+    <figcaption v-if="!failed" class="flex justify-center gap-5 border-t border-gray-700/60 p-4 text-sm text-gray-300">
+      <span v-if="diagram.includes(':::product')" class="inline-flex items-center gap-2">
+        <span class="h-2.5 w-2.5 bg-emerald-400 rounded-sm"></span>{{ t('servicePage.architecture.product') }}
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-2.5 w-2.5 bg-blue-400 rounded-sm"></span>{{ t('servicePage.architecture.platform') }}
+      </span>
     </figcaption>
   </figure>
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onUnmounted, nextTick, useId } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted, nextTick, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import mermaid from 'mermaid'
 
-const props = defineProps({ diagram: { type: String, required: true } })
+const props = defineProps({
+  diagram: { type: String, required: true },
+  stages: { type: Array, required: true }
+})
 const { t } = useI18n()
 const viewport = ref(null)
-const svg = ref('')
+const drawings = ref([])
 const failed = ref(false)
 const pending = ref(true)
 const zoom = ref(100)
-const naturalWidth = ref(0)
 const id = useId()
-const narrow = window.matchMedia('(max-width: 959px)')
-const vertical = ref(narrow.matches)
-const updateDirection = () => { vertical.value = narrow.matches }
+const narrow = window.matchMedia('(max-width: 767px)')
+const mobile = ref(narrow.matches)
+const selection = ref(null)
+const byStage = computed(() => props.stages.length > 0 && (selection.value ?? mobile.value))
+function updateDirection() {
+  mobile.value = narrow.matches
+  selection.value = null
+}
 
-async function setZoom(value) {
+watch(zoom, async (value, previous) => {
   const box = viewport.value
-  const ratio = value / zoom.value
+  const ratio = value / previous
   const x = (box.scrollLeft + box.clientWidth / 2) * ratio
   const y = (box.scrollTop + box.clientHeight / 2) * ratio
-  zoom.value = value
   await nextTick()
   box.scrollLeft = value === 100 ? 0 : x - box.clientWidth / 2
   box.scrollTop = value === 100 ? 0 : y - box.clientHeight / 2
-}
+})
+
+const styles = `
+  classDef platform fill:#172f55,stroke:#60a5fa,color:#dbeafe,stroke-width:1.5px
+  classDef product fill:#063e35,stroke:#34d399,color:#d1fae5,stroke-width:1.5px`
 
 onMounted(() => {
   narrow.addEventListener('change', updateDirection)
@@ -77,38 +97,50 @@ onMounted(() => {
     themeVariables: {
       darkMode: true, background: '#111827', fontFamily: 'system-ui, sans-serif',
       primaryColor: '#1f2937', primaryBorderColor: '#64748b', primaryTextColor: '#f3f4f6',
-      lineColor: '#94a3b8', edgeLabelBackground: '#111827', textColor: '#e5e7eb'
+      lineColor: '#94a3b8', edgeLabelBackground: '#111827', textColor: '#e5e7eb',
+      clusterBkg: '#151f31', clusterBorder: '#415572', titleColor: '#bfdbfe'
     },
-    flowchart: { htmlLabels: false, nodeSpacing: 20, rankSpacing: 44, padding: 10, curve: 'basis' }
+    flowchart: {
+      htmlLabels: false, nodeSpacing: 20, rankSpacing: 36, padding: 9, curve: 'basis',
+      subGraphTitleMargin: { top: 8, bottom: 8 }
+    }
   })
 })
-
 onUnmounted(() => narrow.removeEventListener('change', updateDirection))
 
 let revision = 0
-watch([() => props.diagram, vertical, viewport], async ([graph, isVertical, box], _, onCleanup) => {
+watch([() => props.diagram, byStage, mobile, viewport], async ([graph, split, small, box], _, onCleanup) => {
   if (!box) return
   let stale = false
   onCleanup(() => { stale = true })
   pending.value = true
   failed.value = false
-  const source = `flowchart ${isVertical ? 'TD' : 'LR'}
-    ${graph}
-    classDef platform fill:#172f55,stroke:#60a5fa,color:#dbeafe,stroke-width:1.5px
-    classDef product fill:#063e35,stroke:#34d399,color:#d1fae5,stroke-width:1.5px`
+  const direction = !small && split ? 'LR' : 'TB'
+  const parts = split ? props.stages : [{ graph }]
+  const rendered = []
   try {
-    const result = await mermaid.render(`integration-${id}-${++revision}`, source)
-    if (stale) return
-    svg.value = result.svg
+    for (const part of parts) {
+      const source = `flowchart ${direction}\n${part.graph}\n${styles}`
+      const { svg } = await mermaid.render(`integration-${id}-${++revision}`, source)
+      if (stale) return
+      const doc = new DOMParser().parseFromString(svg, 'text/html')
+      const drawing = doc.querySelector('svg')
+      // Mermaid paints cross-group arrows over the headings. Put the text
+      // above the paths so its background can mask the line behind it.
+      const root = drawing.querySelector('.root')
+      for (const label of drawing.querySelectorAll('.cluster-label')) root.append(label)
+      rendered.push({
+        title: part.title,
+        svg: drawing.outerHTML,
+        width: Math.ceil(drawing.viewBox.baseVal.width)
+      })
+    }
+    drawings.value = rendered
     zoom.value = 100
-    await nextTick()
-    if (stale) return
-    const drawing = box.querySelector('svg')
-    naturalWidth.value = Math.ceil(drawing.viewBox.baseVal.width)
-    drawing.style.maxWidth = 'none'
     box.scrollTo(0, 0)
   } catch (error) {
     if (stale) return
+    drawings.value = []
     failed.value = true
     console.error('Mermaid rendering error', error)
   } finally {
@@ -119,17 +151,27 @@ watch([() => props.diagram, vertical, viewport], async ([graph, isVertical, box]
 
 <style scoped>
 .diagram-viewport {
-  padding: 1.5rem 0.5rem;
   min-height: 12rem;
-  align-content: center;
   background-image: radial-gradient(#334155 0.8px, transparent 0.8px);
   background-size: 18px 18px;
 }
-.mermaid-diagram :deep(svg) { display: block; width: 100%; height: auto; }
+.part { padding: 1.25rem 0.375rem; }
+.part + .part { border-top: 1px solid #334155; }
+.part h3 { margin-bottom: 0.75rem; }
+.mermaid-diagram :deep(svg) { display: block; width: 100%; height: auto; max-width: none !important; }
 .mermaid-diagram :deep(.edgeLabel rect) { fill: #111827 !important; opacity: 1 !important; }
 .mermaid-diagram :deep(.node rect) { rx: 8px; ry: 8px; }
-button {
-  @apply min-w-[44px] min-h-[44px] rounded-lg bg-gray-800 text-white enabled:hover:bg-gray-700 disabled:opacity-50 focus-visible:outline-blue-400;
+.mermaid-diagram :deep(.cluster rect) { rx: 12px; ry: 12px; }
+.mermaid-diagram :deep(.cluster-label text) {
+  stroke: #151f31;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  fill: #bfdbfe !important;
 }
+button {
+  @apply min-w-[44px] min-h-[44px] px-3 text-sm rounded-lg bg-gray-800 text-gray-200 enabled:hover:bg-gray-700 disabled:opacity-50 focus-visible:outline-blue-400;
+}
+button[aria-pressed=true] { @apply bg-blue-500/20 text-blue-200 ring-1 ring-inset ring-blue-400/50; }
 button[aria-label] { font-size: 1.25rem; }
 </style>
