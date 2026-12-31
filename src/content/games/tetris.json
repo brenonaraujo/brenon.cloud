@@ -1,10 +1,14 @@
 {
   "title": "Tetris",
-  "description": "Stack blocks, clear lines, chase your high score. The classic falling-block puzzle.",
+  "description": "Rotate and fit the pieces to clear lines before the stack reaches the top. Save the long piece to clear four lines at once.",
   "category": "puzzle",
   "players": "single",
   "scoreUnit": "points",
   "iframe": "/games/tetris.html",
   "width": 760,
-  "height": 720
+  "height": 720,
+  "previewAlt": "A purple T-shaped piece falls between two stacks of colorful blocks.",
+  "detail": "10 lines per level",
+  "preview": "/images/games/tetris.png",
+  "previewPosition": "bottom"
 }

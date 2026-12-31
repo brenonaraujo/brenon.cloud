@@ -1,9 +1,14 @@
 {
   "title": "Tiballz",
-  "description": "Free 3D battle royale in the browser: 5-minute matches, five classes, flight, transformations and the 7 Star Spheres. Authoritative online server, real players first and bots filling the arena. Career and ranking.",
-  "category": "action",
+  "description": "Choose one of five classes and battle online with up to 32 fighters. Fly across the island to find the 7 Star Spheres and summon the Elder Dragon.",
+  "category": "battleRoyale",
   "players": "online",
   "scoreUnit": "points",
   "external": "https://tiballz.com",
-  "requiresLogin": false
+  "requiresLogin": false,
+  "previewAlt": "Two teams exchange energy blasts in the tournament village.",
+  "detail": "5 min per match",
+  "modes": "Solo, duo or squad",
+  "featured": true,
+  "preview": "/images/games/tiballz.jpg"
 }

@@ -1,0 +1,91 @@
+/* In the player the form replaces the board, with room for the full results. */
+body.embedded {
+  height: auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0;
+}
+body.embedded .game { min-height: 0; }
+body.embedded .board-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+body.embedded #board,
+body.embedded .overlay {
+  grid-area: 1 / 1;
+}
+body.embedded .overlay {
+  position: static;
+  contain: inline-size;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+body.embedded .board-wrap:has(.overlay.active) #board { visibility: hidden; }
+body.embedded .overlay > div,
+body.embedded .overlay input { max-width: 100%; }
+body.embedded .overlay button { min-height: 44px; }
+body.embedded .btn-row { justify-content: center; }
+body.embedded .controls-grid { grid-template-columns: 1fr; }
+
+@media (max-width: 800px) {
+  /* The score, playing area and touch controls share the same document flow. */
+  body.embedded {
+    display: flex;
+    max-width: 440px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    align-content: start;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+  }
+  body.embedded .game,
+  body.embedded .side-panel { display: contents; }
+  body.embedded .board-wrap {
+    order: -2;
+    width: 100%;
+    padding: 4px;
+  }
+  body.embedded #board {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+  body.embedded .overlay h1 {
+    font-size: clamp(20px, 6vw, 30px);
+    letter-spacing: 2px;
+  }
+  body.embedded .overlay input { font-size: 16px; }
+  body.embedded .mobile-controls {
+    display: block;
+    position: static;
+    order: -1;
+    width: 100%;
+    padding: 2px 0;
+    border: 0;
+  }
+  body.embedded .mobile-row { margin: 0 0 4px; }
+  body.embedded .mobile-row:last-child { margin: 0; }
+  body.embedded .mobile-btn {
+    padding: 6px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  body.embedded .side-panel .panel-box,
+  body.embedded .controls-panel {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px;
+    text-align: center;
+  }
+  body.embedded .panel-box:has(#score, #best, #level, #lines, #wave, #lives) {
+    order: -3;
+    flex: 1 1 0;
+  }
+  body.embedded .panel-title { font-size: 10px; margin-bottom: 3px; letter-spacing: 1px; }
+  body.embedded .panel-value { font-size: 15px; }
+  body.embedded .controls-panel { flex-basis: 100%; }
+  body.embedded .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.embedded .panel-box:has(#ranking-live) { width: 100%; }
+}

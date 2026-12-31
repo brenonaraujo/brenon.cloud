@@ -353,6 +353,7 @@
     body { overflow-y: auto; padding-bottom: 200px; }
   }
 </style>
+<link rel="stylesheet" href="./embedded.css">
 </head>
 <body>
 
@@ -968,7 +969,7 @@ function showStartOverlay() {
   nextCtx.fillStyle = '#1c2030';
   nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
   // Focus on next tick so the click that opened us doesn't break it
-  setTimeout(() => playerInput.focus(), 50);
+  if (window.self === window.top) setTimeout(() => playerInput.focus(), 50);
 }
 
 function showGameOverOverlay(finalScore) {

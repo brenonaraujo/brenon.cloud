@@ -12,6 +12,7 @@ export const useGamesStore = defineStore('games', () => {
   const loading = ref(false)
   const error = ref(null)
   const lastFetch = ref({})      // { en: timestamp }
+  const listPosition = ref(null)
 
   const CACHE_TTL_MS = 5 * 60 * 1000  // 5 minutes
 
@@ -66,6 +67,7 @@ export const useGamesStore = defineStore('games', () => {
   const getGame = (locale, slug) => gameByLocale.value[`${locale}:${slug}`] || null
 
   return {
+    listPosition,
     gamesByLocale,
     gameByLocale,
     loading,
