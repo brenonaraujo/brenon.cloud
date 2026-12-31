@@ -28,7 +28,9 @@
  * @property {'platform'|'product'} [category] - platform building block vs product we built
  * @property {LocalizedText} title - Service full title
  * @property {LocalizedText} shortName - Service short name
- * @property {LocalizedText} description - Brief service description
+ * @property {LocalizedText} description - Service detail introduction
+ * @property {LocalizedText} [cardDescription] - Summary for the home page
+ * @property {Record<string, Array<{title: string, nodes: string, graph: string}>>} diagramStages - Localized sections of the full diagram
  * @property {string} icon - Icon identifier
  * @property {string} color - Theme color (blue, green, cyan, orange, purple)
  * @property {string} learnMoreUrl - URL to service detail page

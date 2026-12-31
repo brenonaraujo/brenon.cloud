@@ -61,6 +61,8 @@ export function useServices() {
       ...service,
       title: getLocalizedText(service.title),
       mermaidDiagram: getLocalizedText(service.mermaidDiagram),
+      diagramStages: service.diagramStages?.[locale.value] ?? [],
+      cardDescription: getLocalizedText(service.cardDescription),
       integrationSummary: getLocalizedText(service.integrationSummary),
       shortName: getLocalizedText(service.shortName),
       description: getLocalizedText(service.description),

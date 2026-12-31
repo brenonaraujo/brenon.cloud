@@ -29,29 +29,31 @@
       "cta": "Visitar o blog"
     },
     "docker": {
+      "steps": ["Conta", "Entrada da requisição", "Execução", "Métricas", "Alertas"],
       "title": "Blocos da plataforma",
-      "description": "A stack open-source que uso para implantar, rotear, proteger e observar tudo no Swarm home — Authentik, Kong, Docker, monitoramento, automação e mais.",
+      "description": "O que acontece entre pedir uma rota no BR Atlas e ver a linha no mapa? Conheça os serviços que recebem a chamada, fazem o cálculo e avisam a equipe se o percurso falhar.",
       "learnMore": "Saiba mais sobre implantações Docker",
       "howWeUse": "Como uso o Portainer",
       "openPortainer": "Abrir Portainer",
       "features": {
         "managed": {
-          "title": "Gerenciado com Portainer",
-          "description": "Interface visual para implantar e gerenciar stacks Swarm, redes, volumes e segredos entre nós."
+          "title": "Uma versão por imagem",
+          "description": "O GitHub Actions gera a imagem da aplicação. No Portainer, a equipe escolhe a versão que a stack vai usar."
         },
         "stacks": {
-          "title": "Swarm Stacks",
-          "description": "Compose v3 com políticas de implantação, verificações de integridade e atualizações contínuas para lançamentos confiáveis."
+          "title": "Onde cada réplica roda",
+          "description": "O gerenciador lê o arquivo Compose e distribui as tarefas entre os nós que atendem aos requisitos de cada serviço."
         },
         "scalable": {
-          "title": "Escalável e Resiliente",
-          "description": "Escale réplicas por serviço e aproveite a redundância de nós para manter aplicativos disponíveis."
+          "title": "Como sabemos que funcionou",
+          "description": "O Swarm verifica a saúde dos contêineres. De outra rede, o Uptime Kuma testa se os produtos respondem pelo endereço público."
         }
       }
     },
     "howItWorks": {
-      "title": "Como o Swarm home roda",
-      "description": "Um Docker Swarm de 3 nós gerenciado com Portainer: stacks Compose entram, réplicas agenda entre os nós e rolling updates saem por uma UI simples — com Cloudflare na borda para os hostnames públicos."
+      "steps": ["Compose", "Portainer", "Docker Swarm", "Atualização das réplicas", "Teste externo"],
+      "title": "Como uma versão chega ao ar",
+      "description": "O cluster da Brenon.Cloud tem três servidores. A publicação começa no GitHub e termina com uma verificação pelo mesmo caminho que você usa para abrir o produto."
     },
     "about": {
       "title": "A infraestrutura por trás disso",
@@ -290,6 +292,9 @@
       "returnHome": "Retornar ao Início"
     },
     "architecture": {
+      "full": "Mapa completo",
+      "stages": "Por etapas",
+      "view": "Visualização do diagrama",
       "title": "Integração de {name} com a Brenon.Cloud",
       "diagram": "Diagrama de integração",
       "product": "Produto",

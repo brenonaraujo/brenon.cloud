@@ -111,7 +111,7 @@
           <Button @click="loadServices(true)" variant="primary">{{ t('common.retry') }}</Button>
         </div>
 
-        <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+        <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
           <ServiceCard
             v-for="service in validProducts"
             :key="service.id"
@@ -145,12 +145,12 @@
         </div>
 
         <template v-else>
-          <div v-if="validPlatform?.length" class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 auto-rows-fr">
+          <div v-if="validPlatform?.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
             <ServiceCard
               v-for="service in validPlatform"
               :key="service.id"
               :title="service.shortName || service.title"
-              :description="service.description"
+              :description="service.cardDescription || service.description"
               :icon="service.icon"
               color="blue"
               :learnMoreUrl="service.learnMoreUrl"
@@ -165,7 +165,7 @@
           </div>
         </template>
 
-        <FlowLine :steps="['Auth', 'Edge', 'Deploy', 'Monitor', 'Dashboards', 'Automate']" />
+        <FlowLine :steps="tm('home.docker.steps')" />
       </Section>
 
       <Section
@@ -197,7 +197,7 @@
           </Button>
         </div>
 
-        <FlowLine class="mt-6" :steps="['Write compose', 'Deploy as Swarm stack', 'Schedule on 3 nodes', 'Rolling update', 'Monitor & dashboards']" />
+        <FlowLine class="mt-6" :steps="tm('home.howItWorks.steps')" />
       </Section>
 
       <!-- Blog Teaser -->

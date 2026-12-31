@@ -27,7 +27,7 @@
         <a
           :href="learnMoreUrl"
           :class="[
-            'inline-flex items-center gap-2 text-sm font-medium',
+            'min-h-[44px] inline-flex items-center gap-2 text-sm font-medium',
             `text-${color}-400 hover:text-${color}-300 transition-colors`
           ]"
         >
@@ -44,7 +44,7 @@
           target="_blank"
           rel="noopener noreferrer"
           :class="[
-            'inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors',
+            'inline-flex min-h-[44px] items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors',
             `bg-${color}-500 hover:bg-${color}-600 text-white`
           ]"
         >
