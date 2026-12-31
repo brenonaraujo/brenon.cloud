@@ -23,7 +23,7 @@ export class GamesService {
 
   /**
    * Returns all games resolved for the given locale, in stable order
-   * (sorted by slug so the catalog doesn't shuffle between locales).
+   * (featured games first, then slug, independent of the active locale).
    *
    * @param {string} locale
    * @returns {Promise<import('../types/game').Game[]>}
@@ -50,7 +50,7 @@ export class GamesService {
       games.push(game)
     }
 
-    games.sort((a, b) => a.slug.localeCompare(b.slug))
+    games.sort((a, b) => Number(b.featured) - Number(a.featured) || a.slug.localeCompare(b.slug))
     return games
   }
 
@@ -83,26 +83,31 @@ export class GamesService {
   }
 
   _toGame(slug, neutralData, localeData) {
-    // localeData may only override title/description; everything else comes
-    // from the neutral manifest. We trust the neutral file for config.
-    const merged = { ...neutralData, ...localeData }
+    // Localize copy only. Order, screenshots and launch URLs stay the same.
+    const text = key => localeData[key] || neutralData[key] || ''
     // A game runs either embedded (iframe) or on its own host (external).
-    if (!merged.iframe && !merged.external) return null
+    if (!neutralData.iframe && !neutralData.external) return null
     return {
       slug,
       locale: localeData && localeData !== neutralData
         ? (localeData.locale || null)
         : null,
-      title: merged.title || slug,
-      description: merged.description || '',
-      category: merged.category || 'arcade',
-      players: merged.players || 'single',
-      scoreUnit: merged.scoreUnit || 'points',
-      iframe: merged.iframe || null,
-      external: merged.external || null,
-      requiresLogin: Boolean(merged.requiresLogin),
-      width: Number(merged.width) || 1100,
-      height: Number(merged.height) || 720,
+      title: text('title') || slug,
+      description: text('description'),
+      previewAlt: text('previewAlt'),
+      detail: text('detail'),
+      modes: text('modes'),
+      featured: neutralData.featured === true,
+      preview: neutralData.preview || null,
+      previewPosition: neutralData.previewPosition || 'center',
+      category: neutralData.category || 'arcade',
+      players: neutralData.players || 'single',
+      scoreUnit: neutralData.scoreUnit || 'points',
+      iframe: neutralData.iframe || null,
+      external: neutralData.external || null,
+      requiresLogin: Boolean(neutralData.requiresLogin),
+      width: Number(neutralData.width) || 1100,
+      height: Number(neutralData.height) || 720,
       availableLocales: []
     }
   }

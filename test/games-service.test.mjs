@@ -20,16 +20,50 @@ test('embedded games keep their iframe and are not external', async () => {
   assert.equal(tetris.requiresLogin, false)
 })
 
-test('Tiballz is listed as an external, login-gated online game', async () => {
+test('Tiballz is featured first and launches online without mandatory sign-in', async () => {
   const all = await service.getAllGames('pt')
-  const tiballz = all.find(g => g.slug === 'tiballz')
-  assert.ok(tiballz, 'tiballz is in the catalog')
+  const [tiballz] = all
+  assert.equal(tiballz.slug, 'tiballz')
+  assert.equal(tiballz.featured, true)
+  assert.ok(tiballz.modes)
   assert.equal(tiballz.external, 'https://tiballz.com')
   assert.equal(tiballz.iframe, null)
   assert.equal(tiballz.requiresLogin, false)
   assert.equal(tiballz.players, 'online')
   assert.match(tiballz.description, /Esferas Estelares/)
   assert.match((await service.getGameBySlug('tiballz', 'en')).description, /Star Spheres/)
+})
+
+test('the gallery keeps its order and local screenshots across languages', async () => {
+  const en = await service.getAllGames('en')
+  const pt = await service.getAllGames('pt')
+  assert.deepEqual(en.map(game => game.slug), pt.map(game => game.slug))
+  assert.equal(new Set(en.map(game => game.preview)).size, en.length)
+  assert.deepEqual(en.slice(1).map(game => game.slug), en.slice(1).map(game => game.slug).sort())
+  for (const [i, game] of en.entries()) {
+    assert.equal(game.preview, pt[i].preview)
+    assert.match(game.preview, /^\/images\/games\/[\w-]+\.(png|jpe?g|webp|avif)$/)
+    assert.ok(readFileSync(new URL('../public' + game.preview, import.meta.url)).length)
+    for (const field of ['previewAlt', 'description', 'detail']) {
+      assert.ok(game[field] && pt[i][field], game.slug + ' ' + field)
+      assert.notEqual(game[field], pt[i][field])
+    }
+  }
+})
+
+test('translation files cannot change a game launch URL, screenshot or priority', async () => {
+  const neutral = { iframe: '/games/demo.html', preview: '/images/games/demo.png', detail: 'One stage' }
+  const translation = { title: 'Exemplo', featured: true, external: 'https://example.org', preview: '/wrong.png' }
+  const demo = new GamesService({ getRawEntries: async () => [
+    { slug: 'demo', locale: null, data: neutral },
+    { slug: 'demo', locale: 'pt', data: translation }
+  ] })
+  const [game] = await demo.getAllGames('pt')
+  assert.equal(game.title, translation.title)
+  assert.equal(game.detail, neutral.detail)
+  assert.equal(game.preview, neutral.preview)
+  assert.equal(game.featured, false)
+  assert.equal(game.external, null)
 })
 
 test('a manifest with neither iframe nor external is dropped', async () => {

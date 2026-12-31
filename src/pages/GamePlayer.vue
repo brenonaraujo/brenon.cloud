@@ -1,11 +1,11 @@
 <template>
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
     <!-- Header with back link + title -->
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
       <div>
         <router-link
           to="/games"
-          class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-3"
+          class="inline-flex min-h-11 items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-3"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7" />
@@ -58,11 +58,10 @@
       </router-link>
     </div>
 
-    <!-- External game: it runs on its own host (login, websocket), so we
-         hand off with a launch card instead of embedding it. -->
+    <!-- External games launch on their own host. -->
     <div v-else-if="game.external" class="flex justify-center">
       <div class="w-full max-w-2xl rounded-2xl border border-gray-700/60 bg-gray-800/40 p-10 text-center">
-        <p class="text-gray-300 leading-relaxed mb-8">{{ t('games.externalHint') }}</p>
+        <p class="text-gray-300 leading-relaxed mb-8">{{ game.requiresLogin ? t('games.loginRequired') : t('games.externalHint') }}</p>
         <a
           :href="game.external"
           target="_blank"
@@ -77,24 +76,19 @@
       </div>
     </div>
 
-    <!-- Iframe container. We center it and let the game dictate its
-         own intrinsic size; the page background keeps the dark theme.
-         max-height keeps very tall games from forcing the user to scroll
-         past the host page on small screens. -->
+    <!-- Keep the game and its controls in the page's scroll flow. -->
     <div
       v-else
       class="flex justify-center"
     >
       <div
         class="relative w-full max-w-full rounded-2xl overflow-hidden border border-gray-700/60 bg-gray-900 shadow-2xl"
-        :style="{
-          aspectRatio: `${game.width} / ${game.height}`,
-          maxHeight: '78vh'
-        }"
+        :style="{ height: `${playerHeight || game.height}px` }"
       >
         <iframe
           :key="iframeKey"
           :src="game.iframe"
+          @load="fitPlayer"
           :title="game.title"
           class="absolute inset-0 w-full h-full bg-gray-900"
           frameborder="0"
@@ -116,19 +110,32 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { useGames } from '../composables/useGames'
 
 const { t } = useI18n()
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
-const { games, loading, error, locale, loadGame } = useGames()
+const { loading, error, locale, loadGame, listPosition } = useGames()
 
 // Force iframe remount on locale/slug change so the embedded game
 // re-bootstraps with fresh state instead of carrying over a stale frame.
 const iframeKey = computed(() => `${slug.value}-${locale.value}`)
+
+const playerHeight = ref(0)
+let observer
+function fitPlayer(event) {
+  observer?.disconnect()
+  const body = event.target.contentDocument?.body
+  if (!body) return
+  observer = new ResizeObserver(() => {
+    playerHeight.value = body.offsetHeight + 2
+  })
+  observer.observe(body)
+}
+onUnmounted(() => observer?.disconnect())
 
 const game = ref(null)
 const syncGame = async () => {
@@ -136,7 +143,13 @@ const syncGame = async () => {
   game.value = await loadGame(slug.value)
 }
 
-onMounted(syncGame)
+onBeforeRouteLeave(to => {
+  if (to.name !== 'games') listPosition.value = null
+})
+onMounted(() => {
+  window.scrollTo(0, 0)
+  syncGame()
+})
 watch(slug, syncGame)
 watch(locale, syncGame)
 </script>

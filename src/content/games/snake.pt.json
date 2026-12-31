@@ -1,4 +1,6 @@
 {
   "title": "Snake",
-  "description": "Coma, cresça e não bata em você mesmo. O clássico atemporal de arcade com ranking local de pontuação."
+  "description": "Cada fruta faz a cobra crescer e ganhar velocidade. Deixe uma saída a cada curva para não bater na parede ou na própria cauda.",
+  "previewAlt": "Uma cobra verde faz a curva em direção à fruta laranja.",
+  "detail": "Tabuleiro 20 × 20"
 }

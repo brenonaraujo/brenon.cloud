@@ -1,12 +1,14 @@
 <template>
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <header class="text-center mb-16">
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-          {{ t('games.title') }}
-        </span>
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+    <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
+      <h1 class="text-gradient text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+        {{ t('games.title') }}
       </h1>
-      <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+      <p class="inline-flex items-center gap-2 text-sm sm:text-base text-gray-300">
+        <svg class="h-5 w-5 text-emerald-400" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true">
+          <path d="M7 5h10a4 4 0 0 1 4 3.5l1.4 8a2.5 2.5 0 0 1-4.3 2.1L15 15H9l-3.1 3.6a2.5 2.5 0 0 1-4.3-2.1l1.4-8A4 4 0 0 1 7 5Z" />
+          <path d="M6 10h4M8 8v4m7-1h.1M18 9h.1" />
+        </svg>
         {{ t('games.subtitle') }}
       </p>
     </header>
@@ -37,80 +39,41 @@
       <p class="text-gray-400 max-w-md mx-auto">{{ t('games.empty.description') }}</p>
     </div>
 
-    <div v-else class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <component
-        :is="game.external ? 'a' : 'router-link'"
-        v-for="game in games"
-        :key="game.slug"
-        v-bind="game.external
-          ? { href: game.external, target: '_blank', rel: 'noopener' }
-          : { to: `/games/${game.slug}` }"
-        class="group flex flex-col bg-gray-800/40 backdrop-blur-sm border border-gray-700/50 rounded-2xl overflow-hidden hover:border-blue-500/60 hover:bg-gray-800/70 transition-all duration-200"
-      >
-        <!-- Preview tile: gradient background + glyph + category badge -->
-        <div
-          class="relative aspect-[16/9] overflow-hidden bg-gradient-to-br"
-          :class="categoryGradient(game.category)"
-        >
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span class="text-6xl font-black text-white/15 tracking-widest uppercase">
-              {{ game.slug }}
-            </span>
-          </div>
-          <div class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-black/40 backdrop-blur-sm text-xs text-white/80 uppercase tracking-wide border border-white/10">
-            {{ t(`games.categories.${game.category}`, game.category) }}
-          </div>
-          <div
-            v-if="game.requiresLogin"
-            class="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide text-xs"
-          >
-            {{ t('games.loginRequired') }}
-          </div>
-          <div
-            v-if="game.locale && game.locale !== locale"
-            class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase tracking-wide text-xs"
-            :title="t('games.translationFallback')"
-          >
-            {{ game.locale }}
-          </div>
-        </div>
-
-        <div class="p-6 flex flex-col flex-1">
-          <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-blue-400 transition-colors">
-            {{ game.title }}
-          </h2>
-          <p class="text-gray-300 text-sm leading-relaxed flex-1">
-            {{ game.description }}
-          </p>
-          <div class="mt-6 inline-flex items-center gap-2 text-blue-400 text-sm font-medium">
-            {{ game.external ? t('games.openExternal') : t('games.play') }}
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </div>
-        </div>
-      </component>
+    <div v-else class="grid gap-5 lg:grid-cols-3 lg:gap-6">
+      <GameCard v-for="game in games" :key="game.slug" :game="game" />
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup>
-import { onMounted, watch } from 'vue'
+import { nextTick, onMounted, watch } from 'vue'
+import { onBeforeRouteLeave } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useGames } from '../composables/useGames'
+import GameCard from '../components/GameCard.vue'
 
 const { t } = useI18n()
-const { games, loading, error, locale, loadGames } = useGames()
+const { games, loading, error, locale, loadGames, listPosition } = useGames()
 
-const CATEGORY_GRADIENTS = {
-  puzzle: 'from-blue-500/30 via-purple-500/20 to-gray-900',
-  arcade: 'from-pink-500/30 via-rose-500/20 to-gray-900',
-  action: 'from-orange-500/30 via-red-500/20 to-gray-900',
-  casual: 'from-emerald-500/30 via-teal-500/20 to-gray-900'
-}
+onBeforeRouteLeave(to => {
+  if (to.name !== 'game-player') return
+  const id = `game-${to.params.slug}`
+  const card = document.getElementById(id)
+  if (card) listPosition.value = { id, top: card.getBoundingClientRect().top }
+})
 
-const categoryGradient = (cat) => CATEGORY_GRADIENTS[cat] || CATEGORY_GRADIENTS.arcade
-
-onMounted(() => loadGames())
+onMounted(async () => {
+  await loadGames()
+  await nextTick()
+  const saved = listPosition.value
+  listPosition.value = null
+  const card = saved && document.getElementById(saved.id)
+  if (card) {
+    window.scrollBy(0, card.getBoundingClientRect().top - saved.top)
+    card.focus({ preventScroll: true })
+  } else {
+    window.scrollTo(0, 0)
+  }
+})
 watch(locale, () => loadGames())
 </script>

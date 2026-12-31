@@ -1,4 +1,4 @@
-import { computed, inject } from 'vue'
+import { computed, inject, toRef } from 'vue'
 import { useGamesStore } from '../stores/gamesStore'
 import { useI18n } from 'vue-i18n'
 
@@ -23,6 +23,7 @@ export function useGames() {
   const error = computed(() => store.error)
 
   return {
+    listPosition: toRef(store, 'listPosition'),
     games,
     loading,
     error,

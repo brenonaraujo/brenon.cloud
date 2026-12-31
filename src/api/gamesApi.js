@@ -14,7 +14,7 @@
  *
  * The neutral file is mandatory and carries the technical config
  * (iframe path, dimensions, score unit) that does not change per locale.
- * Per-locale files only override translatable strings (title, description).
+ * Per-locale files only override the title, description, preview alt and facts.
  */
 
 const rawEntries = import.meta.glob('../content/games/*.json', {

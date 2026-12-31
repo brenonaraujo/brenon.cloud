@@ -699,9 +699,9 @@
     }
   },
   "games": {
-    "title": "Browser Games",
-    "subtitle": "Small games built for the browser. Play, chase a high score, and keep your best runs.",
-    "play": "Play now",
+    "title": "Browser games",
+    "subtitle": "Free to play, no download",
+    "play": "Play",
     "backToList": "Back to all games",
     "translationFallback": "Available in this language only",
     "scoreStoredHint": "Best scores and history are kept locally in your browser ({unit}).",
@@ -719,7 +719,9 @@
       "puzzle": "Puzzle",
       "arcade": "Arcade",
       "action": "Action",
-      "casual": "Casual"
+      "casual": "Casual",
+      "battleRoyale": "3D battle royale",
+      "shooter": "Arcade shooter"
     },
     "units": {
       "points": "points",
@@ -729,7 +731,11 @@
     "playersOnline": "Online multiplayer",
     "loginRequired": "Sign-in required",
     "openExternal": "Open the game",
-    "externalHint": "This game runs on its own address and opens in a new tab. Sign in with your brenon.cloud account or with Google; battles, wins and ranking are saved to your account."
+    "externalHint": "You can play without signing up. The game opens in a new tab.",
+    "featured": "Featured",
+    "playTitle": "Play {title}",
+    "noAccount": "No sign-up",
+    "newTab": "Opens in a new tab"
   },
   "serviceCard": {
     "learnMore": "Learn more",

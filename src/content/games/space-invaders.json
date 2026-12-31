@@ -1,10 +1,14 @@
 {
   "title": "Space Invaders",
-  "description": "Defend Earth from waves of descending aliens. Move, shoot, and dodge bombs in this classic arcade shooter.",
-  "category": "arcade",
+  "description": "Duck behind shields to dodge bombs and blast through the alien ranks. Pick up power-ups to move faster and fire more often.",
+  "category": "shooter",
   "players": "single",
   "scoreUnit": "points",
   "iframe": "/games/space-invaders.html",
   "width": 760,
-  "height": 720
+  "height": 720,
+  "previewAlt": "A blue ship fires between shields at rows of invaders.",
+  "detail": "20 waves",
+  "preview": "/images/games/space-invaders.png",
+  "previewPosition": "bottom"
 }

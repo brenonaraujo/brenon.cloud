@@ -1,14 +1,18 @@
 # Browser Games
 
-Small browser games embedded in Brenon.Cloud under `/games`.
+Browser games listed in Brenon.Cloud under `/games`.
 
 ## Current catalog
 
 | Slug | Category | Players | Score unit | Size |
 | --- | --- | --- | --- | --- |
-| `tetris` | Puzzle | Single | Points | 760 × 720 |
+| `tiballz` | 3D battle royale | Online | — | External |
 | `snake` | Arcade | Single | Points | 600 × 700 |
-| `space-invaders` | Arcade | Single | Points | 760 × 720 |
+| `space-invaders` | Arcade shooter | Single | Points | 760 × 720 |
+| `tetris` | Puzzle | Single | Points | 760 × 720 |
+
+The local game previews come from their game boards. The Tiballz screenshot
+is the [official arena still](https://tiballz.com/client/media/arena-v2.jpg).
 
 ## How scoring works
 
@@ -23,7 +27,7 @@ Each game should pick its own key prefix (e.g. `snake.ranking`) so different gam
 
 ## Adding a new game
 
-Three files. That's it.
+Provide a screenshot, a manifest in each language and a launch destination.
 
 ### 1. Build the game as a standalone HTML file
 
@@ -40,7 +44,9 @@ try {
 </script>
 ```
 
-Add a `.embedded` stylesheet rule to collapse padding/sidebars so the game fits the iframe box. See `tetris.html` for a complete example.
+The current games load `./embedded.css` after their own styles. Keep the embedded
+body at its intrinsic height so the player can resize to fit controls and results.
+For externally hosted games, skip the HTML and set `external` instead of `iframe`.
 
 ### 2. Write the neutral manifest
 
@@ -50,6 +56,9 @@ Add a `.embedded` stylesheet rule to collapse padding/sidebars so the game fits 
 {
   "title": "Snake",
   "description": "Eat, grow, don't crash into yourself.",
+  "preview": "/images/games/snake.png",
+  "previewAlt": "A green snake turns toward an orange fruit.",
+  "detail": "20 × 20 board",
   "category": "arcade",
   "players": "single",
   "scoreUnit": "points",
@@ -59,16 +68,22 @@ Add a `.embedded` stylesheet rule to collapse padding/sidebars so the game fits 
 }
 ```
 
-`category` must be one of `puzzle | arcade | action | casual` (controls the card gradient).
+Put the image in `public/images/games/`. A tall screenshot defaults to a centered
+crop. Use `"previewPosition": "bottom"` to show the bottom of the board.
+The neutral manifest controls the order. The game with `"featured": true`
+appears first at full width. The rest sort by slug. Use a category defined in
+both locale files.
 
-### 3. Add per-locale overrides (optional)
+### 3. Add per-locale overrides
 
-`src/content/games/<slug>.pt.json` — only `title` and `description` need translation:
+`src/content/games/<slug>.pt.json` — translate the copy, including `modes` when used.
 
 ```json
 {
   "title": "Snake",
-  "description": "Coma, cresça e não bata em você mesmo."
+  "description": "Coma, cresça e não bata em você mesmo.",
+  "previewAlt": "Uma cobra verde faz a curva em direção à fruta laranja.",
+  "detail": "Tabuleiro 20 × 20"
 }
 ```
 
@@ -84,7 +99,7 @@ See `src/locales/{en,pt}.json` under the `games` namespace:
 
 - `games.title`, `games.subtitle`
 - `games.play`, `games.backToList`
-- `games.categories.{puzzle|arcade|action|casual}`
+- `games.categories.{puzzle|arcade|action|casual|battleRoyale|shooter}`
 - `games.units.{points|lines|ms}`
 - `games.playersSingle`, `games.playersMulti`
 - `games.empty.*`, `games.notFound.*`

@@ -699,9 +699,9 @@
     }
   },
   "games": {
-    "title": "Jogos no Navegador",
-    "subtitle": "Pequenos jogos feitos para o navegador. Jogue, persiga pontuações e guarde suas melhores partidas.",
-    "play": "Jogar agora",
+    "title": "Jogos no navegador",
+    "subtitle": "Grátis e sem instalação",
+    "play": "Jogar",
     "backToList": "Voltar para todos os jogos",
     "translationFallback": "Disponível apenas neste idioma",
     "scoreStoredHint": "Pontuações e histórico ficam guardados localmente no seu navegador ({unit}).",
@@ -716,10 +716,12 @@
     "playersSingle": "Um jogador",
     "playersMulti": "Multijogador local",
     "categories": {
-      "puzzle": "Puzzle",
+      "puzzle": "Quebra-cabeça",
       "arcade": "Arcade",
       "action": "Ação",
-      "casual": "Casual"
+      "casual": "Casual",
+      "battleRoyale": "Battle royale 3D",
+      "shooter": "Tiro arcade"
     },
     "units": {
       "points": "pontos",
@@ -729,7 +731,11 @@
     "playersOnline": "Multijogador online",
     "loginRequired": "Exige login",
     "openExternal": "Abrir o jogo",
-    "externalHint": "Este jogo roda em endereço próprio e abre em uma nova aba. Entre com sua conta brenon.cloud ou com o Google; batalhas, vitórias e ranking ficam salvos na sua conta."
+    "externalHint": "Você pode jogar sem cadastro. O jogo abre em uma nova aba.",
+    "featured": "Em destaque",
+    "playTitle": "Jogar {title}",
+    "noAccount": "Sem cadastro",
+    "newTab": "Abre em nova aba"
   },
   "serviceCard": {
     "learnMore": "Saiba mais",

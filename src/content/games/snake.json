@@ -1,10 +1,13 @@
 {
   "title": "Snake",
-  "description": "Eat, grow, and don't crash into yourself. The timeless arcade classic with a local high-score table.",
+  "description": "Each bite makes the snake longer and faster. Leave yourself a way out of every turn to avoid hitting a wall or your own tail.",
   "category": "arcade",
   "players": "single",
   "scoreUnit": "points",
   "iframe": "/games/snake.html",
   "width": 600,
-  "height": 700
+  "height": 700,
+  "previewAlt": "A green snake turns toward an orange fruit.",
+  "detail": "20 × 20 board",
+  "preview": "/images/games/snake.png"
 }

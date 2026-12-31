@@ -1,4 +1,6 @@
 {
   "title": "Tetris",
-  "description": "Empilhe blocos, elimine linhas e persiga sua maior pontuação. O clássico quebra-cabeça de blocos que caem."
+  "description": "Gire e encaixe as peças para completar linhas antes que a pilha chegue ao topo. Guarde a peça longa para limpar quatro linhas de uma vez.",
+  "previewAlt": "Uma peça roxa em forma de T cai entre duas pilhas de blocos coloridos.",
+  "detail": "10 linhas por nível"
 }

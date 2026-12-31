@@ -288,6 +288,7 @@
     body { overflow-y: auto; padding-bottom: 220px; }
   }
 </style>
+<link rel="stylesheet" href="./embedded.css">
 </head>
 <body>
 
@@ -656,7 +657,7 @@ function showStartOverlay() {
   const nameInput = document.getElementById('start-name-input');
   if (nameInput) {
     nameInput.value = playerName;
-    setTimeout(() => { nameInput.focus(); nameInput.select(); }, 50);
+    if (window.self === window.top) setTimeout(() => { nameInput.focus(); nameInput.select(); }, 50);
   }
 }
 
