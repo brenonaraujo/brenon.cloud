@@ -65,7 +65,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Card from './ui/Card.vue'
 import { ACCESS_CLASSES } from '../config/service-access'
-import { CheckmarkIcon, BoltIcon, CubeIcon, ChartIcon, SettingsIcon, WorkflowIcon, CloudStorageIcon, MapIcon, SunIcon, FuelIcon, GameIcon } from './icons/Icons.js'
+import { serviceIcon } from './icons/serviceIcon'
 
 const { t } = useI18n()
 
@@ -108,30 +108,7 @@ const props = defineProps({
 
 const accessClass = computed(() => ACCESS_CLASSES[props.access] || ACCESS_CLASSES.internal)
 
-const iconComponent = computed(() => {
-  const icons = {
-    checkmark: CheckmarkIcon,
-    bolt: BoltIcon,
-    cube: CubeIcon,
-    chart: ChartIcon,
-    settings: SettingsIcon,
-    workflow: WorkflowIcon,
-    cloudstorage: CloudStorageIcon,
-    map: MapIcon,
-    sun: SunIcon,
-    fuel: FuelIcon,
-    game: GameIcon,
-    // legacy PascalCase ids from older mock data
-    ShieldCheckIcon: CheckmarkIcon,
-    ServerIcon: CubeIcon,
-    CubeIcon: CubeIcon,
-    ChartBarIcon: ChartIcon,
-    ChartLineIcon: ChartIcon,
-    CogIcon: SettingsIcon
-  }
-
-  return icons[props.icon] ?? icons.cube
-})
+const iconComponent = computed(() => serviceIcon(props.icon))
 
 const truncatedDescription = computed(() => {
   if (!props.description || props.description.length <= 150) {

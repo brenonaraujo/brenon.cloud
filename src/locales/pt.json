@@ -290,7 +290,14 @@
       "returnHome": "Retornar ao Início"
     },
     "architecture": {
-      "title": "Como {name} se Encaixa no Brenon.Cloud"
+      "title": "Integração de {name} com a Brenon.Cloud",
+      "diagram": "Diagrama de integração",
+      "product": "Produto",
+      "platform": "Plataforma",
+      "zoomIn": "Ampliar diagrama",
+      "zoomOut": "Reduzir diagrama",
+      "reset": "Ajustar",
+      "unavailable": "O diagrama não carregou. A descrição acima explica o fluxo."
     },
     "features": {
       "title": "Recursos Principais"
@@ -314,6 +321,7 @@
     "close": "Fechar"
   },
   "navbar": {
+    "menu": "Menu principal",
     "language": "Idioma",
     "selectLanguage": "Selecionar Idioma",
     "aboutMe": "Sobre mim",
