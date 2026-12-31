@@ -1,5 +1,5 @@
-import { apiClient } from './client'
-import { moreServices } from './moreServices'
+import { serviceDiagrams } from './serviceDiagrams.js'
+import { moreServices } from './moreServices.js'
 
 /**
  * Services API Client
@@ -186,25 +186,6 @@ export class ServicesApiClient {
           en: 'Authentik is your security foundation - deploy it once, secure everything forever. Like a LEGO baseplate, it provides the stable foundation that all other services connect to. Every new service you deploy automatically inherits enterprise-grade security without additional configuration. <a href="https://auth.brenon.cloud" class="text-blue-400 hover:underline">Start building your secure cloud ecosystem here</a>.',
           pt: 'Authentik é sua fundação de segurança - implante uma vez, proteja tudo para sempre. Como uma base LEGO, fornece a fundação estável que todos os outros serviços se conectam. Cada novo serviço que você implanta herda automaticamente segurança de nível empresarial sem configuração adicional. <a href="https://auth.brenon.cloud" class="text-blue-400 hover:underline">Comece a construir seu ecossistema de nuvem seguro aqui</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Users] --> B[Authentik Identity Provider]
-    B --> C[Kong Gateway]
-    B --> D[Grafana Dashboards]
-    B --> E[Portainer Management]
-    B --> F[n8n Workflows]
-    
-    C --> G[Golang APIs]
-    C --> H[Python Services]
-    C --> I[AI Agents]
-    
-    style B fill:#9333ea,stroke:#7c3aed,color:#fff
-    style A fill:#3b82f6,stroke:#2563eb,color:#fff
-    style C fill:#10b981,stroke:#059669,color:#fff
-    style D fill:#f59e0b,stroke:#d97706,color:#fff
-    style E fill:#ef4444,stroke:#dc2626,color:#fff
-    style F fill:#8b5cf6,stroke:#7c3aed,color:#fff
-`,
         demoUrl: 'https://auth.brenon.cloud'
       },
       {
@@ -358,33 +339,6 @@ graph TD
           en: 'Kong is your networking Swiss Army knife - it transforms any simple HTTP service into a professional API. Like LEGO Technic beams that connect and strengthen your build, Kong connects your services with enterprise features. Deploy a Golang API container, point Kong to it, add the Authentik plugin, and instantly have a secure, rate-limited, monitored API. <a href="https://api.brenon.cloud" class="text-blue-400 hover:underline">See the magic in action</a>.',
           pt: 'Kong é seu canivete suíço de rede - transforma qualquer serviço HTTP simples em uma API profissional. Como vigas LEGO Technic que conectam e fortalecem sua construção, Kong conecta seus serviços com recursos empresariais. Implante um contêiner de API Golang, aponte Kong para ele, adicione o plugin Authentik, e instantaneamente tenha uma API segura, com limitação de taxa e monitorada. <a href="https://api.brenon.cloud" class="text-blue-400 hover:underline">Veja a mágica em ação</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Internet Traffic] --> B[Kong Gateway]
-    
-    B --> C[Rate Limiting]
-    B --> D[Authentication]
-    B --> E[Load Balancing]
-    
-    C --> F[Golang APIs]
-    D --> G[Python Services]
-    E --> H[Static Sites]
-    
-    F --> I[User Service]
-    F --> J[Order Service]
-    G --> K[AI Models]
-    G --> L[Data APIs]
-    
-    M[Authentik] --> D
-    N[Grafana] --> B
-    O[Uptime Kuma] --> B
-    
-    style B fill:#00d4aa,stroke:#00b894,color:#fff
-    style A fill:#636e72,stroke:#2d3436,color:#fff
-    style M fill:#9333ea,stroke:#7c3aed,color:#fff
-    style N fill:#f59e0b,stroke:#d97706,color:#fff
-    style O fill:#ef4444,stroke:#dc2626,color:#fff
-`,
         demoUrl: 'https://api.brenon.cloud'
       },
       {
@@ -538,42 +492,6 @@ graph LR
           en: 'Deploy your applications as Docker containers or Compose stacks. Use our Portainer interface to manage deployments, or deploy directly via Docker CLI. All services run on our multi-node Swarm cluster for high availability.',
           pt: 'Implante suas aplicações como contêineres Docker ou stacks Compose. Use nossa interface Portainer para gerenciar implantações, ou implante diretamente via Docker CLI. Todos os serviços executam em nosso cluster Swarm multi-nó para alta disponibilidade.'
         },
-        mermaidDiagram: `
-graph TB
-    A[Developer] --> B[Git Push]
-    B --> C[GitHub Actions]
-    C --> D[Docker Build]
-    D --> E[Container Registry]
-    
-    E --> F[Docker Swarm Manager<br/>Server 1]
-    F --> G[Server 1 manager<br/>4 CPU / 16.7 GB]
-    F --> H[Server 2 worker<br/>12 CPU / 67.4 GB]
-    F --> P[Server 3 worker<br/>2 CPU / 8.1 GB]
-    
-    G --> I[Control plane + stacks]
-    H --> J[Heavy workloads]
-    P --> K[Edge / light services]
-    H --> L[Databases + apps]
-    
-    M[Portainer] --> F
-    N[Kong] --> I
-    N --> J
-    N --> K
-    
-    O[Grafana] --> G
-    O --> H
-    
-    click M "?service=portainer"
-    click N "?service=kong"
-    click O "?service=grafana"
-    
-    style F fill:#0ea5e9,stroke:#0284c7,color:#fff
-    style G fill:#22c55e,stroke:#16a34a,color:#fff
-    style H fill:#22c55e,stroke:#16a34a,color:#fff
-    style M fill:#8b5cf6,stroke:#7c3aed,color:#fff,stroke-width:3px
-    style N fill:#00d4aa,stroke:#00b894,color:#fff,stroke-width:3px
-    style O fill:#f59e0b,stroke:#d97706,color:#fff,stroke-width:3px
-`,
         demoUrl: 'http://portainer.brenon.cloud'
       },
       {
@@ -727,65 +645,6 @@ graph TB
           en: 'Monitor all your services with Uptime Kuma. Set up monitors for your applications and receive alerts when issues occur. View service status and uptime statistics at our monitoring dashboard.',
           pt: 'Monitore todos os seus serviços com Uptime Kuma. Configure monitores para suas aplicações e receba alertas quando problemas ocorrerem. Visualize status de serviços e estatísticas de tempo de atividade em nosso dashboard de monitoramento.'
         },
-        mermaidDiagram: `
-graph TB
-    subgraph "Monitoring Engine"
-        uptime[Uptime Kuma]
-        checks[Health Checks]
-        status[Status Tracker]
-    end
-    
-    subgraph "Service Targets"
-        kong[Kong Gateway]
-        auth[Authentik Login]
-        portainer[Portainer UI]
-        grafana[Grafana Dashboards]
-        n8n[n8n Workflows]
-    end
-    
-    subgraph "Alert Channels"
-        discord[Discord Bot]
-        telegram[Telegram Bot]
-        email[Email Alerts]
-        webhook[Webhooks]
-    end
-    
-    subgraph "Public Interface"
-        statuspage[Public Status Page]
-        api[Status API]
-        widget[Embed Widget]
-    end
-    
-    uptime --> checks
-    checks -->|HTTP/TCP| kong
-    checks -->|HTTPS| auth
-    checks -->|API Health| portainer
-    checks -->|Endpoint Check| grafana
-    checks -->|Workflow Status| n8n
-    
-    checks --> status
-    status -->|Service Down| discord
-    status -->|Alert Fired| telegram
-    status -->|Critical Issue| email
-    status -->|Trigger n8n| webhook
-    
-    status --> statuspage
-    status --> api
-    statuspage --> widget
-    
-    kong -.->|Response Time| uptime
-    auth -.->|SSL Cert Status| uptime
-    
-    classDef monitor fill:#4ade80,stroke:#22c55e,stroke-width:2px
-    classDef targets fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px
-    classDef alerts fill:#ef4444,stroke:#dc2626,stroke-width:2px
-    classDef public fill:#f59e0b,stroke:#d97706,stroke-width:2px
-    
-    class uptime,checks,status monitor
-    class kong,auth,portainer,grafana,n8n targets
-    class discord,telegram,email,webhook alerts
-    class statuspage,api,widget public
-    `,
         demoUrl: 'https://uptime.brenon.cloud'
       },
       {
@@ -939,76 +798,6 @@ graph TB
           en: 'Create powerful dashboards to visualize your infrastructure metrics. Connect to data sources like Prometheus and build custom charts to monitor performance, resource usage, and application health.',
           pt: 'Crie dashboards poderosos para visualizar suas métricas de infraestrutura. Conecte a fontes de dados como Prometheus e construa gráficos personalizados para monitorar performance, uso de recursos e saúde de aplicações.'
         },
-        mermaidDiagram: `
-graph TB
-    subgraph "Visualization Layer"
-        grafana[Grafana Dashboards]
-        panels[Custom Panels]
-        alerts[Alert Manager]
-    end
-    
-    subgraph "Data Sources"
-        prometheus[Prometheus Metrics]
-        docker[Docker Stats]
-        kong_metrics[Kong Analytics]
-        uptime_data[Uptime Kuma Data]
-    end
-    
-    subgraph "Metric Collectors"
-        node_exporter[Node Exporter]
-        cadvisor[cAdvisor]
-        app_metrics[App Metrics]
-    end
-    
-    subgraph "Alert Channels"
-        webhook_alerts[n8n Webhooks]
-        discord_notify[Discord]
-        email_alert[Email]
-        telegram_bot[Telegram Bot]
-    end
-    
-    subgraph "Infrastructure"
-        mini_pc1[Mini PC 1]
-        mini_pc2[Mini PC 2]
-        mini_pc3[Mini PC 3]
-        containers[Docker Containers]
-    end
-    
-    mini_pc1 --> node_exporter
-    mini_pc2 --> node_exporter
-    mini_pc3 --> node_exporter
-    containers --> cadvisor
-    
-    node_exporter --> prometheus
-    cadvisor --> prometheus
-    app_metrics --> prometheus
-    docker --> prometheus
-    kong_metrics --> prometheus
-    uptime_data --> prometheus
-    
-    prometheus --> grafana
-    grafana --> panels
-    grafana --> alerts
-    
-    alerts --> webhook_alerts
-    alerts --> discord_notify
-    alerts --> email_alert
-    alerts --> telegram_bot
-    
-    webhook_alerts -.->|Auto Recovery| containers
-    
-    classDef visualization fill:#4ade80,stroke:#22c55e,stroke-width:2px
-    classDef data fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px
-    classDef collectors fill:#f59e0b,stroke:#d97706,stroke-width:2px
-    classDef alerts fill:#ef4444,stroke:#dc2626,stroke-width:2px
-    classDef infra fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px
-    
-    class grafana,panels,alerts visualization
-    class prometheus,docker,kong_metrics,uptime_data data
-    class node_exporter,cadvisor,app_metrics collectors
-    class webhook_alerts,discord_notify,email_alert,telegram_bot alerts
-    class mini_pc1,mini_pc2,mini_pc3,containers infra
-    `,
         demoUrl: 'https://grafana.brenon.cloud'
       },
       {
@@ -1162,52 +951,6 @@ graph TB
           en: 'Automate repetitive tasks by connecting different services and APIs. Create workflows that trigger on events, process data, and integrate your tools seamlessly. Build powerful automations without writing code.',
           pt: 'Automatize tarefas repetitivas conectando diferentes serviços e APIs. Crie workflows que são acionados por eventos, processam dados e integram suas ferramentas perfeitamente. Construa automações poderosas sem escrever código.'
         },
-        mermaidDiagram: `
-graph TB
-    subgraph "Automation Hub"
-        n8n[n8n Workflows]
-        triggers[Event Triggers]
-        actions[Actions & APIs]
-    end
-    
-    subgraph "External Sources"
-        grafana[Grafana Alerts]
-        webhook[HTTP Webhooks]
-        schedule[Scheduled Tasks]
-        telegram[Telegram Bot]
-    end
-    
-    subgraph "Target Systems"
-        portainer[Portainer API]
-        kong[Kong Gateway]
-        auth[Authentik Users]
-        notification[WhatsApp/Discord]
-    end
-    
-    grafana -->|Alert Fired| triggers
-    webhook -->|HTTP Request| triggers
-    schedule -->|Cron Job| triggers
-    telegram -->|Bot Command| triggers
-    
-    triggers --> n8n
-    n8n --> actions
-    
-    actions -->|Deploy Services| portainer
-    actions -->|Route Traffic| kong
-    actions -->|Manage Users| auth
-    actions -->|Send Alerts| notification
-    
-    n8n -.->|Monitor Status| grafana
-    n8n -.->|Log Activities| portainer
-    
-    classDef automation fill:#4ade80,stroke:#22c55e,stroke-width:2px
-    classDef external fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px
-    classDef target fill:#f59e0b,stroke:#d97706,stroke-width:2px
-    
-    class n8n,triggers,actions automation
-    class grafana,webhook,schedule,telegram external
-    class portainer,kong,auth,notification target
-    `,
         demoUrl: 'https://n8n.brenon.cloud'
       },
       {
@@ -1361,66 +1104,6 @@ graph TB
           en: 'Portainer provides a web-based interface for managing your Docker deployments. Access it at <a href="http://portainer.brenon.cloud" class="text-blue-400 hover:underline">portainer.brenon.cloud</a> to deploy stacks, monitor services, and manage your containerized applications.',
           pt: 'Portainer fornece uma interface baseada na web para gerenciar suas implantações Docker. Acesse em <a href="http://portainer.brenon.cloud" class="text-blue-400 hover:underline">portainer.brenon.cloud</a> para implantar stacks, monitorar serviços e gerenciar suas aplicações containerizadas.'
         },
-        mermaidDiagram: `
-graph TB
-    subgraph "Management Interface"
-        portainer[Portainer Web UI]
-        templates[Service Templates]
-        stacks[Stack Manager]
-    end
-    
-    subgraph "Docker Swarm Cluster"
-        manager[Manager Node]
-        worker1[Worker Node 1]
-        worker2[Worker Node 2]
-        worker3[Worker Node 3]
-    end
-    
-    subgraph "Container Services"
-        webapp[Web Apps]
-        api[API Services]
-        db[Databases]
-        cache[Cache Services]
-    end
-    
-    subgraph "Integration Layer"
-        kong[Kong Gateway]
-        auth[Authentik SSO]
-        monitor[Grafana Monitor]
-    end
-    
-    Developer --> portainer
-    portainer --> templates
-    templates --> stacks
-    
-    stacks -->|Deploy| manager
-    manager -->|Orchestrate| worker1
-    manager -->|Orchestrate| worker2
-    manager -->|Orchestrate| worker3
-    
-    worker1 --> webapp
-    worker2 --> api
-    worker3 --> db
-    worker1 --> cache
-    
-    webapp --> kong
-    api --> kong
-    webapp -.->|Metrics| monitor
-    api -.->|Metrics| monitor
-    
-    portainer -.->|SSO Login| auth
-    stacks -.->|Auto-register| kong
-    
-    classDef management fill:#4ade80,stroke:#22c55e,stroke-width:2px
-    classDef cluster fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px
-    classDef services fill:#f59e0b,stroke:#d97706,stroke-width:2px
-    classDef integration fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px
-    
-    class portainer,templates,stacks management
-    class manager,worker1,worker2,worker3 cluster
-    class webapp,api,db,cache services
-    class kong,auth,monitor integration
-    `,
         demoUrl: 'http://portainer.brenon.cloud'
       },
       {
@@ -1574,42 +1257,6 @@ graph TB
           en: 'MinIO transforms your infrastructure into an unlimited data lake - like adding infinite storage space to your digital workshop. Every application you build can store, retrieve, and serve files at enterprise scale without complexity. <a href="https://minio.brenon.cloud" class="text-red-400 hover:underline">Start building your data-driven applications here</a>.',
           pt: 'MinIO transforma sua infraestrutura em um data lake ilimitado - como adicionar espaço de armazenamento infinito ao seu workshop digital. Cada aplicação que você constrói pode armazenar, recuperar e servir arquivos em escala empresarial sem complexidade. <a href="https://minio.brenon.cloud" class="text-red-400 hover:underline">Comece a construir suas aplicações orientadas a dados aqui</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Applications] --> B[MinIO Object Storage]
-    B --> C[Data Lake]
-    
-    D[AI/ML Pipeline] --> B
-    E[Web Applications] --> B
-    F[Backup Systems] --> B
-    
-    B --> G[S3 Compatible API]
-    B --> H[Web Console]
-    B --> I[Event Notifications]
-    
-    J[n8n Workflows] --> I
-    K[Authentik SSO] --> H
-    L[Kong Gateway] --> G
-    
-    C --> M[Raw Data Storage]
-    C --> N[Processed Data]
-    C --> O[Model Artifacts]
-    C --> P[User Assets]
-    
-    style B fill:#dc2626,stroke:#b91c1c,color:#fff
-    style A fill:#3b82f6,stroke:#2563eb,color:#fff
-    style C fill:#059669,stroke:#047857,color:#fff
-    
-    classDef storage fill:#dc2626,stroke:#b91c1c,stroke-width:2px
-    classDef apps fill:#3b82f6,stroke:#2563eb,stroke-width:2px
-    classDef data fill:#059669,stroke:#047857,stroke-width:2px
-    classDef integration fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px
-    
-    class B,G,H,I storage
-    class A,D,E,F apps
-    class C,M,N,O,P data
-    class J,K,L integration
-    `,
         demoUrl: 'http://minio-console.brenon.cloud'
       },
       {
@@ -1763,25 +1410,6 @@ graph TD
           en: 'Console Air is the permissionless front door to the Akash Network — and Brenon.Cloud now runs a public instance of it. Bring a Keplr wallet, swap a minimum of 10 AKT into ACTs, and ship containers to a real decentralized cloud without ever leaving a custodial account behind. The instance is in testing; expect rapid iterations. Read the rationale for the split in the official Akash <a href="https://akash.network/roadmap/aep-84/" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">AEP-84 roadmap entry</a>.',
           pt: 'O Console Air é a porta de entrada permissionless da Akash Network — e o Brenon.Cloud agora roda uma instância pública dele. Use uma carteira Keplr, troque no mínimo 10 AKT por ACTs e suba containers para uma nuvem realmente descentralizada sem deixar nenhum cadastro custodial pelo caminho. A instância está em testes; espere iterações rápidas. Leia o racional da divisão na entrada oficial <a href="https://akash.network/roadmap/aep-84/" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">AEP-84 do roadmap da Akash</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Keplr Wallet] -->|signs txs| B[Console Air on Brenon.Cloud]
-    B -->|AKT to ACT swap| C[On-chain Escrow]
-    B -->|SDL submit| D[Akash Network]
-    D --> E[Providers Bid]
-    E --> F[Lease Created]
-    F --> G[Containers Running]
-    B --> H[Logs and Shell]
-    G --> H
-    I[Kong Gateway] --> B
-    J[Uptime Kuma] --> B
-
-    style A fill:#3b82f6,stroke:#2563eb,color:#fff
-    style B fill:#dc2626,stroke:#b91c1c,color:#fff
-    style C fill:#f59e0b,stroke:#d97706,color:#fff
-    style D fill:#9333ea,stroke:#7c3aed,color:#fff
-    style G fill:#059669,stroke:#047857,color:#fff
-        `,
         demoUrl: 'https://akash.brenon.cloud'
       },
       {
@@ -1848,16 +1476,6 @@ graph TD
           en: 'BR Atlas is where we gather every piece of public data, or data shared with us, that can be placed on the map. <a href="https://bratlas.com.br" class="text-emerald-400 hover:underline" target="_blank" rel="noopener noreferrer">Open the map</a> or read <a href="/blog/solarmap-e-br-atlas" class="text-emerald-400 hover:underline">how it came out of SolarMap</a>.',
           pt: 'O BR Atlas é onde juntamos todo dado público, ou compartilhado com a gente, que dá para pôr no mapa. <a href="https://bratlas.com.br" class="text-emerald-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra o mapa</a> ou leia <a href="/blog/solarmap-e-br-atlas" class="text-emerald-400 hover:underline">como ele nasceu do SolarMap</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Pergunta sobre um lugar] --> B[BR Atlas]
-    C[Dados públicos] --> B
-    D[Dados compartilhados] --> B
-    B --> E[Resposta no mapa com fonte]
-    B --> F[SolarMap]
-    B --> G[Octamap]
-    style B fill:#10b981,stroke:#059669,color:#fff
-`,
         demoUrl: 'https://bratlas.com.br'
       },
       {
@@ -1918,15 +1536,6 @@ graph LR
           en: 'Octamap is free on <a href="https://apps.apple.com/app/id6828242352" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">App Store</a>, <a href="https://play.google.com/store/apps/details?id=app.octamap.android" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Google Play</a>, and the web at <a href="https://octamap.app" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">octamap.app</a>. Read <a href="/blog/octamap-como-nasceu" class="text-orange-400 hover:underline">how it was born</a>.',
           pt: 'O Octamap é grátis na <a href="https://apps.apple.com/app/id6828242352" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">App Store</a>, no <a href="https://play.google.com/store/apps/details?id=app.octamap.android" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Google Play</a> e na web em <a href="https://octamap.app" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">octamap.app</a>. Leia <a href="/blog/octamap-como-nasceu" class="text-orange-400 hover:underline">como ele nasceu</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Amostras da ANP] --> D[Ficha do posto]
-    B[Coleta de preços] --> D
-    C[Nota do Google] --> D
-    D --> E[App iOS e Android]
-    D --> F[octamap.app]
-    style D fill:#f97316,stroke:#ea580c,color:#fff
-`,
         demoUrl: 'https://octamap.app'
       },
       {
@@ -1985,15 +1594,6 @@ graph LR
           en: 'SolarMap is free with a Brenon Cloud account. <a href="https://solarmap.brenon.cloud" class="text-yellow-400 hover:underline" target="_blank" rel="noopener noreferrer">Simulate your roof</a> or read <a href="/blog/solarmap-e-br-atlas" class="text-yellow-400 hover:underline">the story behind it</a>.',
           pt: 'O SolarMap é grátis com uma conta Brenon Cloud. <a href="https://solarmap.brenon.cloud" class="text-yellow-400 hover:underline" target="_blank" rel="noopener noreferrer">Simule o seu telhado</a> ou leia <a href="/blog/solarmap-e-br-atlas" class="text-yellow-400 hover:underline">a história por trás dele</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Ponto no mapa] --> B[Irradiação]
-    B --> C[Telhado desenhado]
-    C --> D[Consumo]
-    D --> E[Sistema e custos]
-    E --> F[Relatório em PDF]
-    style C fill:#eab308,stroke:#ca8a04,color:#111
-`,
         demoUrl: 'https://solarmap.brenon.cloud'
       },
       {
@@ -2053,15 +1653,6 @@ graph LR
           en: 'Tiballz is in open Alpha: free, in the browser, no download. <a href="https://tiballz.com" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Join a match</a>.',
           pt: 'O Tiballz está em Alpha aberto: grátis, no navegador, sem baixar nada. <a href="https://tiballz.com" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Entre numa partida</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Jogadores no navegador] -->|WebSocket| B[Servidor autoritativo]
-    B --> C[Simulação da partida]
-    B --> D[Fila e bots]
-    B --> E[Carreira e ranking]
-    F[Control plane] --> B
-    style B fill:#9333ea,stroke:#7c3aed,color:#fff
-`,
         demoUrl: 'https://tiballz.com'
       },
       {
@@ -2122,15 +1713,6 @@ graph LR
           en: 'BRNN AI is our developer-facing AI platform. Speech-to-Text is production-ready today; TTS and LLMs are next. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Start free at ai.brenon.cloud</a>.',
           pt: 'BRNN AI é nossa plataforma de IA voltada a devs. Speech-to-Text já está pronto; TTS e LLMs vêm a seguir. <a href="https://ai.brenon.cloud" class="text-purple-400 hover:underline" target="_blank" rel="noopener noreferrer">Comece grátis em ai.brenon.cloud</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Developer App] -->|API key| B[BRNN AI]
-    B --> C[Whisper STT]
-    B -.-> D[TTS soon]
-    B -.-> E[LLMs soon]
-    B --> F[Brenon.Cloud Swarm]
-    style B fill:#9333ea,stroke:#7c3aed,color:#fff
-`,
         demoUrl: 'https://ai.brenon.cloud'
       },
       {
@@ -2190,16 +1772,6 @@ graph LR
           en: 'OficinaCloud is our SaaS for auto repair shops — customers, vehicles, service orders, and stock. <a href="https://oficina.brenon.cloud" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Create your shop free</a>.',
           pt: 'OficinaCloud é nosso SaaS para oficinas mecânicas — clientes, veículos, OS e estoque. <a href="https://oficina.brenon.cloud" class="text-orange-400 hover:underline" target="_blank" rel="noopener noreferrer">Crie sua oficina grátis</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Workshop Staff] --> B[OficinaCloud]
-    B --> C[Customers]
-    B --> D[Vehicles]
-    B --> E[Service Orders]
-    B --> F[Stock]
-    B --> G[Brenon.Cloud Swarm]
-    style B fill:#f59e0b,stroke:#d97706,color:#fff
-`,
         demoUrl: 'https://oficina.brenon.cloud'
       },
       {
@@ -2260,14 +1832,6 @@ graph TD
           en: 'DevDojo Mentoring is gamified technical mentoring with real cohorts. <a href="https://mentoria.devdojo.academy" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">See open classes</a>.',
           pt: 'A Mentoria DevDojo é mentoria técnica gamificada com turmas reais. <a href="https://mentoria.devdojo.academy" class="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Veja turmas abertas</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Dev + GitHub] --> B[DevDojo Mentoring]
-    B --> C[Cohorts]
-    B --> D[Code Review]
-    B --> E[Discord Community]
-    style B fill:#3b82f6,stroke:#2563eb,color:#fff
-`,
         demoUrl: 'https://mentoria.devdojo.academy'
       },
       {
@@ -2331,16 +1895,6 @@ graph LR
           en: 'Clinicsy is our live SaaS for home care, consultórios, and clinics — get off spreadsheets. <a href="https://clinicsy.app" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Start 14 days free at clinicsy.app</a>.',
           pt: 'Clinicsy é o nosso SaaS ao vivo para home care, consultório e clínica — sair da planilha. <a href="https://clinicsy.app" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Comece 14 dias grátis em clinicsy.app</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Clinic team] --> B[Clinicsy]
-    B --> C[Smart agenda + Maps]
-    B --> D[WhatsApp]
-    B --> E[AI clinical notes]
-    B --> F[Finance and sales]
-    B --> G[Per-clinic LGPD data]
-    style B fill:#06b6d4,stroke:#0891b2,color:#fff
-`,
         demoUrl: 'https://clinicsy.app'
       },
       {
@@ -2400,15 +1954,6 @@ graph TD
           en: 'VServer is our console for GPU-oriented machines — local AI or mining — with live monitoring. <a href="https://vserver.brenon.cloud" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">Open vserver.brenon.cloud</a>.',
           pt: 'VServer é o nosso console para máquinas voltadas a GPU — IA local ou mineração — com monitoramento ao vivo. <a href="https://vserver.brenon.cloud" class="text-red-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra vserver.brenon.cloud</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Operator] --> B[VServer Dashboard]
-    B --> C[GPU hosts]
-    C --> D[Local AI models]
-    C --> E[Crypto mining]
-    B --> F[Health + metrics]
-    style B fill:#dc2626,stroke:#b91c1c,color:#fff
-`,
         demoUrl: 'https://vserver.brenon.cloud'
       },
       {
@@ -2470,15 +2015,6 @@ graph TD
           en: 'Profitt is the net-worth ledger we built and operate — positions with daily quotes, performance, balance sheet and AI insights. <a href="https://profitt.brenon.cloud" class="text-green-400 hover:underline" target="_blank" rel="noopener noreferrer">Open Profitt</a>.',
           pt: 'Profitt é o livro-razão do patrimônio que construímos e operamos — posições com cotação diária, performance, balanço e insights de IA. <a href="https://profitt.brenon.cloud" class="text-green-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra o Profitt</a>.'
         },
-        mermaidDiagram: `
-graph TD
-    A[Investor] --> B[Profitt]
-    B --> C[Positions + daily quotes]
-    B --> D[Performance]
-    B --> E[Balance sheet]
-    B --> F[AI Insights]
-    style B fill:#22c55e,stroke:#16a34a,color:#fff
-`,
         demoUrl: 'https://profitt.brenon.cloud'
       },
       {
@@ -2540,16 +2076,6 @@ graph TD
           en: 'Analytics is the Umami instance we operate on the home Swarm to measure our own products. The dashboard is restricted to Brenon.Cloud staff.',
           pt: 'Analytics é a instância do Umami que operamos no Swarm home para medir os nossos produtos. O painel é restrito à equipe do Brenon.Cloud.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Visitor] --> B[Product page]
-    B --> C[analytics.brenon.cloud]
-    C --> D[Umami]
-    D --> E[PostgreSQL]
-    F[Staff] --> G[Authentik SSO]
-    G --> C
-    style C fill:#9333ea,stroke:#7c3aed,color:#fff
-`,
         demoUrl: 'https://analytics.brenon.cloud'
       },
       {
@@ -2610,20 +2136,10 @@ graph LR
           en: 'Draw is the Excalidraw whiteboard we operate on the home Swarm. Sign in with your Brenon.Cloud account and sketch. <a href="https://draw.brenon.cloud" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Open the whiteboard</a>.',
           pt: 'Draw é o whiteboard Excalidraw que operamos no Swarm home. Entre com sua conta Brenon.Cloud e desenhe. <a href="https://draw.brenon.cloud" class="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">Abra o whiteboard</a>.'
         },
-        mermaidDiagram: `
-graph LR
-    A[Browser] --> B[Authentik SSO]
-    B --> C[draw.brenon.cloud]
-    C --> D[Excalidraw]
-    D --> E[Brenon.Cloud Swarm]
-    style C fill:#06b6d4,stroke:#0891b2,color:#fff
-    style B fill:#9333ea,stroke:#7c3aed,color:#fff
-`,
         demoUrl: 'https://draw.brenon.cloud'
-      }
-,
+      },
       ...moreServices
-    ]
+    ].map(service => ({ ...service, ...serviceDiagrams[service.id] }))
   }
 }
 

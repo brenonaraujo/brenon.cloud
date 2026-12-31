@@ -37,7 +37,8 @@
  * @property {ServiceIntegration[]} [integrations] - Service integrations
  * @property {string} [image] - Optional logo image URL
  * @property {string} [hostname] - Optional public hostname
- * @property {string} [mermaidDiagram] - Optional Mermaid diagram definition
+ * @property {LocalizedText} mermaidDiagram - Mermaid flowchart connections
+ * @property {LocalizedText} integrationSummary - Text alternative for the diagram
  * @property {LocalizedText} [gettingStarted] - Getting started HTML content
  * @property {ServiceQuickStartStep[]} [quickStart] - Quick start steps
  * @property {string} [demoUrl] - Optional demo/launch URL

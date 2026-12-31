@@ -60,6 +60,8 @@ export function useServices() {
     return {
       ...service,
       title: getLocalizedText(service.title),
+      mermaidDiagram: getLocalizedText(service.mermaidDiagram),
+      integrationSummary: getLocalizedText(service.integrationSummary),
       shortName: getLocalizedText(service.shortName),
       description: getLocalizedText(service.description),
       features: service.features?.map(feature => getLocalizedText(feature)) || [],

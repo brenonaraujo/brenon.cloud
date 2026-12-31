@@ -290,7 +290,14 @@
       "returnHome": "Return Home"
     },
     "architecture": {
-      "title": "How {name} Fits in Brenon.Cloud"
+      "title": "How {name} integrates with Brenon.Cloud",
+      "diagram": "Integration diagram",
+      "product": "Product",
+      "platform": "Platform",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Fit",
+      "unavailable": "The diagram could not load. The description above explains the flow."
     },
     "features": {
       "title": "Core Features"
@@ -314,6 +321,7 @@
     "close": "Close"
   },
   "navbar": {
+    "menu": "Main menu",
     "language": "Language",
     "selectLanguage": "Select Language",
     "aboutMe": "About me",
